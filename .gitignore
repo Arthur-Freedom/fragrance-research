@@ -13,3 +13,6 @@ match_review.txt
 *.log
 __pycache__/
 node_modules/
+
+# Clone candidates before the hand check
+clone_candidates.txt

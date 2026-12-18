@@ -19,7 +19,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "69010",
@@ -40,7 +42,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "73664",
@@ -61,7 +65,9 @@
    "price_usd": 145.0,
    "usd_per_100ml": 145.0,
    "best_value": true,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "61856",
@@ -82,7 +88,9 @@
    "price_usd": 160.0,
    "usd_per_100ml": 128.0,
    "best_value": true,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "20559",
@@ -103,7 +111,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "52802",
@@ -124,7 +134,9 @@
    "price_usd": 130.0,
    "usd_per_100ml": 130.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "66826",
@@ -145,7 +157,9 @@
    "price_usd": 135.0,
    "usd_per_100ml": 135.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "71761",
@@ -166,7 +180,9 @@
    "price_usd": 138.0,
    "usd_per_100ml": 138.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "65224",
@@ -187,7 +203,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "75930",
@@ -208,7 +226,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "67997",
@@ -229,7 +249,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "28942",
@@ -250,7 +272,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "45396",
@@ -271,7 +295,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "27417",
@@ -292,7 +318,9 @@
    "price_usd": 250.0,
    "usd_per_100ml": 200.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "78575",
@@ -313,7 +341,9 @@
    "price_usd": 176.0,
    "usd_per_100ml": 176.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "42055",
@@ -334,7 +364,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "67370",
@@ -355,7 +387,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "64501",
@@ -376,7 +410,9 @@
    "price_usd": 135.0,
    "usd_per_100ml": 135.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "72062",
@@ -397,7 +433,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "119003",
@@ -418,7 +456,9 @@
    "price_usd": 50.0,
    "usd_per_100ml": 50.0,
    "best_value": true,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "81642",
@@ -439,7 +479,9 @@
    "price_usd": 178.0,
    "usd_per_100ml": 142.4,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "72158",
@@ -460,7 +502,9 @@
    "price_usd": 169.0,
    "usd_per_100ml": 135.2,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "78740",
@@ -481,7 +525,9 @@
    "price_usd": 165.0,
    "usd_per_100ml": 165.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "13016",
@@ -502,7 +548,9 @@
    "price_usd": 173.0,
    "usd_per_100ml": 173.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "30529",
@@ -523,7 +571,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "47480",
@@ -544,7 +594,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "693",
@@ -565,7 +617,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "30499",
@@ -586,7 +640,9 @@
    "price_usd": 155.0,
    "usd_per_100ml": 172.22,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "31909",
@@ -607,7 +663,9 @@
    "price_usd": 205.0,
    "usd_per_100ml": 136.67,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "98689",
@@ -628,7 +686,9 @@
    "price_usd": 60.0,
    "usd_per_100ml": 60.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "46797",
@@ -649,7 +709,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "11444",
@@ -670,7 +732,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "38254",
@@ -691,7 +755,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "39029",
@@ -712,7 +778,9 @@
    "price_usd": 136.0,
    "usd_per_100ml": 136.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "6103",
@@ -733,7 +801,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "11570",
@@ -754,7 +824,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "44763",
@@ -775,7 +847,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "110808",
@@ -796,7 +870,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": "Le Male Elixir",
+   "copy_of_house": "Jean Paul Gaultier"
   },
   {
    "id": "5521",
@@ -817,7 +893,9 @@
    "price_usd": 105.0,
    "usd_per_100ml": 175.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "49912",
@@ -838,7 +916,9 @@
    "price_usd": 210.0,
    "usd_per_100ml": 210.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "96246",
@@ -859,7 +939,9 @@
    "price_usd": 169.0,
    "usd_per_100ml": 169.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "17256",
@@ -880,7 +962,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "41222",
@@ -901,7 +985,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "32743",
@@ -922,7 +1008,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "688",
@@ -943,7 +1031,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "39314",
@@ -964,7 +1054,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "30947",
@@ -985,7 +1077,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "37735",
@@ -1006,7 +1100,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "70424",
@@ -1027,7 +1123,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "81508",
@@ -1048,7 +1146,9 @@
    "price_usd": 186.0,
    "usd_per_100ml": 186.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "691",
@@ -1069,7 +1169,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "46400",
@@ -1090,7 +1192,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "77861",
@@ -1111,7 +1215,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "1880",
@@ -1132,7 +1238,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "103910",
@@ -1153,7 +1261,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "29727",
@@ -1174,7 +1284,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "71272",
@@ -1195,7 +1307,9 @@
    "price_usd": 225.0,
    "usd_per_100ml": 112.5,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "80691",
@@ -1216,7 +1330,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "14403",
@@ -1237,7 +1353,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "25967",
@@ -1258,7 +1376,9 @@
    "price_usd": 211.0,
    "usd_per_100ml": 140.67,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "81423",
@@ -1279,7 +1399,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "13015",
@@ -1300,7 +1422,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "32269",
@@ -1321,7 +1445,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "2034",
@@ -1342,7 +1468,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "230",
@@ -1363,7 +1491,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "6306",
@@ -1384,7 +1514,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "15130",
@@ -1405,7 +1537,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "50757",
@@ -1426,7 +1560,9 @@
    "price_usd": 239.0,
    "usd_per_100ml": 119.5,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "29675",
@@ -1447,7 +1583,9 @@
    "price_usd": 240.0,
    "usd_per_100ml": 240.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "16939",
@@ -1468,7 +1606,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "21548",
@@ -1489,7 +1629,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "74915",
@@ -1510,7 +1652,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "6679",
@@ -1531,7 +1675,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "25349",
@@ -1552,7 +1698,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "94713",
@@ -1573,7 +1721,9 @@
    "price_usd": 50.0,
    "usd_per_100ml": 50.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": "Althaïr",
+   "copy_of_house": "Parfums de Marly"
   },
   {
    "id": "75126",
@@ -1594,7 +1744,9 @@
    "price_usd": 205.0,
    "usd_per_100ml": 164.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "72439",
@@ -1615,7 +1767,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "1021",
@@ -1636,7 +1790,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "117616",
@@ -1657,7 +1813,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "58246",
@@ -1678,7 +1836,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "49040",
@@ -1699,7 +1859,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "40468",
@@ -1720,7 +1882,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "96481",
@@ -1741,7 +1905,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "84109",
@@ -1762,7 +1928,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "101124",
@@ -1783,7 +1951,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "19668",
@@ -1804,7 +1974,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "79015",
@@ -1825,7 +1997,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": "Angels' Share",
+   "copy_of_house": "By Kilian"
   },
   {
    "id": "89050",
@@ -1846,7 +2020,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "123313",
@@ -1867,7 +2043,9 @@
    "price_usd": 60.0,
    "usd_per_100ml": 60.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "5937",
@@ -1888,7 +2066,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "4573",
@@ -1909,7 +2089,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "2366",
@@ -1930,7 +2112,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "99586",
@@ -1951,7 +2135,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "7092",
@@ -1972,7 +2158,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "41783",
@@ -1993,7 +2181,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "51692",
@@ -2014,7 +2204,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "62615",
@@ -2035,7 +2227,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "734",
@@ -2056,7 +2250,9 @@
    "price_usd": 130.0,
    "usd_per_100ml": 130.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "33514",
@@ -2077,7 +2273,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "121721",
@@ -2098,7 +2296,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "64096",
@@ -2119,7 +2319,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "25312",
@@ -2140,7 +2342,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "84094",
@@ -2161,7 +2365,9 @@
    "price_usd": 210.0,
    "usd_per_100ml": 140.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "77860",
@@ -2182,7 +2388,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "79100",
@@ -2203,7 +2411,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "68271",
@@ -2224,7 +2434,9 @@
    "price_usd": 50.0,
    "usd_per_100ml": 50.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "65414",
@@ -2245,7 +2457,9 @@
    "price_usd": 50.0,
    "usd_per_100ml": 50.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": "Ultra Male",
+   "copy_of_house": "Jean Paul Gaultier"
   },
   {
    "id": "105520",
@@ -2266,7 +2480,9 @@
    "price_usd": 50.0,
    "usd_per_100ml": 50.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": "God of Fire",
+   "copy_of_house": "Stéphane Humbert Lucas 777"
   },
   {
    "id": "101102",
@@ -2287,7 +2503,9 @@
    "price_usd": 168.0,
    "usd_per_100ml": 168.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "68157",
@@ -2308,7 +2526,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "82383",
@@ -2329,7 +2549,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "52180",
@@ -2350,7 +2572,9 @@
    "price_usd": 149.0,
    "usd_per_100ml": 149.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "88175",
@@ -2371,7 +2595,9 @@
    "price_usd": 44.99,
    "usd_per_100ml": 44.99,
    "best_value": true,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "88836",
@@ -2392,7 +2618,9 @@
    "price_usd": 159.0,
    "usd_per_100ml": 127.2,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "61329",
@@ -2413,7 +2641,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "112706",
@@ -2434,7 +2664,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": "Imagination",
+   "copy_of_house": "Louis Vuitton"
   },
   {
    "id": "55785",
@@ -2455,7 +2687,9 @@
    "price_usd": 138.0,
    "usd_per_100ml": 110.4,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "70839",
@@ -2476,7 +2710,9 @@
    "price_usd": 50.0,
    "usd_per_100ml": 50.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": "Tygar",
+   "copy_of_house": "Bvlgari"
   },
   {
    "id": "102362",
@@ -2497,7 +2733,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": "Le Beau Le Parfum",
+   "copy_of_house": "Jean Paul Gaultier"
   },
   {
    "id": "71868",
@@ -2518,7 +2756,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": "Ultra Male",
+   "copy_of_house": "Jean Paul Gaultier"
   },
   {
    "id": "43402",
@@ -2539,7 +2779,9 @@
    "price_usd": 155.0,
    "usd_per_100ml": 103.33,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "99238",
@@ -2560,7 +2802,9 @@
    "price_usd": 50.0,
    "usd_per_100ml": 50.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "79159",
@@ -2581,7 +2825,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "118549",
@@ -2602,7 +2848,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "119987",
@@ -2623,7 +2871,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "55963",
@@ -2644,7 +2894,9 @@
    "price_usd": 138.0,
    "usd_per_100ml": 138.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "70748",
@@ -2665,7 +2917,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": "Layton",
+   "copy_of_house": "Parfums de Marly"
   },
   {
    "id": "100895",
@@ -2686,7 +2940,9 @@
    "price_usd": 145.0,
    "usd_per_100ml": 145.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "105383",
@@ -2707,7 +2963,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "52002",
@@ -2728,7 +2986,9 @@
    "price_usd": 136.0,
    "usd_per_100ml": 136.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "53641",
@@ -2749,7 +3009,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "106835",
@@ -2770,7 +3032,9 @@
    "price_usd": 50.0,
    "usd_per_100ml": 50.0,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "105465",
@@ -2791,7 +3055,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "468",
@@ -2812,7 +3078,9 @@
    "price_usd": null,
    "usd_per_100ml": null,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "111894",
@@ -2833,7 +3101,9 @@
    "price_usd": 50.0,
    "usd_per_100ml": 50.0,
    "best_value": false,
-   "is_9pm_elixir": true
+   "is_9pm_elixir": true,
+   "copy_of": null,
+   "copy_of_house": null
   },
   {
    "id": "75805",
@@ -2854,7 +3124,9 @@
    "price_usd": 44.99,
    "usd_per_100ml": 44.99,
    "best_value": false,
-   "is_9pm_elixir": false
+   "is_9pm_elixir": false,
+   "copy_of": "Angels' Share",
+   "copy_of_house": "By Kilian"
   }
  ],
  "meta": [
@@ -2871,8 +3143,16 @@
    "value": "Fragrances linked from the 9PM Elixir page, plus the top-rated men's and unisex fragrances in a Sept 2024 Fragrantica dataset, all re-checked live; only 1,000+ votes and a score of at least 4.22"
   },
   {
+   "label": "Copy of",
+   "value": "The top-rated original a fragrance copies, when both clone lists, or a list and reviewers, say so (see the clone_pairs dataset)"
+  },
+  {
+   "label": "clone_pairs.txt (copies, checked by hand)",
+   "value": "# Cheap copies of top-rated fragrances, checked by hand from clone_candidates.txt (find_clone_pairs.py).\n# Kept: originals labelled for men or unisex, scoring 4.20+ with 1,000+ votes, whose copy is named by\n# both clone lists, or by one list or retailer and reviewers.\n# Columns: original id | original | original house | copy id (\"-\" when Fragrantica has no page in the data)\n#          | copy | copy house | evidence | what reviewers say (\"-\" for nothing found) | review links (space-separated)\n# Evidence: both-lists | list+reviews | reviews\n39314|Layton|Parfums de Marly|70748|Détour Noir|Al Haramain Perfumes|both-lists|-|-\n41222|Tygar|Bvlgari|70839|Turathi Blue|Afnan|both-lists|Reviewers call it very close; one puts it at 95%|https://www.fragrancenet.com/afnan-turathi-blue-cologne/Afnan-Perfumes/mens-Fragrances/mf/en_US/40842/491276 https://www.parfumo.com/Perfumes/Afnan_Perfumes/turathi-blue\n41222|Tygar|Bvlgari|81763|Al Qiam Silver|Lattafa Perfumes|both-lists|-|-\n16939|Herod|Parfums de Marly|93818|Hercules|Maison Alhambra|both-lists|-|-\n32269|Tuxedo|Yves Saint Laurent|92026|Suits|Fragrance World|both-lists|-|-\n30947|Ultra Male|Jean Paul Gaultier|65414|9pm|Afnan|both-lists|Widely called its dupe; one reviewer says same family, not a true copy|https://whatscent.app/magazine/best-afnan-perfumes-smell-like-designer-2026?hl=en https://thesnifftest.co.uk/afnan/afnan-9pm/\n30947|Ultra Male|Jean Paul Gaultier|71868|Ramz Lattafa Silver|Lattafa Perfumes|both-lists|-|-\n84109|Althaïr|Parfums de Marly|94713|Liquid Brun|French Avenue|both-lists|Reviewers call it very close; one puts it at about 85%|https://www.parfumo.com/Perfumes/french-avenue/liquid-brun https://scentadvice.com/liquid-brun-2024-french-avenue/\n9828|Aventus|Creed|34696|Club de Nuit Intense Man|Armaf|both-lists|-|-\n68415|Sauvage Elixir|Dior|72821|Asad|Lattafa Perfumes|both-lists|The loosest of the famous pairs: sweeter, less layered|https://whatscent.app/magazine/best-lattafa-perfumes-smell-like-designer-2026?hl=en\n474|Green Irish Tweed|Creed|27711|Tres Nuit|Armaf|both-lists|-|-\n474|Green Irish Tweed|Creed|19678|Egra Men|Rasasi|both-lists|-|-\n53641|Oud for Greatness|Initio Parfums Prives|68283|Supremacy in Oud|Afnan|both-lists|-|-\n57384|Arabians Tonka|Montale|-|Karus Secret Musk|Khadlaj Perfumes|both-lists|-|-\n466|Millésime Impérial|Creed|64104|Club de Nuit Milestone|Armaf|both-lists|-|-\n57038|Gris Charnel|BDK Parfums|-|Liam Grey|Lattafa Perfumes|both-lists|-|-\n62615|Angels' Share|By Kilian|75805|Khamrah|Lattafa Perfumes|list+reviews|Same direction, sweeter and less boozy; reviewers say not a 1:1 copy|https://www.jomashop.com/blog/articles/is-this-fragrance-the-perfect-angels-share-dupe/amp https://www.intenseoud.com/blogs/news-1/kilian-angels-share-dupe-introducing-lattafa-khamrah https://www.parfumo.com/Perfumes/Lattafa/khamrah/reviews/197319\n62615|Angels' Share|By Kilian|79015|Kismet Angel|Maison Alhambra|list+reviews|Reviewers call it close; some find it too sweet|https://vivir.com/article/maison-alhambra-kismet-angel https://scentverdict.com/perfume/maison-alhambra-kismet-angel-eau-de-parfum\n72158|Le Beau Le Parfum|Jean Paul Gaultier|102362|Island|Khadlaj Perfumes|list+reviews|Divisive; some find it sickly sweet|https://scentverdict.com/perfume/khadlaj-perfumes-island-eau-de-parfum\n67370|Imagination|Louis Vuitton|112706|Hawas Kobra|Rasasi|reviews|Sold as inspired by Imagination; a reviewer says not a 1:1 copy|https://www.fridaycharm.com/blogs/blog-post/rasasi-hawas-kobra-review https://www.parfumo.com/Perfumes/rasasi/hawas-kobra\n81642|Le Male Elixir|Jean Paul Gaultier|110808|Hawas Elixir|Rasasi|reviews|Often called its clone; one reviewer disagrees|https://www.fragrancex.com/products/rasasi/hawas-elixir-cologne https://scentadvice.com/hawas-elixir-2025-rasasi/\n72381|God of Fire|Stéphane Humbert Lucas 777|105520|Vulcan Feu|French Avenue|reviews|Reviewers put it at about 85 to 90% of the original|https://www.skool.com/bos/french-avenue-vulcan-feu-13 https://www.parfumo.com/Perfumes/french-avenue/feu/reviews/691710\n"
+  },
+  {
    "label": "build_dataset.py",
-   "value": "\"\"\"Build fragrances.json ({rows, meta}) for the dashboard from the scraped Fragrantica and Ulta data.\n\nInputs (all fetched 18 Dec 2026):\n  results.json, live2.json  live Fragrantica pages (scrape.py)\n  mapping.txt               hand-checked Fragrantica page -> Ulta product pairs\n  ulta_tiles.json           Ulta brand-page products (ulta_tiles.py)\n  ulta_prices.json          largest bottle and its price per product (ulta_product.py)\n\"\"\"\nimport html\nimport json\nimport re\nimport unicodedata\n\nMIN_VOTES = 1000\nBASELINE_ID = \"111894\"  # Afnan 9PM Elixir\nBASELINE = {\"path\": \"/perfume/Afnan/9PM-Elixir-111894.html\", \"rating\": 4.22, \"votes\": 2325,\n            \"gender\": \"unisex\", \"title\": \"9PM Elixir Afnan perfume - \",\n            \"accords\": [\"warm spicy\", \"vanilla\", \"aromatic\", \"fresh spicy\", \"leather\"]}\nHOUSE_ALIASES = {\"pacorabanne\": \"rabanne\"}\n\n\ndef norm(s):\n    plain = unicodedata.normalize(\"NFKD\", s).encode(\"ascii\", \"ignore\").decode()  # Hermès -> Hermes\n    return re.sub(r\"[^a-z0-9]\", \"\", plain.lower())\n\n\ndef split_name(title, path):\n    full = re.split(r\" (?:perfume|cologne) - \", html.unescape(title))[0].strip()\n    want = norm(path.split(\"/\")[2])\n    want = HOUSE_ALIASES.get(want, want)\n    words = full.split()\n    for k in range(1, min(6, len(words))):\n        if norm(\" \".join(words[-k:])) == want:\n            return \" \".join(words[:-k]), \" \".join(words[-k:])\n    return full, path.split(\"/\")[2].replace(\"-\", \" \")\n\n\ndef perfume_id(path):\n    return re.search(r\"-(\\d+)\\.html$\", path).group(1)\n\n\ndef load_live():\n    rows = {}\n    for f in (\"results.json\", \"live2.json\"):\n        for r in json.load(open(f, encoding=\"utf-8\")):\n            if r.get(\"rating\") is not None:\n                rows[perfume_id(r[\"path\"])] = r\n    rows[BASELINE_ID] = BASELINE\n    return rows\n\n\ndef load_prices():\n    tiles = {t[\"url\"].split(\"?\")[0]: t for t in json.load(open(\"ulta_tiles.json\", encoding=\"utf-8\"))}\n    prices = {p[\"url\"].split(\"?\")[0]: p for p in json.load(open(\"ulta_prices.json\", encoding=\"utf-8\"))}\n    out = {}\n    for line in open(\"mapping.txt\", encoding=\"utf-8\"):\n        path, frag = line.strip().split(\"|\")\n        key = \"https://www.ulta.com/p/\" + frag\n        out[perfume_id(path)] = (tiles[key], prices[key])\n    return out\n\n\ndef build():\n    live, priced = load_live(), load_prices()\n    base_accords = set(BASELINE[\"accords\"])\n    rows = []\n    for pid, r in live.items():\n        keep = (r[\"gender\"] in (\"men\", \"unisex\") and r[\"votes\"] >= MIN_VOTES\n                and r[\"rating\"] >= BASELINE[\"rating\"]) or pid in priced\n        if not keep:\n            continue\n        name, house = split_name(r[\"title\"], r[\"path\"])\n        row = {\"id\": pid, \"name\": name, \"house\": house,\n               \"label\": \"For men\" if r[\"gender\"] == \"men\" else \"Unisex\",\n               \"score\": r[\"rating\"], \"votes\": r[\"votes\"],\n               \"shared_accords\": len(base_accords & set(r.get(\"accords\", []))),\n               \"accords\": \", \".join(r.get(\"accords\", [])),\n               \"fragrantica_url\": \"https://www.fragrantica.com\" + r[\"path\"],\n               \"sold_at_ulta\": pid in priced, \"ulta_url\": None, \"ulta_name\": None,\n               \"bottle\": None, \"ml\": None, \"ml_assumed\": False, \"price_usd\": None,\n               \"usd_per_100ml\": None, \"best_value\": False, \"is_9pm_elixir\": pid == BASELINE_ID}\n        if pid in priced:\n            tile, p = priced[pid]\n            row.update({\"ulta_url\": p[\"url\"], \"ulta_name\": tile[\"title\"], \"ml\": p[\"ml\"],\n                        \"ml_assumed\": bool(p.get(\"ml_assumed\")),\n                        \"bottle\": f\"{p['ml']:.0f} ml\" + (\" (assumed)\" if p.get(\"ml_assumed\") else \"\"),\n                        \"price_usd\": p[\"sale\"] or p[\"list\"], \"usd_per_100ml\": p[\"usd_per_100ml\"]})\n        rows.append(row)\n    pr = [r for r in rows if r[\"usd_per_100ml\"] is not None]\n    for r in pr:  # best value: nothing else is both cheaper (or equal) per ml and rated higher\n        r[\"best_value\"] = not any(\n            (o[\"usd_per_100ml\"] <= r[\"usd_per_100ml\"] and o[\"score\"] > r[\"score\"])\n            or (o[\"usd_per_100ml\"] < r[\"usd_per_100ml\"] and o[\"score\"] >= r[\"score\"])\n            for o in pr if o is not r)\n    rows.sort(key=lambda r: (-r[\"score\"], -r[\"votes\"]))\n    return rows\n\n\ndef main():\n    rows = build()\n    code = {n: open(n, encoding=\"utf-8\").read() for n in\n            (\"build_dataset.py\", \"scrape.py\", \"ulta_product.py\", \"mapping.txt\")}\n    meta = [{\"label\": \"Scores\", \"value\": \"Fragrantica perfume pages, read 18 Dec 2026 (star rating out of 5 and vote count as shown on each page)\"},\n            {\"label\": \"Prices\", \"value\": \"Ulta Beauty (US) product pages, read 18 Dec 2026: list price in USD of the largest bottle; marketplace listings (Afnan, Lattafa, French Avenue) give no size, so 100 ml is assumed\"},\n            {\"label\": \"Which fragrances\", \"value\": \"Fragrances linked from the 9PM Elixir page, plus the top-rated men's and unisex fragrances in a Sept 2024 Fragrantica dataset, all re-checked live; only 1,000+ votes and a score of at least 4.22\"},\n            {\"label\": \"build_dataset.py\", \"value\": code[\"build_dataset.py\"], \"type\": \"code\", \"lang\": \"python\"},\n            {\"label\": \"scrape.py\", \"value\": code[\"scrape.py\"], \"type\": \"code\", \"lang\": \"python\"},\n            {\"label\": \"ulta_product.py\", \"value\": code[\"ulta_product.py\"], \"type\": \"code\", \"lang\": \"python\"},\n            {\"label\": \"mapping.txt (Fragrantica page | Ulta product, checked by hand)\", \"value\": code[\"mapping.txt\"]}]\n    json.dump({\"rows\": rows, \"meta\": meta}, open(\"fragrances.json\", \"w\", encoding=\"utf-8\"),\n              ensure_ascii=False, indent=1)\n    print(len(rows), \"rows;\", sum(r[\"sold_at_ulta\"] for r in rows), \"priced;\",\n          sum(r[\"best_value\"] for r in rows), \"best value\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "value": "\"\"\"Build fragrances.json ({rows, meta}) for the dashboard from the scraped Fragrantica and Ulta data.\n\nInputs (all fetched 18 Dec 2026):\n  results.json, live2.json  live Fragrantica pages (scrape.py)\n  mapping.txt               hand-checked Fragrantica page -> Ulta product pairs\n  ulta_tiles.json           Ulta brand-page products (ulta_tiles.py)\n  ulta_prices.json          largest bottle and its price per product (ulta_product.py)\n  clone_pairs.txt           hand-checked copies of top fragrances (for the \"Copy of\" column)\n\"\"\"\nimport html\nimport json\nimport re\nimport unicodedata\n\nMIN_VOTES = 1000\nBASELINE_ID = \"111894\"  # Afnan 9PM Elixir\nBASELINE = {\"path\": \"/perfume/Afnan/9PM-Elixir-111894.html\", \"rating\": 4.22, \"votes\": 2325,\n            \"gender\": \"unisex\", \"title\": \"9PM Elixir Afnan perfume - \",\n            \"accords\": [\"warm spicy\", \"vanilla\", \"aromatic\", \"fresh spicy\", \"leather\"]}\nHOUSE_ALIASES = {\"pacorabanne\": \"rabanne\"}\n\n\ndef norm(s):\n    plain = unicodedata.normalize(\"NFKD\", s).encode(\"ascii\", \"ignore\").decode()  # Hermès -> Hermes\n    return re.sub(r\"[^a-z0-9]\", \"\", plain.lower())\n\n\ndef split_name(title, path):\n    full = re.split(r\" (?:perfume|cologne) - \", html.unescape(title))[0].strip()\n    want = norm(path.split(\"/\")[2])\n    want = HOUSE_ALIASES.get(want, want)\n    words = full.split()\n    for k in range(1, min(6, len(words))):\n        if norm(\" \".join(words[-k:])) == want:\n            return \" \".join(words[:-k]), \" \".join(words[-k:])\n    return full, path.split(\"/\")[2].replace(\"-\", \" \")\n\n\ndef perfume_id(path):\n    return re.search(r\"-(\\d+)\\.html$\", path).group(1)\n\n\ndef load_live():\n    rows = {}\n    for f in (\"results.json\", \"live2.json\"):\n        for r in json.load(open(f, encoding=\"utf-8\")):\n            if r.get(\"rating\") is not None:\n                rows[perfume_id(r[\"path\"])] = r\n    rows[BASELINE_ID] = BASELINE\n    return rows\n\n\ndef load_prices():\n    tiles = {t[\"url\"].split(\"?\")[0]: t for t in json.load(open(\"ulta_tiles.json\", encoding=\"utf-8\"))}\n    prices = {p[\"url\"].split(\"?\")[0]: p for p in json.load(open(\"ulta_prices.json\", encoding=\"utf-8\"))}\n    out = {}\n    for line in open(\"mapping.txt\", encoding=\"utf-8\"):\n        path, frag = line.strip().split(\"|\")\n        key = \"https://www.ulta.com/p/\" + frag\n        out[perfume_id(path)] = (tiles[key], prices[key])\n    return out\n\n\ndef load_copies():\n    \"\"\"Copy's Fragrantica id -> (original, original house), from the hand-checked clone_pairs.txt.\"\"\"\n    out = {}\n    for line in open(\"clone_pairs.txt\", encoding=\"utf-8\"):\n        if line.strip() and not line.startswith(\"#\"):\n            f = line.split(\"|\")\n            if f[3] != \"-\":\n                out[f[3]] = (f[1], f[2])\n    return out\n\n\ndef build():\n    live, priced, copies = load_live(), load_prices(), load_copies()\n    base_accords = set(BASELINE[\"accords\"])\n    rows = []\n    for pid, r in live.items():\n        keep = (r[\"gender\"] in (\"men\", \"unisex\") and r[\"votes\"] >= MIN_VOTES\n                and r[\"rating\"] >= BASELINE[\"rating\"]) or pid in priced\n        if not keep:\n            continue\n        name, house = split_name(r[\"title\"], r[\"path\"])\n        row = {\"id\": pid, \"name\": name, \"house\": house,\n               \"label\": \"For men\" if r[\"gender\"] == \"men\" else \"Unisex\",\n               \"score\": r[\"rating\"], \"votes\": r[\"votes\"],\n               \"shared_accords\": len(base_accords & set(r.get(\"accords\", []))),\n               \"accords\": \", \".join(r.get(\"accords\", [])),\n               \"fragrantica_url\": \"https://www.fragrantica.com\" + r[\"path\"],\n               \"sold_at_ulta\": pid in priced, \"ulta_url\": None, \"ulta_name\": None,\n               \"bottle\": None, \"ml\": None, \"ml_assumed\": False, \"price_usd\": None,\n               \"usd_per_100ml\": None, \"best_value\": False, \"is_9pm_elixir\": pid == BASELINE_ID,\n               \"copy_of\": copies.get(pid, (None, None))[0], \"copy_of_house\": copies.get(pid, (None, None))[1]}\n        if pid in priced:\n            tile, p = priced[pid]\n            row.update({\"ulta_url\": p[\"url\"], \"ulta_name\": tile[\"title\"], \"ml\": p[\"ml\"],\n                        \"ml_assumed\": bool(p.get(\"ml_assumed\")),\n                        \"bottle\": f\"{p['ml']:.0f} ml\" + (\" (assumed)\" if p.get(\"ml_assumed\") else \"\"),\n                        \"price_usd\": p[\"sale\"] or p[\"list\"], \"usd_per_100ml\": p[\"usd_per_100ml\"]})\n        rows.append(row)\n    pr = [r for r in rows if r[\"usd_per_100ml\"] is not None]\n    for r in pr:  # best value: nothing else is both cheaper (or equal) per ml and rated higher\n        r[\"best_value\"] = not any(\n            (o[\"usd_per_100ml\"] <= r[\"usd_per_100ml\"] and o[\"score\"] > r[\"score\"])\n            or (o[\"usd_per_100ml\"] < r[\"usd_per_100ml\"] and o[\"score\"] >= r[\"score\"])\n            for o in pr if o is not r)\n    rows.sort(key=lambda r: (-r[\"score\"], -r[\"votes\"]))\n    return rows\n\n\ndef main():\n    rows = build()\n    code = {n: open(n, encoding=\"utf-8\").read() for n in\n            (\"build_dataset.py\", \"scrape.py\", \"ulta_product.py\", \"mapping.txt\")}\n    meta = [{\"label\": \"Scores\", \"value\": \"Fragrantica perfume pages, read 18 Dec 2026 (star rating out of 5 and vote count as shown on each page)\"},\n            {\"label\": \"Prices\", \"value\": \"Ulta Beauty (US) product pages, read 18 Dec 2026: list price in USD of the largest bottle; marketplace listings (Afnan, Lattafa, French Avenue) give no size, so 100 ml is assumed\"},\n            {\"label\": \"Which fragrances\", \"value\": \"Fragrances linked from the 9PM Elixir page, plus the top-rated men's and unisex fragrances in a Sept 2024 Fragrantica dataset, all re-checked live; only 1,000+ votes and a score of at least 4.22\"},\n            {\"label\": \"Copy of\", \"value\": \"The top-rated original a fragrance copies, when both clone lists, or a list and reviewers, say so (see the clone_pairs dataset)\"},\n            {\"label\": \"clone_pairs.txt (copies, checked by hand)\", \"value\": open(\"clone_pairs.txt\", encoding=\"utf-8\").read()},\n            {\"label\": \"build_dataset.py\", \"value\": code[\"build_dataset.py\"], \"type\": \"code\", \"lang\": \"python\"},\n            {\"label\": \"scrape.py\", \"value\": code[\"scrape.py\"], \"type\": \"code\", \"lang\": \"python\"},\n            {\"label\": \"ulta_product.py\", \"value\": code[\"ulta_product.py\"], \"type\": \"code\", \"lang\": \"python\"},\n            {\"label\": \"mapping.txt (Fragrantica page | Ulta product, checked by hand)\", \"value\": code[\"mapping.txt\"]}]\n    json.dump({\"rows\": rows, \"meta\": meta}, open(\"fragrances.json\", \"w\", encoding=\"utf-8\"),\n              ensure_ascii=False, indent=1)\n    print(len(rows), \"rows;\", sum(r[\"sold_at_ulta\"] for r in rows), \"priced;\",\n          sum(r[\"best_value\"] for r in rows), \"best value\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
    "type": "code",
    "lang": "python"
   },
@@ -2884,7 +3164,7 @@
   },
   {
    "label": "ulta_product.py",
-   "value": "\"\"\"For each Ulta product URL, find the largest size and its list price; write ulta_prices.json.\"\"\"\nimport json\nimport re\nimport subprocess\nimport sys\nimport time\n\nUA = (\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 \"\n      \"(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\")\nDELAY_S = 2\nASSUMED_MARKETPLACE_ML = 100  # standard bottle for Afnan/Lattafa/Armaf/French Avenue\n# Bottles are sold in nominal ml; the oz label is a rounded conversion.\nNOMINAL_ML = {\"1\": 30, \"1.0\": 30, \"1.6\": 50, \"1.7\": 50, \"2\": 60, \"2.0\": 60, \"2.5\": 75,\n              \"2.7\": 80, \"3\": 90, \"3.0\": 90, \"3.3\": 100, \"3.4\": 100, \"3.38\": 100,\n              \"4\": 120, \"4.2\": 125, \"5\": 150, \"5.0\": 150, \"6.7\": 200, \"6.8\": 200, \"10\": 300}\n\n\ndef fetch(url):\n    out = subprocess.run([\"curl\", \"-s\", \"-L\", \"--max-time\", \"30\", \"-A\", UA, url],\n                         capture_output=True, text=True, encoding=\"utf-8\", errors=\"replace\")\n    return out.stdout\n\n\ndef to_ml(size):\n    m = re.search(r\"([\\d.]+)\\s*(oz|ml)\", size or \"\", re.I)\n    if not m:\n        return None\n    num, unit = m.group(1), m.group(2).lower()\n    if unit == \"ml\":\n        return float(num)\n    return float(NOMINAL_ML.get(num, round(float(num) * 29.5735)))\n\n\ndef variants(page):\n    for m in re.finditer(r'<script type=\"application/ld\\+json\"[^>]*>(.*?)</script>', page, re.S):\n        try:\n            data = json.loads(m.group(1))\n        except ValueError:\n            continue\n        if isinstance(data, dict) and data.get(\"@type\") == \"ProductGroup\":\n            return [(v.get(\"size\"), v.get(\"sku\"), v.get(\"url\")) for v in data.get(\"hasVariant\", [])]\n    return []\n\n\ndef selected_price(page):\n    m = re.search(r'\"variantLabel\":(null|\"[^\"]*\"),\"productId\":\"[^\"]*\",\"productListPrice\":\"\\$([\\d,.]+)\",'\n                  r'\"productSalePrice\":(null|\"\\$[\\d,.]+\")', page)\n    if not m:\n        return None\n    sale = None if m.group(3) == \"null\" else float(m.group(3).strip('\"$').replace(\",\", \"\"))\n    size = None if m.group(1) == \"null\" else m.group(1).strip('\"')\n    marketplace = '\"productType\":\"3P\"' in page\n    return {\"size\": size, \"list\": float(m.group(2).replace(\",\", \"\")), \"sale\": sale,\n            \"marketplace\": marketplace}\n\n\ndef largest(url):\n    page = fetch(url)\n    vs = [(s, sku, u) for s, sku, u in variants(page) if to_ml(s)]\n    if vs:\n        size, sku, vurl = max(vs, key=lambda v: to_ml(v[0]))\n        if sku and f\"sku={sku}\" not in url:\n            time.sleep(DELAY_S)\n            page = fetch(vurl or re.sub(r\"sku=\\d+\", f\"sku={sku}\", url))\n    p = selected_price(page)\n    if not p:\n        return {\"url\": url, \"error\": \"no price found\"}\n    if p[\"size\"] is None:  # single-size products: use the page's one stated size, if unique\n        found = set(re.findall(r\"(?i)\\b(\\d+(?:\\.\\d+)?)\\s*(?:fl\\.?\\s*)?oz\\b\", page))\n        if len(found) == 1:\n            p[\"size\"] = found.pop() + \" oz\"\n    ml = to_ml(p[\"size\"])\n    assumed = False\n    if ml is None and p[\"marketplace\"]:\n        ml, assumed = ASSUMED_MARKETPLACE_ML, True  # marketplace pages carry no size\n    price = p[\"sale\"] or p[\"list\"]\n    return {\"url\": url, \"size\": p[\"size\"], \"ml\": ml, \"ml_assumed\": assumed,\n            \"list\": p[\"list\"], \"sale\": p[\"sale\"],\n            \"usd_per_100ml\": round(price / ml * 100, 2) if ml else None}\n\n\ndef main(urls_file):\n    urls = [l.strip() for l in open(urls_file, encoding=\"utf-8\") if l.strip()]\n    out = []\n    for i, u in enumerate(urls, 1):\n        try:\n            row = largest(u)\n        except Exception as e:  # record and keep going; one page must not stop the run\n            row = {\"url\": u, \"error\": repr(e)}\n        out.append(row)\n        json.dump(out, open(\"ulta_prices.json\", \"w\", encoding=\"utf-8\"), indent=1)\n        print(i, len(urls), row.get(\"size\"), row.get(\"list\"), row.get(\"sale\"),\n              row.get(\"usd_per_100ml\"), row.get(\"error\", \"\"), u, flush=True)\n        time.sleep(DELAY_S)\n\n\nif __name__ == \"__main__\":\n    main(sys.argv[1])\n",
+   "value": "\"\"\"For each Ulta product URL, find the largest size and its list price.\n\nUsage: ulta_product.py <urls file> [out file, default ulta_prices.json]\n\"\"\"\nimport json\nimport re\nimport subprocess\nimport sys\nimport time\n\nUA = (\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 \"\n      \"(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\")\nDELAY_S = 2\nASSUMED_MARKETPLACE_ML = 100  # standard bottle for Afnan/Lattafa/Armaf/French Avenue\n# Bottles are sold in nominal ml; the oz label is a rounded conversion.\nNOMINAL_ML = {\"1\": 30, \"1.0\": 30, \"1.6\": 50, \"1.7\": 50, \"2\": 60, \"2.0\": 60, \"2.5\": 75,\n              \"2.7\": 80, \"3\": 90, \"3.0\": 90, \"3.3\": 100, \"3.4\": 100, \"3.38\": 100,\n              \"4\": 120, \"4.2\": 125, \"5\": 150, \"5.0\": 150, \"6.7\": 200, \"6.8\": 200, \"10\": 300}\n\n\ndef fetch(url):\n    out = subprocess.run([\"curl\", \"-s\", \"-L\", \"--max-time\", \"30\", \"-A\", UA, url],\n                         capture_output=True, text=True, encoding=\"utf-8\", errors=\"replace\")\n    return out.stdout\n\n\ndef to_ml(size):\n    m = re.search(r\"([\\d.]+)\\s*(oz|ml)\", size or \"\", re.I)\n    if not m:\n        return None\n    num, unit = m.group(1), m.group(2).lower()\n    if unit == \"ml\":\n        return float(num)\n    return float(NOMINAL_ML.get(num, round(float(num) * 29.5735)))\n\n\ndef variants(page):\n    for m in re.finditer(r'<script type=\"application/ld\\+json\"[^>]*>(.*?)</script>', page, re.S):\n        try:\n            data = json.loads(m.group(1))\n        except ValueError:\n            continue\n        if isinstance(data, dict) and data.get(\"@type\") == \"ProductGroup\":\n            return [(v.get(\"size\"), v.get(\"sku\"), v.get(\"url\")) for v in data.get(\"hasVariant\", [])]\n    return []\n\n\ndef selected_price(page):\n    m = re.search(r'\"variantLabel\":(null|\"[^\"]*\"),\"productId\":\"[^\"]*\",\"productListPrice\":\"\\$([\\d,.]+)\",'\n                  r'\"productSalePrice\":(null|\"\\$[\\d,.]+\")', page)\n    if not m:\n        return None\n    sale = None if m.group(3) == \"null\" else float(m.group(3).strip('\"$').replace(\",\", \"\"))\n    size = None if m.group(1) == \"null\" else m.group(1).strip('\"')\n    marketplace = '\"productType\":\"3P\"' in page\n    return {\"size\": size, \"list\": float(m.group(2).replace(\",\", \"\")), \"sale\": sale,\n            \"marketplace\": marketplace}\n\n\ndef largest(url):\n    page = fetch(url)\n    vs = [(s, sku, u) for s, sku, u in variants(page) if to_ml(s)]\n    if vs:\n        size, sku, vurl = max(vs, key=lambda v: to_ml(v[0]))\n        if sku and f\"sku={sku}\" not in url:\n            time.sleep(DELAY_S)\n            page = fetch(vurl or re.sub(r\"sku=\\d+\", f\"sku={sku}\", url))\n    p = selected_price(page)\n    if not p:\n        return {\"url\": url, \"error\": \"no price found\"}\n    if p[\"size\"] is None:  # single-size products: use the page's one stated size, if unique\n        found = set(re.findall(r\"(?i)\\b(\\d+(?:\\.\\d+)?)\\s*(?:fl\\.?\\s*)?oz\\b\", page))\n        if len(found) == 1:\n            p[\"size\"] = found.pop() + \" oz\"\n    ml = to_ml(p[\"size\"])\n    assumed = False\n    if ml is None and p[\"marketplace\"]:\n        ml, assumed = ASSUMED_MARKETPLACE_ML, True  # marketplace pages carry no size\n    price = p[\"sale\"] or p[\"list\"]\n    return {\"url\": url, \"size\": p[\"size\"], \"ml\": ml, \"ml_assumed\": assumed,\n            \"list\": p[\"list\"], \"sale\": p[\"sale\"],\n            \"usd_per_100ml\": round(price / ml * 100, 2) if ml else None}\n\n\ndef main(urls_file, out_file=\"ulta_prices.json\"):\n    urls = [l.strip() for l in open(urls_file, encoding=\"utf-8\") if l.strip()]\n    out = []\n    for i, u in enumerate(urls, 1):\n        try:\n            row = largest(u)\n        except Exception as e:  # record and keep going; one page must not stop the run\n            row = {\"url\": u, \"error\": repr(e)}\n        out.append(row)\n        json.dump(out, open(out_file, \"w\", encoding=\"utf-8\"), indent=1)\n        print(i, len(urls), row.get(\"size\"), row.get(\"list\"), row.get(\"sale\"),\n              row.get(\"usd_per_100ml\"), row.get(\"error\", \"\"), u, flush=True)\n        time.sleep(DELAY_S)\n\n\nif __name__ == \"__main__\":\n    main(*sys.argv[1:3])\n",
    "type": "code",
    "lang": "python"
   },

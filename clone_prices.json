@@ -1,0 +1,29 @@
+[
+ {
+  "url": "https://www.ulta.com/p/supremacy-in-oud-eau-de-parfum-mkt77006410?sku=77009977",
+  "size": null,
+  "ml": 100,
+  "ml_assumed": true,
+  "list": 60.0,
+  "sale": null,
+  "usd_per_100ml": 60.0
+ },
+ {
+  "url": "https://www.ulta.com/p/armaf-club-de-nuit-intense-eau-de-toilette-mkt77009826?sku=77015289",
+  "size": "3.6 oz",
+  "ml": 106.0,
+  "ml_assumed": false,
+  "list": 50.0,
+  "sale": 49.99,
+  "usd_per_100ml": 47.16
+ },
+ {
+  "url": "https://www.ulta.com/p/sauvage-elixir-pimprod2027461?sku=2600700",
+  "size": "5.0 oz",
+  "ml": 150.0,
+  "ml_assumed": false,
+  "list": 330.0,
+  "sale": null,
+  "usd_per_100ml": 220.0
+ }
+]

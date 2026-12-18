@@ -3,12 +3,14 @@
 The scripts and data behind the dashboard **"9PM Elixir: where it ranks, and what beats it for the price"**
 (a private Claude artifact: https://claude.ai/artifact/Pw2LEc9t8kU6kGZ1QibrZ2).
 
-The dashboard answers four questions about Afnan 9PM Elixir (Fragrantica score 4.22, 18 Dec 2026):
+The dashboard answers five questions about Afnan 9PM Elixir (Fragrantica score 4.22, 18 Dec 2026):
 
 1. **Where does it rank?** Against all 24,063 Fragrantica perfumes with 26+ votes (Sept 2024 dataset): above 82.8%.
 2. **What scores higher for the same money?** 136 well-rated fragrances re-checked live, 47 with a price.
 3. **Is it safe?** The ingredient lists two shops publish, with a plain safety note per ingredient.
 4. **How low do scores go?** Score bands, and the lowest-rated perfumes with 500+ votes.
+5. **Which cheap brands copy the best fragrances?** 22 hand-checked clone pairs and 8 clone houses compared;
+   the main list's "Copy of" column names the original a clone imitates.
 
 ## The pipeline
 
@@ -22,11 +24,16 @@ shadowing modules; `-X utf8` because `-I` ignores `PYTHONIOENCODING`, and names 
 | Ulta products | `ulta_tiles.py` | `ulta/*.html` (Ulta brand pages, not committed) | `ulta_tiles.json` |
 | Ulta prices | `ulta_product.py price_urls.txt` | `price_urls.txt` | `ulta_prices.json` |
 | Match and review | `match.py`, `rank.py` | the above | `match_review.txt` (checked by hand into `mapping.txt`) |
-| **Dashboard data** | `build_dataset.py` | `results.json`, `live2.json`, `mapping.txt`, `ulta_*.json` | `fragrances.json` |
+| **Dashboard data** | `build_dataset.py` | `results.json`, `live2.json`, `mapping.txt`, `ulta_*.json`, `clone_pairs.txt` | `fragrances.json` |
 | Score spread | `build_bins.py <csv> score_bins.json` | Kaggle `fra_cleaned.csv` (not committed) | `score_bins.json` |
 | Lowest rated | `build_low.py <csv> low_examples.json` | same | `low_examples.json` |
 | Live random sample | `sampler.py <n> sample.json <delay>`, then `build_sample.py sample.json random_sample.json` | Fragrantica | `random_sample.json` |
 | Ingredients | `build_ingredients.py ingredients.json` | lists typed in from Ulta and Beauty Booth | `ingredients.json` |
+| Clone list 1 | download the shared Google Sheet as CSV (`/export?format=csv`) | | `raw/clones/gsheet.csv` |
+| Clone list 2 | `decode_scentclones.py raw/clones/scentclones.html raw/clones/scentclones.json` | ScentClones' Master Fragrance Clone Spreadsheet page (`scentclones.com/?p=2724`) | `raw/clones/scentclones.json` |
+| Clone candidates | `find_clone_pairs.py <csv> raw/clones/gsheet.csv raw/clones/scentclones.json` | both lists + Kaggle csv | `clone_candidates.txt` (checked by hand into `clone_pairs.txt`) |
+| Clone prices | `ulta_product.py clone_price_urls.txt clone_prices.json` | `clone_price_urls.txt` | `clone_prices.json` |
+| **Copies data** | `build_clones.py <csv>` | `clone_pairs.txt`, live scores, Kaggle csv, `mapping.txt`, `ulta_*.json`, `clone_prices.json`, `ulta_tiles.json` | `clone_pairs.json`, `copy_brands.json` |
 
 Each data file is `{rows, meta}`, and `meta` holds the code that made it, so the dashboard's
 Sources panel shows how every number was produced.
@@ -49,6 +56,7 @@ npm install
 python -X utf8 -I build_harness.py
 node harness/shoot.js
 node harness/shoot2.js
+node harness/shoot3.js
 ```
 
 `build_harness.py` wraps the page in a stand-in for the dashboard runtime (`harness/harness.html`, with
@@ -59,8 +67,8 @@ in headless Chromium, print what the page shows, and save PNGs to `harness/`. **
 ### Publish
 
 1. Upload the changed data files to the artifact (Claude's `upload_asset`); note each `/_blob/<id>`.
-2. `MSYS_NO_PATHCONV=1 python -X utf8 -I make_docs.py <bins url> <low url> <sample url>` writes the store
-   documents into `page/`. **In Git Bash, keep `MSYS_NO_PATHCONV=1`**: without it, `/_blob/...` turns
+2. `MSYS_NO_PATHCONV=1 python -X utf8 -I make_docs.py <dataset>=<url> ...` (e.g. `clone_pairs=/_blob/<id>`)
+   writes the store documents into `page/`, only for the datasets you name. **In Git Bash, keep `MSYS_NO_PATHCONV=1`**: without it, `/_blob/...` turns
    into `C:/Program Files/Git/_blob/...`.
 3. Read the live `files/index.html` first: someone may have edited the page with the pencil since.
 4. Write the documents with `db_write_files`, passing `ifVersion`.
@@ -78,3 +86,12 @@ in headless Chromium, print what the page shows, and save PNGs to `harness/`. **
 - **Scores drift down as votes come in.** Afnan 9pm went from 4.50 (6,865 votes, 2024) to 4.32 (19,568, 2026).
 - **Indonesia's BPOM registry is readable.** GET `cekbpom.pom.go.id/all-produk?query=X` for a cookie and the
   `csrf-token` meta, then POST `/produk-dt/all` (form: `draw`, `start`, `length`, `query`) with `X-CSRF-TOKEN`.
+- **Fragrantica's "This perfume reminds me of" list** is drawn by JavaScript (`<similar-perfumes-new>`), so
+  it isn't in the page a script reads. Clone pairs come from two public clone lists instead, plus reviews.
+- **A copy counts** only when both clone lists name it, or one list and a reviewer do; every pair is checked
+  by hand. The fuzzy matcher makes real mistakes (it paired Lattafa "Ramz Silver" with "Ra'ed Silver").
+  ScentClones' "match %" is not used: it is an Amazon-affiliate site.
+- **Reddit (302/403), FragranceNet ("not available in your region" from Indonesia) and Shopify `.json`
+  endpoints (429)** can't be read by script. Niche prices stay a range in the Notes, not data.
+- **`harness/shoot2.js` hovers the histogram only after scrolling it into view.** Before that fix the tooltip
+  check printed `none` even on a working page, because an earlier screenshot had scrolled the chart away.

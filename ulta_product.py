@@ -1,4 +1,7 @@
-"""For each Ulta product URL, find the largest size and its list price; write ulta_prices.json."""
+"""For each Ulta product URL, find the largest size and its list price.
+
+Usage: ulta_product.py <urls file> [out file, default ulta_prices.json]
+"""
 import json
 import re
 import subprocess
@@ -79,7 +82,7 @@ def largest(url):
             "usd_per_100ml": round(price / ml * 100, 2) if ml else None}
 
 
-def main(urls_file):
+def main(urls_file, out_file="ulta_prices.json"):
     urls = [l.strip() for l in open(urls_file, encoding="utf-8") if l.strip()]
     out = []
     for i, u in enumerate(urls, 1):
@@ -88,11 +91,11 @@ def main(urls_file):
         except Exception as e:  # record and keep going; one page must not stop the run
             row = {"url": u, "error": repr(e)}
         out.append(row)
-        json.dump(out, open("ulta_prices.json", "w", encoding="utf-8"), indent=1)
+        json.dump(out, open(out_file, "w", encoding="utf-8"), indent=1)
         print(i, len(urls), row.get("size"), row.get("list"), row.get("sale"),
               row.get("usd_per_100ml"), row.get("error", ""), u, flush=True)
         time.sleep(DELAY_S)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])

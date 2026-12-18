@@ -5,6 +5,7 @@ Inputs (all fetched 18 Dec 2026):
   mapping.txt               hand-checked Fragrantica page -> Ulta product pairs
   ulta_tiles.json           Ulta brand-page products (ulta_tiles.py)
   ulta_prices.json          largest bottle and its price per product (ulta_product.py)
+  clone_pairs.txt           hand-checked copies of top fragrances (for the "Copy of" column)
 """
 import html
 import json
@@ -60,8 +61,19 @@ def load_prices():
     return out
 
 
+def load_copies():
+    """Copy's Fragrantica id -> (original, original house), from the hand-checked clone_pairs.txt."""
+    out = {}
+    for line in open("clone_pairs.txt", encoding="utf-8"):
+        if line.strip() and not line.startswith("#"):
+            f = line.split("|")
+            if f[3] != "-":
+                out[f[3]] = (f[1], f[2])
+    return out
+
+
 def build():
-    live, priced = load_live(), load_prices()
+    live, priced, copies = load_live(), load_prices(), load_copies()
     base_accords = set(BASELINE["accords"])
     rows = []
     for pid, r in live.items():
@@ -78,7 +90,8 @@ def build():
                "fragrantica_url": "https://www.fragrantica.com" + r["path"],
                "sold_at_ulta": pid in priced, "ulta_url": None, "ulta_name": None,
                "bottle": None, "ml": None, "ml_assumed": False, "price_usd": None,
-               "usd_per_100ml": None, "best_value": False, "is_9pm_elixir": pid == BASELINE_ID}
+               "usd_per_100ml": None, "best_value": False, "is_9pm_elixir": pid == BASELINE_ID,
+               "copy_of": copies.get(pid, (None, None))[0], "copy_of_house": copies.get(pid, (None, None))[1]}
         if pid in priced:
             tile, p = priced[pid]
             row.update({"ulta_url": p["url"], "ulta_name": tile["title"], "ml": p["ml"],
@@ -103,6 +116,8 @@ def main():
     meta = [{"label": "Scores", "value": "Fragrantica perfume pages, read 18 Dec 2026 (star rating out of 5 and vote count as shown on each page)"},
             {"label": "Prices", "value": "Ulta Beauty (US) product pages, read 18 Dec 2026: list price in USD of the largest bottle; marketplace listings (Afnan, Lattafa, French Avenue) give no size, so 100 ml is assumed"},
             {"label": "Which fragrances", "value": "Fragrances linked from the 9PM Elixir page, plus the top-rated men's and unisex fragrances in a Sept 2024 Fragrantica dataset, all re-checked live; only 1,000+ votes and a score of at least 4.22"},
+            {"label": "Copy of", "value": "The top-rated original a fragrance copies, when both clone lists, or a list and reviewers, say so (see the clone_pairs dataset)"},
+            {"label": "clone_pairs.txt (copies, checked by hand)", "value": open("clone_pairs.txt", encoding="utf-8").read()},
             {"label": "build_dataset.py", "value": code["build_dataset.py"], "type": "code", "lang": "python"},
             {"label": "scrape.py", "value": code["scrape.py"], "type": "code", "lang": "python"},
             {"label": "ulta_product.py", "value": code["ulta_product.py"], "type": "code", "lang": "python"},

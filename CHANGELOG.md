@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 — 2026-12-18
+
+- Cheap copies of the top fragrances: 22 clones each named by two public clone lists, or one list and
+  reviewers, checked by hand, with both scores, US prices per 100 ml, and review links.
+- Copy brands compared: typical score, share scoring 4+, typical Ulta price per 100 ml, and what each copies.
+- The main list's new "Copy of" column names the original a clone imitates (11 of the 136 fragrances).
+- `make_docs.py` takes `<dataset>=<url>` pairs and writes only the datasets named.
+- `harness/shoot3.js` tests the copies section; `harness/shoot2.js` scrolls the histogram into view before hovering.
+
 ## 0.1.0 — 2026-12-18
 
 - Fragrantica scores for 136 well-rated fragrances read live, matched by hand to 47 Ulta products with

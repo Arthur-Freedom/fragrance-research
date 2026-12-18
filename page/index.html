@@ -80,6 +80,40 @@
 .fx-sizekey svg{display:block;overflow:visible}
 .fx-buy{align-self:flex-start;margin-top:4px;color:var(--color-fg);text-decoration:underline;text-underline-offset:2px}
 .fx-tag-plain{color:var(--color-fg);background:none;border:1px solid var(--color-border-line)}
+.fx-copies{container-type:inline-size}
+.fx-copies .fx-h3:first-of-type{margin-top:0}
+.fx-pairs .fx-pname,.fx-brands .fx-pname{font-weight:var(--cds-font-weight-medium);min-width:120px}
+.fx-pairs .fx-pname .fx-house,.fx-brands .fx-pname .fx-house{font-weight:normal}
+.fx-pairs .fx-pnote{min-width:170px;line-height:1.4}
+.fx-old{display:block;color:var(--cds-text-secondary)}
+@container (max-width:560px){
+.fx-pairs,.fx-pairs tbody{display:block}
+.fx-pairs thead{display:none}
+.fx-pairs tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--cds-gap-sm);row-gap:2px;padding:8px 0;border-bottom:1px solid var(--color-border-line)}
+.fx-pairs tbody td{border:0;padding:0;min-width:0}
+.fx-pairs .fx-pcopy::before{content:"Copy: ";font-weight:normal}
+.fx-pairs .fx-pnote,.fx-pairs .fx-links,.fx-pairs .fx-pprice,.fx-pairs .fx-pev{grid-column:1 / -1;text-align:left}
+.fx-pairs .fx-pname{min-width:0}
+.fx-pairs .fx-pprice.fx-none{display:none}
+.fx-pairs .fx-pprice::after{content:" per 100 ml"}
+.fx-pairs .fx-pev::before{content:"Named by: "}
+.fx-pairs .fx-pnote.fx-none{display:none}
+.fx-brands,.fx-brands tbody{display:block}
+.fx-brands thead{display:none}
+.fx-brands tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--cds-gap-sm);row-gap:2px;padding:8px 0;border-bottom:1px solid var(--color-border-line)}
+.fx-brands tbody td{border:0;padding:0;min-width:0}
+.fx-brands .fx-pname{min-width:0}
+.fx-brands .fx-bscore::before{content:"typical score ";color:var(--cds-text-secondary)}
+.fx-brands .fx-bscore.fx-new::before{content:none}
+.fx-brands .fx-bshare{text-align:left}
+.fx-brands .fx-bshare::before{content:"Scoring 4+: "}
+.fx-brands .fx-bn::after{content:" perfumes rated"}
+.fx-brands .fx-bprice,.fx-brands .fx-bcopies{grid-column:1 / -1;text-align:left}
+.fx-brands .fx-bprice::before{content:"US$ per 100 ml: "}
+.fx-brands .fx-bcopies::before{content:"Copies: "}
+.fx-brands .fx-none{display:none}
+}
+.fx-links a,.fx-nowrap{white-space:nowrap}
 </style>
 
 <div class="fx">
@@ -169,9 +203,51 @@
     <div class="fx-chart" data-draw="scatter" data-source="fragrances"></div>
   </section>
 
+  <section class="fx-card fx-copies" id="fx-copies" data-embeddable>
+    <h2 class="fx-h">Cheap copies of the top fragrances</h2>
+    <p class="fx-cap">Clone houses, most of them from the United Arab Emirates, sell scents made to smell like famous expensive ones, usually for about US$40 to $60 per 100 ml. Niche originals cost several times that. Below are the top-rated men's and unisex fragrances that have a well-known copy. A copy counts here when two separate clone lists both name it, or one list and reviewers do.</p>
+    <p class="fx-pct">Best rated: <b data-draw="pick-best" class="dash-skeleton">—</b>. Cheapest at Ulta: <b data-draw="pick-cheap" class="dash-skeleton">—</b>. Copies usually score a little below their original, but <b data-draw="n-higher" data-source="copy_vs_original" data-field="copy_higher" data-row="0" class="dash-skeleton">—</b> of the <b data-draw="n-both" data-source="copy_vs_original" data-field="pairs_scored" data-row="0" class="dash-skeleton">—</b> here score higher.</p>
+    <h3 class="fx-h3">Which copy brands score best</h3>
+    <p class="fx-cap">How each brand's popular perfumes (500+ votes) score on Fragrantica, in the September 2024 data. The typical score is the middle one. Fragrance World and Khadlaj grew big after that, so they have no figures here yet. Click a brand to search Shopee.</p>
+    <div class="fx-tablewrap">
+      <table class="fx-table fx-brands" data-source="copy_brands" data-row-key="brand">
+        <thead>
+          <tr>
+            <th data-field="brand">Brand</th>
+            <th data-field="median_score_2024" class="fx-num">Typical score</th>
+            <th data-field="share_4plus_2024" class="fx-num">Scoring 4+</th>
+            <th data-field="popular_2024" class="fx-num">Perfumes rated</th>
+            <th data-field="usd_per_100ml_typical" class="fx-num">US$ per 100 ml</th>
+            <th data-field="originals_copied">Top fragrances it copies</th>
+          </tr>
+        </thead>
+        <tbody data-draw="brand-rows"></tbody>
+      </table>
+    </div>
+    <h3 class="fx-h3">The copies, side by side</h3>
+    <p class="fx-cap">Scores show how well people rate each one, not how alike they smell: reviewers often find a copy matches at first and drifts later. A score marked 2024 is from the September 2024 data; the rest were read on 18 Dec 2026.</p>
+    <div class="fx-tablewrap">
+      <table class="fx-table fx-pairs" data-source="clone_pairs" data-row-key="original_id,copy_key">
+        <thead>
+          <tr>
+            <th data-field="original">Original</th>
+            <th data-field="original_score" class="fx-num">Score</th>
+            <th data-field="copy">Copy</th>
+            <th data-field="copy_score" class="fx-num">Score</th>
+            <th data-field="copy_usd_per_100ml" class="fx-num">US$ per 100 ml</th>
+            <th data-field="evidence">Named by</th>
+            <th data-field="reviewers_say">What reviewers say</th>
+            <th>Links</th>
+          </tr>
+        </thead>
+        <tbody data-draw="pair-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="fx-card" id="fx-list" data-embeddable>
     <h2 class="fx-h">Every fragrance checked</h2>
-    <p class="fx-cap">Shared accords counts how many of 9PM Elixir's five main accords (warm spicy, vanilla, aromatic, fresh spicy, leather) a fragrance also has, as a rough guide to how alike they smell. Click a column heading to sort.</p>
+    <p class="fx-cap">Copy of names the famous fragrance a clone is made to smell like (see the copies above). Shared accords counts how many of 9PM Elixir's five main accords (warm spicy, vanilla, aromatic, fresh spicy, leather) a fragrance also has, as a rough guide to how alike they smell. Click a column heading to sort.</p>
     <div class="fx-controls">
       <label class="fx-small" for="fx-show">Show</label>
       <select class="dash-select" id="fx-show">
@@ -184,6 +260,7 @@
         <thead>
           <tr>
             <th data-field="name" aria-sort="none"><button type="button" data-sort="name">Fragrance</button></th>
+            <th data-field="copy_of">Copy of</th>
             <th data-field="score" class="fx-num" aria-sort="descending"><button type="button" data-sort="score">Score</button></th>
             <th data-field="votes" class="fx-num" aria-sort="none"><button type="button" data-sort="votes">Votes</button></th>
             <th data-field="usd_per_100ml" class="fx-num" aria-sort="none"><button type="button" data-sort="usd_per_100ml">US$ per 100 ml</button></th>
@@ -235,6 +312,10 @@
       <li>Ulta's marketplace listings (Afnan, Lattafa, French Avenue) don't state a bottle size. These brands almost always sell 100 ml, so 100 ml is assumed.</li>
       <li>Niche houses such as Parfums de Marly, Xerjoff, Creed, Kilian, Roja and Louis Vuitton aren't sold at Ulta, so they have no price here, though Shopee may still have them.</li>
       <li>"For men" and "Unisex" are Fragrantica's labels. 9PM Elixir itself is labelled unisex.</li>
+      <li>The copies come from two public clone lists, read on 18 Dec 2026: a <a href="https://docs.google.com/spreadsheets/d/1aj6VLPhKYIbdiNA6zxZfi87VfEEmD52b/edit" target="_blank" rel="noopener">shared spreadsheet</a> of more than 1,000 original-and-copy pairs, and ScentClones' <a href="https://scentclones.com/?p=2724" target="_blank" rel="noopener">"Master Fragrance Clone Spreadsheet"</a> (469 entries). The two lists often disagree, so a copy is shown only when both name it, or one does and reviewers agree. Each pair was then checked by hand. ScentClones earns from shop links, so its "match %" figures aren't used.</li>
+      <li>Fragrantica's own "this perfume reminds me of" votes would be a better check of which copy smells closest, but Fragrantica blocked automated reading on 18 Dec 2026.</li>
+      <li>A brand's US price is the middle price of its single-bottle listings on Ulta's marketplace, with 100 ml assumed. Al Haramain, Maison Alhambra, Rasasi and Khadlaj aren't sold at Ulta.</li>
+      <li>Niche originals aren't sold at Ulta either. Their shops ask roughly US$300 to $500 per 100 ml: for example about $385 for 100 ml of Creed Aventus at <a href="https://www.harrods.com/en-pe/p/creed-aventus-eau-de-parfum-100ml-000000000005634391" target="_blank" rel="noopener">Harrods</a>, $400 for 125 ml of Layton or Althaïr on <a href="https://us.parfums-de-marly.com/products/layton" target="_blank" rel="noopener">Parfums de Marly's US site</a>, and $245 for 50 ml of God of Fire at <a href="https://www.harrods.com/en-jm/designers/stephane-humbert-lucas" target="_blank" rel="noopener">Harrods</a>. Dior's Sauvage Elixir is $220 per 100 ml at Ulta.</li>
       <li>The ingredient lists are from <a href="https://www.ulta.com/p/9-pm-elixir-extrait-de-parfum-mkt77006374?sku=77009941" target="_blank" rel="noopener">Ulta</a> and <a href="https://beautyboothqa.com/product/afnan-9pm-elixir-extrait-de-parfum-spray-fragrance-for-unisex-100ml" target="_blank" rel="noopener">Beauty Booth</a> (Qatar), read on 18 Dec 2026. The safety notes summarise the EU's <a href="https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-products-specific-topics/fragrance-allergens-labelling_en" target="_blank" rel="noopener">fragrance allergen labelling rules</a> (Regulation 2023/1545), the EU scientific committee's <a href="https://ec.europa.eu/health/scientific_committees/opinions_layman/perfume-allergies/en" target="_blank" rel="noopener">2012 opinion on perfume allergies</a> (the 1 to 3% figure), IFRA's <a href="https://ifrafragrance.org/latest-updates/furocoumarins-update" target="_blank" rel="noopener">limits on citrus oils</a>, and UK Trading Standards' <a href="https://www.gov.uk/government/news/ipo-campaign-launched-as-toxins-found-in-counterfeit-beauty-products" target="_blank" rel="noopener">tests of seized fakes</a> (October 2026).</li>
     </ul>
   </details>
@@ -268,7 +349,8 @@ window.fx = {
   },
   shopee(r) {
     const name = String(r.name).replace(/\s+(19|20)\d\d$/, '');
-    const words = name.toLowerCase().includes(String(r.house).toLowerCase()) ? name : name + ' ' + r.house;
+    const house = String(r.house).replace(/\s+Perfumes$/i, ''); // "Lattafa Perfumes" is "Lattafa" on Shopee
+    const words = name.toLowerCase().includes(house.toLowerCase()) ? name : name + ' ' + house;
     return 'https://shopee.co.id/search?keyword=' + encodeURIComponent(words);
   },
   SIZE_VOTES: 30000,
@@ -784,6 +866,143 @@ window.fxd = {
 </script>
 
 <script>
+dash.calc('copy_vs_original', {
+  inputs: ['clone_pairs'],
+  title: 'Copies against their originals',
+  description: 'Of the copy-and-original pairs where both have a Fragrantica score: how many there are, how many copies score higher than their original, and the middle gap (copy score minus original score).',
+  fn: (clone_pairs) => {
+    const both = clone_pairs.filter((r) => r.copy_score != null && r.original_score != null);
+    const gaps = both.map((r) => Math.round((r.copy_score - r.original_score) * 100)).sort((a, b) => a - b);
+    const n = gaps.length;
+    const mid = n ? (n % 2 ? gaps[(n - 1) / 2] : (gaps[n / 2 - 1] + gaps[n / 2]) / 2) / 100 : null;
+    return [{ pairs_scored: n, copy_higher: both.filter((r) => r.copy_score > r.original_score).length, median_gap: mid }];
+  }
+});
+
+dash.calc('copy_brand_picks', {
+  inputs: ['copy_brands'],
+  title: 'Best-rated and cheapest copy brand',
+  description: 'The copy brand whose popular perfumes have the highest typical (middle) score in the 2024 data, and the one with the lowest typical Ulta price per 100 ml.',
+  fn: (copy_brands) => {
+    const rated = copy_brands.filter((r) => r.median_score_2024 != null)
+      .sort((a, b) => b.median_score_2024 - a.median_score_2024 || b.popular_2024 - a.popular_2024);
+    const priced = copy_brands.filter((r) => r.usd_per_100ml_typical != null)
+      .sort((a, b) => a.usd_per_100ml_typical - b.usd_per_100ml_typical);
+    const out = [];
+    if (rated.length) out.push({ pick: 'best', brand: rated[0].brand, value: rated[0].median_score_2024 });
+    if (priced.length) out.push({ pick: 'cheapest', brand: priced[0].brand, value: priced[0].usd_per_100ml_typical });
+    return out;
+  }
+});
+
+(function () {
+  function linkTo(href, text) {
+    const url = fx.safeUrl(href);
+    const a = url ? fx.el('a', null, text) : fx.el('span', null, text);
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  }
+
+  function scoreCell(score, when) {
+    const td = fx.el('td', 'fx-num', score != null ? fx.score(score) : 'not rated');
+    if (score != null && when === 'Sept 2024') td.append(fx.el('span', 'fx-old fx-small', '2024'));
+    return td;
+  }
+
+  function errorRow(tbody, cols, text) {
+    const tr = document.createElement('tr');
+    const td = fx.el('td', null, text);
+    td.colSpan = cols;
+    tr.append(td);
+    tbody.append(tr);
+  }
+
+  function pickText(name, pick, fmt) {
+    dash.draw(name, (el) => {
+      const c = dash.data('copy_brand_picks');
+      if (c.status !== 'loading') el.classList.remove('dash-skeleton');
+      const r = c.status === 'ok' && Array.isArray(c.data) ? c.data.find((x) => x.pick === pick) : null;
+      if (!r) { el.textContent = '—'; return; }
+      const mk = (field, text) => {
+        const s = fx.el('span', null, text);
+        s.setAttribute('data-source', 'copy_brand_picks');
+        s.setAttribute('data-field', field);
+        s.setAttribute('data-where', 'pick=' + encodeURIComponent(pick));
+        return s;
+      };
+      el.replaceChildren(mk('brand', r.brand), ' (', mk('value', fmt(r.value)), ')');
+    });
+  }
+  pickText('pick-best', 'best', (v) => 'typical score ' + fx.score(v));
+  pickText('pick-cheap', 'cheapest', (v) => fx.usd(v) + ' per 100 ml');
+
+  [['n-higher', 'copy_higher'], ['n-both', 'pairs_scored']].forEach(([name, field]) => {
+    dash.draw(name, (el) => {
+      const c = dash.data('copy_vs_original');
+      if (c.status !== 'loading') el.classList.remove('dash-skeleton');
+      el.textContent = c.status === 'ok' && c.data && c.data.length ? fx.num(c.data[0][field]) : '—';
+    });
+  });
+
+  dash.draw('brand-rows', (tbody) => {
+    const d = dash.data('copy_brands');
+    const p = dash.data('copy_brand_picks');
+    tbody.replaceChildren();
+    if (d.status === 'error') { errorRow(tbody, 6, "Couldn't load the brand figures."); return; }
+    if (d.status !== 'ok') return;
+    const picks = p.status === 'ok' && Array.isArray(p.data) ? p.data : [];
+    const col = fx.colors();
+    d.data.forEach((r) => {
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-key', encodeURIComponent(r.brand));
+      const name = fx.el('td', 'fx-pname');
+      const search = String(r.brand).split(' / ').pop();
+      name.append(linkTo('https://shopee.co.id/search?keyword=' + encodeURIComponent(search + ' perfume'), r.brand));
+      picks.filter((x) => x.brand === r.brand).forEach((x) => {
+        const best = x.pick === 'best';
+        const t = fx.el('span', best ? 'fx-tag' : 'fx-tag fx-tag-plain', best ? 'Best rated' : 'Cheapest');
+        if (best) t.style.background = col.best;
+        name.append(t);
+      });
+      if (r.best_2024) name.append(fx.el('span', 'fx-house', 'Best: ' + r.best_2024 + ' ' + fx.score(r.best_2024_score)));
+      const none = r.median_score_2024 == null;
+      tr.append(name,
+        fx.el('td', 'fx-num fx-bscore' + (none ? ' fx-new' : ''), none ? 'too new' : fx.score(r.median_score_2024)),
+        fx.el('td', 'fx-num fx-bshare' + (none ? ' fx-none' : ''), none ? '—' : r.share_4plus_2024 + '%'),
+        fx.el('td', 'fx-num fx-bn' + (none ? ' fx-none' : ''), none ? '—' : fx.num(r.popular_2024)),
+        fx.el('td', 'fx-num fx-bprice', r.usd_per_100ml_typical != null ? fx.usd(r.usd_per_100ml_typical) : 'not at Ulta'),
+        fx.el('td', 'fx-bcopies', r.originals_copied || '—'));
+      tbody.append(tr);
+    });
+  });
+
+  dash.draw('pair-rows', (tbody) => {
+    const d = dash.data('clone_pairs');
+    tbody.replaceChildren();
+    if (d.status === 'error') { errorRow(tbody, 8, "Couldn't load the list of copies."); return; }
+    if (d.status !== 'ok') return;
+    d.data.forEach((r) => {
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-key', encodeURIComponent(r.original_id) + ',' + encodeURIComponent(r.copy_key));
+      const orig = fx.el('td', 'fx-pname');
+      orig.append(linkTo(r.original_url, r.original), fx.el('span', 'fx-house', r.original_house));
+      const copy = fx.el('td', 'fx-pname fx-pcopy');
+      copy.append(linkTo(r.copy_url, r.copy), fx.el('span', 'fx-house', r.copy_house));
+      const price = fx.el('td', 'fx-num fx-pprice' + (r.copy_usd_per_100ml == null ? ' fx-none' : ''),
+        r.copy_usd_per_100ml != null ? fx.usd(r.copy_usd_per_100ml) : '—');
+      const note = fx.el('td', 'fx-pnote' + (r.reviewers_say ? '' : ' fx-none'), r.reviewers_say || '—');
+      const links = fx.el('td', 'fx-links');
+      links.append(linkTo(fx.shopee({ name: r.copy, house: r.copy_house }), 'Shopee'));
+      String(r.review_links || '').split(/\s+/).filter(Boolean).forEach((u, i) => links.append(linkTo(u, 'Review ' + (i + 1))));
+      tr.append(orig, scoreCell(r.original_score, r.original_score_read), copy, scoreCell(r.copy_score, r.copy_score_read),
+        price, fx.el('td', 'fx-pev', r.evidence), note, links);
+      tbody.append(tr);
+    });
+  });
+})();
+</script>
+
+<script>
 (function () {
   const NUMERIC = { score: 1, votes: 1, usd_per_100ml: 1, price_usd: 1, shared_accords: 1 };
 
@@ -841,13 +1060,15 @@ window.fxd = {
     if (r.best_value === true) { const t = fx.el('span', 'fx-tag', 'Best value'); t.style.background = col.best; nameTd.append(t); }
     if (r.is_9pm_elixir === true) { const t = fx.el('span', 'fx-tag', 'Yours'); t.style.background = col.mine; nameTd.append(t); }
     nameTd.append(fx.el('span', 'fx-house', r.house));
+    const copyTd = cell(tr, r.copy_of ? null : '—');
+    if (r.copy_of) copyTd.append(fx.el('span', null, r.copy_of), fx.el('span', 'fx-house', r.copy_of_house));
     cell(tr, fx.score(r.score), 'fx-num');
     cell(tr, fx.num(r.votes), 'fx-num');
     cell(tr, r.usd_per_100ml != null ? fx.usd(r.usd_per_100ml) : 'no price', 'fx-num');
     cell(tr, r.price_usd != null ? fx.usd2(r.price_usd) : '—', 'fx-num');
     cell(tr, r.bottle || '—');
     cell(tr, r.shared_accords + '/5', 'fx-num');
-    cell(tr, r.label);
+    cell(tr, r.label, 'fx-nowrap');
     const links = cell(tr, null, 'fx-links');
     const f = fx.safeUrl(r.fragrantica_url);
     [[fx.shopee(r), 'Shopee'], [f, 'Fragrantica']].forEach(([href, text]) => {
@@ -865,7 +1086,7 @@ window.fxd = {
     if (d.status === 'error') {
       const tr = document.createElement('tr');
       const td = fx.el('td', null, "Couldn't load the fragrance data.");
-      td.colSpan = 9;
+      td.colSpan = 10;
       tr.append(td);
       tbody.append(tr);
       return;

@@ -12,6 +12,8 @@ DATASETS = {
     "low_examples": "low_examples.json",
     "random_sample": "random_sample.json",
     "ingredients": "ingredients.json",
+    "clone_pairs": "clone_pairs.json",
+    "copy_brands": "copy_brands.json",
 }
 HEAD = "harness/head.html"  # the stand-in page's <head>: design tokens and d3
 OUT = "harness/harness.html"

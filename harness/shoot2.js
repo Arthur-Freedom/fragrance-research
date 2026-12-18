@@ -45,8 +45,9 @@ async function facts(page) {
 
     await page.locator('#fx-health').screenshot({ path: path.join(dir, `w${w}-health.png`) });
     // hover the bar just right of the 9PM Elixir line (4.20-4.24)
+    await page.locator('.fx-hist').scrollIntoViewIfNeeded(); // the health screenshot scrolled it away
     const line = await page.locator('.fx-hist svg > line').boundingBox();
-    await page.mouse.move(line.x + 3, line.y + line.height - 20);
+    await page.mouse.move(line.x + 3, line.y + line.height - 20, { steps: 4 }); // one jump can miss the pointermove
     await page.waitForTimeout(150);
     console.log('TIP', w, await page.evaluate(() => { const t = document.querySelector('.fx-hist .fx-tip'); return t.style.display + ' | ' + t.textContent; }));
     await page.locator('.fx-hist').screenshot({ path: path.join(dir, `w${w}-hist-tip.png`) });

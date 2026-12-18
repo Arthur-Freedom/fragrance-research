@@ -1,0 +1,116 @@
+{
+ "rows": [
+  {
+   "brand": "Afnan",
+   "top_copies": 3,
+   "originals_copied": "Oud for Greatness, Tygar, Ultra Male",
+   "popular_2024": 8,
+   "median_score_2024": 4.32,
+   "share_4plus_2024": 100,
+   "best_2024": "9pm",
+   "best_2024_score": 4.5,
+   "usd_per_100ml_typical": 50.0,
+   "ulta_listings": 40
+  },
+  {
+   "brand": "Al Haramain",
+   "top_copies": 1,
+   "originals_copied": "Layton",
+   "popular_2024": 9,
+   "median_score_2024": 4.27,
+   "share_4plus_2024": 78,
+   "best_2024": "Détour Noir",
+   "best_2024_score": 4.41,
+   "usd_per_100ml_typical": null,
+   "ulta_listings": 0
+  },
+  {
+   "brand": "Maison Alhambra",
+   "top_copies": 2,
+   "originals_copied": "Angels' Share, Herod",
+   "popular_2024": 8,
+   "median_score_2024": 4.22,
+   "share_4plus_2024": 88,
+   "best_2024": "Kismet Angel",
+   "best_2024_score": 4.48,
+   "usd_per_100ml_typical": null,
+   "ulta_listings": 0
+  },
+  {
+   "brand": "Rasasi",
+   "top_copies": 3,
+   "originals_copied": "Green Irish Tweed, Imagination, Le Male Elixir",
+   "popular_2024": 11,
+   "median_score_2024": 4.22,
+   "share_4plus_2024": 100,
+   "best_2024": "La Yuqawam Homme",
+   "best_2024_score": 4.42,
+   "usd_per_100ml_typical": null,
+   "ulta_listings": 0
+  },
+  {
+   "brand": "Armaf",
+   "top_copies": 3,
+   "originals_copied": "Aventus, Green Irish Tweed, Millésime Impérial",
+   "popular_2024": 22,
+   "median_score_2024": 4.15,
+   "share_4plus_2024": 82,
+   "best_2024": "Club de Nuit Intense Man Limited Edition Parfum",
+   "best_2024_score": 4.53,
+   "usd_per_100ml_typical": 49.5,
+   "ulta_listings": 21
+  },
+  {
+   "brand": "Lattafa",
+   "top_copies": 5,
+   "originals_copied": "Angels' Share, Gris Charnel, Sauvage Elixir, Tygar, Ultra Male",
+   "popular_2024": 40,
+   "median_score_2024": 4.15,
+   "share_4plus_2024": 78,
+   "best_2024": "Khamrah Qahwa",
+   "best_2024_score": 4.49,
+   "usd_per_100ml_typical": 40.99,
+   "ulta_listings": 28
+  },
+  {
+   "brand": "Fragrance World / French Avenue",
+   "top_copies": 3,
+   "originals_copied": "Althaïr, God of Fire, Tuxedo",
+   "popular_2024": 0,
+   "median_score_2024": null,
+   "share_4plus_2024": null,
+   "best_2024": null,
+   "best_2024_score": null,
+   "usd_per_100ml_typical": 50.0,
+   "ulta_listings": 32
+  },
+  {
+   "brand": "Khadlaj",
+   "top_copies": 2,
+   "originals_copied": "Arabians Tonka, Le Beau Le Parfum",
+   "popular_2024": 0,
+   "median_score_2024": null,
+   "share_4plus_2024": null,
+   "best_2024": null,
+   "best_2024_score": null,
+   "usd_per_100ml_typical": null,
+   "ulta_listings": 0
+  }
+ ],
+ "meta": [
+  {
+   "label": "What it shows",
+   "value": "For each copy brand in the pairs list: how its popular perfumes (500+ votes) score in the Sept 2024 Fragrantica dataset, and its typical Ulta price"
+  },
+  {
+   "label": "Typical price",
+   "value": "Median price of the brand's single-bottle Ulta marketplace listings, 18 Dec 2026 (sale price where there is one; 100 ml assumed)"
+  },
+  {
+   "label": "build_clones.py",
+   "value": "\"\"\"Build clone_pairs.json and copy_brands.json ({rows, meta}) for the \"cheap copies\" section.\n\nUsage: build_clones.py <fra_cleaned.csv>\n\nInputs:\n  clone_pairs.txt         hand-checked original -> copy pairs, with evidence and review links\n  results.json, live2.json  live Fragrantica reads, 18 Dec 2026 (preferred for scores)\n  fra_cleaned.csv         the Sept 2024 Fragrantica dataset (scores for pages not read live; brand stats)\n  ulta_prices.json, clone_prices.json, mapping.txt  Ulta prices (ulta_product.py)\n  ulta_tiles.json         every Ulta listing of a brand, for each copy brand's typical price\n\"\"\"\nimport csv\nimport importlib.util\nimport json\nimport re\nimport statistics\nimport sys\n\nspec = importlib.util.spec_from_file_location(\"build_dataset\", \"build_dataset.py\")\nbd = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(bd)\n\nBRAND_VOTES = 500  # a brand's \"popular\" perfumes: 500+ votes in the 2024 dataset\nGOOD_SCORE = 4.0\nEVIDENCE = {\"both-lists\": \"Both lists\", \"list+reviews\": \"A list and reviewers\", \"reviews\": \"Reviewers\"}\n# Each copy brand: its Fragrantica slugs in the 2024 dataset and its name on Ulta\nBRANDS = [\n    (\"Afnan\", [\"afnan\"], [\"afnan\"]),\n    (\"Al Haramain\", [\"al-haramain-perfumes\"], []),\n    (\"Armaf\", [\"armaf\"], [\"armaf\"]),\n    (\"Fragrance World / French Avenue\", [\"fragrance-world\", \"french-avenue\"], [\"french avenue\"]),\n    (\"Khadlaj\", [\"khadlaj-perfumes\", \"khadlaj\"], []),\n    (\"Lattafa\", [\"lattafa-perfumes\"], [\"lattafa\"]),\n    (\"Maison Alhambra\", [\"maison-alhambra\"], []),\n    (\"Rasasi\", [\"rasasi\"], []),\n]\nHOUSE_TO_BRAND = {\"Afnan\": \"Afnan\", \"Al Haramain Perfumes\": \"Al Haramain\", \"Armaf\": \"Armaf\",\n                  \"Fragrance World\": \"Fragrance World / French Avenue\",\n                  \"French Avenue\": \"Fragrance World / French Avenue\", \"Khadlaj Perfumes\": \"Khadlaj\",\n                  \"Lattafa Perfumes\": \"Lattafa\", \"Maison Alhambra\": \"Maison Alhambra\", \"Rasasi\": \"Rasasi\"}\nNOT_A_BOTTLE = re.compile(r\"(?i)\\b(set|kit|deodorant|body|mist|oil|gift|travel|sample|hair|candle|lotion|wash|vial)\\b\")\n\n\ndef load_pairs():\n    rows = []\n    for line in open(\"clone_pairs.txt\", encoding=\"utf-8\"):\n        if not line.strip() or line.startswith(\"#\"):\n            continue\n        f = line.rstrip(\"\\n\").split(\"|\")\n        if len(f) != 9 or f[6] not in EVIDENCE:\n            raise SystemExit(\"bad line in clone_pairs.txt: \" + line)\n        rows.append(dict(zip([\"o_id\", \"o_name\", \"o_house\", \"c_id\", \"c_name\", \"c_house\", \"evidence\", \"note\", \"links\"], f)))\n    return rows\n\n\ndef load_kaggle(path):\n    by_id, by_brand = {}, {}\n    with open(path, encoding=\"cp1252\", newline=\"\") as f:\n        for r in csv.DictReader(f, delimiter=\";\"):\n            row = {\"score\": float(r[\"Rating Value\"].replace(\",\", \".\")), \"votes\": int(r[\"Rating Count\"]),\n                   \"url\": r[\"url\"], \"slug\": r[\"Perfume\"]}\n            by_id[re.search(r\"-(\\d+)\\.html$\", r[\"url\"]).group(1)] = row\n            by_brand.setdefault(r[\"Brand\"], []).append(row)\n    return by_id, by_brand\n\n\ndef load_prices():\n    \"\"\"Fragrantica id -> US$ per 100 ml, from the hand-checked Ulta pairs.\"\"\"\n    prices = {p[\"url\"].split(\"?\")[0]: p for f in (\"ulta_prices.json\", \"clone_prices.json\")\n              for p in json.load(open(f, encoding=\"utf-8\")) if p.get(\"usd_per_100ml\")}\n    out = {}\n    for line in open(\"mapping.txt\", encoding=\"utf-8\"):\n        path, frag = line.strip().split(\"|\")\n        p = prices.get(\"https://www.ulta.com/p/\" + frag)\n        if p:\n            out[bd.perfume_id(path)] = p\n    return out\n\n\nCLONE_PRICE_IDS = {  # Fragrantica id -> its listing in clone_price_urls.txt (checked by hand)\n    \"68283\": \"https://www.ulta.com/p/supremacy-in-oud-eau-de-parfum-mkt77006410\",\n    \"34696\": \"https://www.ulta.com/p/armaf-club-de-nuit-intense-eau-de-toilette-mkt77009826\",\n    \"68415\": \"https://www.ulta.com/p/sauvage-elixir-pimprod2027461\",\n}\n\n\ndef score_of(pid, live, kaggle):\n    if pid in live and live[pid].get(\"rating\") is not None:\n        r = live[pid]\n        return r[\"rating\"], r[\"votes\"], \"18 Dec 2026\", \"https://www.fragrantica.com\" + r[\"path\"]\n    if pid in kaggle:\n        k = kaggle[pid]\n        return k[\"score\"], k[\"votes\"], \"Sept 2024\", k[\"url\"]\n    return None, None, None, None\n\n\ndef pair_rows(pairs, live, kaggle, prices):\n    clone_prices = {p[\"url\"].split(\"?\")[0]: p for p in json.load(open(\"clone_prices.json\", encoding=\"utf-8\"))}\n    rows = []\n    for p in pairs:\n        os_, ov, ow, ourl = score_of(p[\"o_id\"], live, kaggle)\n        cs, cv, cw, curl = score_of(p[\"c_id\"], live, kaggle) if p[\"c_id\"] != \"-\" else (None, None, None, None)\n        if os_ is None:\n            raise SystemExit(\"no score for original \" + p[\"o_name\"])\n\n        def usd(pid):\n            if pid in prices:\n                return prices[pid][\"usd_per_100ml\"]\n            if pid in CLONE_PRICE_IDS:\n                return clone_prices[CLONE_PRICE_IDS[pid]][\"usd_per_100ml\"]\n            return None\n        rows.append({\n            \"original_id\": p[\"o_id\"], \"original\": p[\"o_name\"], \"original_house\": p[\"o_house\"],\n            \"original_score\": os_, \"original_votes\": ov, \"original_score_read\": ow, \"original_url\": ourl,\n            \"original_usd_per_100ml\": usd(p[\"o_id\"]),\n            \"copy_key\": p[\"c_id\"] if p[\"c_id\"] != \"-\" else p[\"c_house\"] + \": \" + p[\"c_name\"],\n            \"copy\": p[\"c_name\"], \"copy_house\": p[\"c_house\"], \"copy_brand\": HOUSE_TO_BRAND[p[\"c_house\"]],\n            \"copy_score\": cs, \"copy_votes\": cv, \"copy_score_read\": cw, \"copy_url\": curl,\n            \"copy_usd_per_100ml\": usd(p[\"c_id\"]) if p[\"c_id\"] != \"-\" else None,\n            \"evidence\": EVIDENCE[p[\"evidence\"]],\n            \"reviewers_say\": None if p[\"note\"] == \"-\" else p[\"note\"],\n            \"review_links\": None if p[\"links\"] == \"-\" else p[\"links\"]})\n    rows.sort(key=lambda r: (-r[\"original_score\"], r[\"original\"], -(r[\"copy_score\"] or 0)))\n    return rows\n\n\nSMALL_WORDS = {\"de\", \"of\", \"the\", \"and\", \"al\"}\nSPELLING = {\"Detour Noir\": \"Détour Noir\"}  # the 2024 dataset's slugs drop accents\n\n\ndef pretty(slug):\n    \"\"\"'club-de-nuit-intense-man' -> 'Club de Nuit Intense Man'; '9pm' stays '9pm'.\"\"\"\n    words = slug.split(\"-\")\n    out = \" \".join(w if (w[:1].isdigit() or (i and w in SMALL_WORDS)) else w.capitalize() for i, w in enumerate(words))\n    return SPELLING.get(out, out)\n\n\ndef ulta_typical(names):\n    \"\"\"Median price of a brand's single-bottle Ulta marketplace listings (no size given: 100 ml).\"\"\"\n    tiles = json.load(open(\"ulta_tiles.json\", encoding=\"utf-8\"))\n    got = []\n    for t in tiles:\n        if t[\"brand\"].lower() not in names or \"mkt\" not in t[\"url\"] or NOT_A_BOTTLE.search(t[\"title\"]):\n            continue\n        vals = [float(s.strip(\"$\").replace(\",\", \"\")) for s in t[\"prices\"]]\n        if vals and t.get(\"n_sizes\") == 1 and len(set(vals)) <= 2:\n            got.append(min(vals))  # the price you'd pay: the sale price when there is one\n    return (round(statistics.median(got), 2), len(got)) if got else (None, 0)\n\n\ndef brand_rows(by_brand, pairs):\n    rows = []\n    for name, slugs, ulta in BRANDS:\n        pop = [r for s in slugs for r in by_brand.get(s, []) if r[\"votes\"] >= BRAND_VOTES]\n        scores = [r[\"score\"] for r in pop]\n        top = max(pop, key=lambda r: (r[\"score\"], r[\"votes\"])) if pop else None\n        usd, n_ulta = ulta_typical(ulta)\n        mine = [p for p in pairs if p[\"copy_brand\"] == name]\n        rows.append({\n            \"brand\": name, \"top_copies\": len(mine),\n            \"originals_copied\": \", \".join(sorted({p[\"original\"] for p in mine})),\n            \"popular_2024\": len(pop),\n            \"median_score_2024\": round(statistics.median(scores), 2) if scores else None,\n            \"share_4plus_2024\": round(100 * sum(s >= GOOD_SCORE for s in scores) / len(scores)) if scores else None,\n            \"best_2024\": pretty(top[\"slug\"]) if top else None,\n            \"best_2024_score\": top[\"score\"] if top else None,\n            \"usd_per_100ml_typical\": usd, \"ulta_listings\": n_ulta})\n    rows.sort(key=lambda r: (r[\"median_score_2024\"] is None, -(r[\"median_score_2024\"] or 0)))\n    return rows\n\n\ndef main(kaggle_csv):\n    pairs_in = load_pairs()\n    live = bd.load_live()\n    kaggle, by_brand = load_kaggle(kaggle_csv)\n    pairs = pair_rows(pairs_in, live, kaggle, load_prices())\n    brands = brand_rows(by_brand, pairs)\n    code = {n: open(n, encoding=\"utf-8\").read() for n in\n            (\"build_clones.py\", \"find_clone_pairs.py\", \"decode_scentclones.py\", \"clone_pairs.txt\")}\n    lists = (\"Two public clone lists, read 18 Dec 2026: a shared spreadsheet of originals and their dupes \"\n             \"(docs.google.com/spreadsheets/d/1aj6VLPhKYIbdiNA6zxZfi87VfEEmD52b, 1,000+ pairs) and ScentClones' \"\n             \"\\\"Master Fragrance Clone Spreadsheet\\\" (scentclones.com, 469 entries)\")\n    meta_pairs = [\n        {\"label\": \"Which pairs\", \"value\": \"Originals labelled for men or unisex on Fragrantica, scoring 4.20 or more with 1,000+ votes, \"\n                                          \"whose copy is named by both clone lists, or by one list or a retailer and by reviewers. Checked by hand.\"},\n        {\"label\": \"Clone lists\", \"value\": lists},\n        {\"label\": \"Scores\", \"value\": \"Fragrantica, read live on 18 Dec 2026 where the page was read; otherwise the Sept 2024 dataset (fra_cleaned)\"},\n        {\"label\": \"Prices\", \"value\": \"Ulta (US), 18 Dec 2026, largest bottle; marketplace listings give no size, so 100 ml is assumed\"},\n        {\"label\": \"build_clones.py\", \"value\": code[\"build_clones.py\"], \"type\": \"code\", \"lang\": \"python\"},\n        {\"label\": \"find_clone_pairs.py\", \"value\": code[\"find_clone_pairs.py\"], \"type\": \"code\", \"lang\": \"python\"},\n        {\"label\": \"decode_scentclones.py\", \"value\": code[\"decode_scentclones.py\"], \"type\": \"code\", \"lang\": \"python\"},\n        {\"label\": \"clone_pairs.txt (checked by hand)\", \"value\": code[\"clone_pairs.txt\"]}]\n    meta_brands = [\n        {\"label\": \"What it shows\", \"value\": f\"For each copy brand in the pairs list: how its popular perfumes ({BRAND_VOTES}+ votes) score in the Sept 2024 Fragrantica dataset, and its typical Ulta price\"},\n        {\"label\": \"Typical price\", \"value\": \"Median price of the brand's single-bottle Ulta marketplace listings, 18 Dec 2026 (sale price where there is one; 100 ml assumed)\"},\n        {\"label\": \"build_clones.py\", \"value\": code[\"build_clones.py\"], \"type\": \"code\", \"lang\": \"python\"}]\n    json.dump({\"rows\": pairs, \"meta\": meta_pairs}, open(\"clone_pairs.json\", \"w\", encoding=\"utf-8\"), ensure_ascii=False, indent=1)\n    json.dump({\"rows\": brands, \"meta\": meta_brands}, open(\"copy_brands.json\", \"w\", encoding=\"utf-8\"), ensure_ascii=False, indent=1)\n    print(len(pairs), \"pairs;\", sum(p[\"copy_score\"] is not None for p in pairs), \"copies with a score;\",\n          sum(p[\"copy_usd_per_100ml\"] is not None for p in pairs), \"copies with a price;\", len(brands), \"brands\")\n\n\nif __name__ == \"__main__\":\n    main(sys.argv[1])\n",
+   "type": "code",
+   "lang": "python"
+  }
+ ]
+}
