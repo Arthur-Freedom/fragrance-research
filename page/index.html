@@ -1,0 +1,880 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.fx{display:flex;flex-direction:column;gap:var(--cds-gap-lg);color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+.fx-head h1{margin:0;font-size:var(--cds-font-size-title);font-weight:var(--cds-font-weight-medium);line-height:1.2}
+.fx-lede{margin:var(--cds-gap-xs) 0 0;font-size:var(--cds-font-size-body);line-height:1.45;max-width:66ch}
+.fx-lede b{font-variant-numeric:tabular-nums}
+.fx-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-sm)}
+.fx-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);min-width:0}
+.fx-card h2{margin:0 0 var(--cds-gap-xs);font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);color:var(--color-fg)}
+.fx-stat{display:flex;flex-direction:column;gap:2px;min-height:64px}
+.fx-big{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums;line-height:1.15}
+.fx-name{font-weight:var(--cds-font-weight-medium);overflow-wrap:anywhere}
+.fx-small{font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.fx-warn{margin:var(--cds-gap-xs) 0 0;font-size:var(--cds-font-size-caption);color:var(--color-warn)}
+.fx-h{margin:0;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.fx-cap{margin:2px 0 var(--cds-gap-sm);font-size:var(--cds-font-size-caption);line-height:1.45;max-width:80ch}
+.fx-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);margin-bottom:var(--cds-gap-xs)}
+.fx-legend span{display:inline-flex;align-items:center;gap:6px}
+.fx-dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--cds-chart-muted)}
+.fx-chart{position:relative;min-height:300px}
+.fx-chart svg{display:block;overflow:visible;touch-action:pan-y}
+.fx-chart .tick text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.fx-chart .domain{stroke:var(--cds-chart-axis)}
+.fx-chart .fx-grid .tick line{stroke:var(--cds-chart-grid)}
+.fx-chart .fx-grid .domain{display:none}
+.fx-lbl{font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);fill:var(--color-fg);paint-order:stroke;stroke:var(--color-panel);stroke-width:3px;stroke-linejoin:round}
+.fx-axt{font-size:var(--cds-font-size-caption);fill:var(--cds-text-secondary)}
+.fx-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);line-height:1.4;width:max-content;max-width:230px;z-index:2}
+.fx-tip strong{display:block;font-size:var(--cds-font-size-body)}
+.fx-controls{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cds-gap-sm);margin:0 0 var(--cds-gap-sm)}
+.fx-tablewrap{overflow-x:auto}
+.fx-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.fx-table th{text-align:left;font-weight:var(--cds-font-weight-medium);border-bottom:1px solid var(--color-border-line);padding:4px 6px;white-space:nowrap}
+.fx-table .fx-num{text-align:right}
+.fx-table th button{all:unset;cursor:pointer;color:var(--color-fg)}
+.fx-table th button:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px;border-radius:2px}
+.fx-table th[aria-sort="descending"] button::after{content:" \2193"}
+.fx-table th[aria-sort="ascending"] button::after{content:" \2191"}
+.fx-table td{padding:4px 6px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.fx-table td.fx-num{white-space:nowrap}
+.fx-house{display:block}
+.fx-table tr.fx-me td{font-weight:var(--cds-font-weight-medium)}
+.fx-tag{display:inline-block;margin-left:4px;padding:0 6px;border-radius:999px;font-size:11px;line-height:16px;font-weight:var(--cds-font-weight-medium);color:var(--color-bg)}
+.fx-table a{color:inherit}
+.fx-links a+a{margin-left:8px}
+.fx-notes{font-size:var(--cds-font-size-caption);line-height:1.5}
+.fx-notes summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.fx-notes ul{margin:var(--cds-gap-xs) 0 0;padding-left:18px}
+.fx-dist{container-type:inline-size}
+.fx-distgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cds-gap-md);align-items:start}
+@container (min-width:720px){.fx-distgrid{grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr)}}
+.fx-pct{margin:0 0 var(--cds-gap-sm);font-size:var(--cds-font-size-body);line-height:1.4}
+.fx-pct b{font-variant-numeric:tabular-nums}
+.fx-pct .fx-bignum{font-size:var(--cds-font-size-heading)}
+.fx-check{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.fx-h3{margin:var(--cds-gap-md) 0 0;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.fx-sq{border-radius:2px}
+.fx-line{width:3px;height:12px;border-radius:1px}
+.fx-chart.fx-hist{min-height:220px}
+.fx-sample{margin-top:var(--cds-gap-sm)}
+.fx-sample b{font-variant-numeric:tabular-nums}
+.fx-points{margin:0 0 var(--cds-gap-sm);padding-left:18px;font-size:var(--cds-font-size-body);line-height:1.45;max-width:80ch}
+.fx-points li+li{margin-top:4px}
+.fx-ingr .fx-ingname{font-weight:var(--cds-font-weight-medium);min-width:130px}
+.fx-ingr .fx-ingname .fx-house{font-weight:normal}
+.fx-ingr .fx-ingnote{min-width:200px;line-height:1.4}
+.fx-health{container-type:inline-size}
+@container (max-width:560px){
+.fx-ingr,.fx-ingr tbody{display:block}
+.fx-ingr thead{display:none}
+.fx-ingr tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--cds-gap-sm);padding:6px 0;border-bottom:1px solid var(--color-border-line)}
+.fx-ingr tbody td{border:0;padding:0}
+.fx-ingr .fx-ingname,.fx-ingr .fx-ingnote{min-width:0}
+.fx-ingr .fx-ingby{text-align:right;white-space:nowrap}
+.fx-ingr .fx-ingby::before{content:"Listed by "}
+.fx-ingr .fx-ingnote{grid-column:1 / -1;margin-top:2px}
+}
+.fx-sizekey{gap:6px}
+.fx-sizekey svg{display:block;overflow:visible}
+.fx-buy{align-self:flex-start;margin-top:4px;color:var(--color-fg);text-decoration:underline;text-underline-offset:2px}
+.fx-tag-plain{color:var(--color-fg);background:none;border:1px solid var(--color-border-line)}
+</style>
+
+<div class="fx">
+  <header class="fx-head" id="fx-head">
+    <h1>9PM Elixir: where it ranks, and what beats it for the price</h1>
+    <p class="fx-lede">Your 9PM Elixir (<b data-draw="elixir-score" data-source="fragrances" data-field="score" data-where="id=111894" class="dash-skeleton">—</b>) scores higher than <b data-draw="lede-pct" data-source="elixir_percentile" data-field="share_below" data-where="group=all" class="dash-skeleton">—</b> of the <b data-draw="lede-n" data-source="elixir_percentile" data-field="perfumes" data-where="group=all" class="dash-skeleton">—</b> perfumes rated on Fragrantica. Among well-rated fragrances, <b data-draw="n-cheaper" data-source="elixir_compare" data-field="higher_and_no_dearer" data-row="0" class="dash-skeleton">—</b> score higher still and cost no more per ml, going by US shop prices.</p>
+  </header>
+
+  <section class="fx-card fx-dist" id="fx-dist" data-embeddable>
+    <h2 class="fx-h">Where 9PM Elixir sits among all Fragrantica perfumes</h2>
+    <p class="fx-cap">Every perfume on Fragrantica with 26 or more votes, from a public copy of the site's ratings taken in September 2024. Scores bunch between about 3.5 and 4.5, and very few fall below 3. Point at a bar for details.</p>
+    <div class="fx-controls">
+      <label class="fx-small" for="fx-group">Compare with</label>
+      <select class="dash-select" id="fx-group">
+        <option value="all">All perfumes</option>
+        <option value="men">Men's only</option>
+      </select>
+      <label class="fx-small fx-check"><input type="checkbox" id="fx-popular"> Only perfumes with 1,000+ votes</label>
+    </div>
+    <p class="fx-pct">9PM Elixir scores higher than <b data-draw="pct-beats" class="fx-bignum dash-skeleton">—</b> of these <b data-draw="pct-n" class="dash-skeleton">—</b> perfumes.</p>
+    <div class="fx-distgrid">
+      <div>
+        <div class="fx-legend" aria-hidden="true">
+          <span><i class="fx-dot fx-sq" data-swatch="below"></i>Scores below 9PM Elixir</span>
+          <span><i class="fx-dot fx-sq" data-swatch="other"></i>Same or higher</span>
+          <span><i class="fx-dot fx-line" data-swatch="mine"></i>9PM Elixir</span>
+        </div>
+        <div class="fx-chart fx-hist" data-draw="hist" data-source="score_bins fragrances"></div>
+      </div>
+      <div class="fx-tablewrap">
+        <table class="fx-table fx-bandtable" data-source="score_bands" data-row-key="group,band">
+          <thead>
+            <tr>
+              <th data-field="band">Score</th>
+              <th data-field="perfumes" class="fx-num">Perfumes</th>
+              <th data-field="share" class="fx-num">Share</th>
+            </tr>
+          </thead>
+          <tbody data-draw="bands"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="fx-cap fx-sample">A live check, cut short when Fragrantica began blocking automated reading: of <b data-draw="s-ids" data-source="sample_summary" data-field="ids_read" data-row="0" class="dash-skeleton">—</b> random Fragrantica perfume numbers read on 18 Dec 2026, <b data-draw="s-perf" data-source="sample_summary" data-field="perfumes" data-row="0" class="dash-skeleton">—</b> were perfumes, and <b data-draw="s-few" data-source="sample_summary" data-field="few_votes" data-row="0" class="dash-skeleton">—</b> of those had fewer than 26 votes, too few to be in the chart above. That is too few pages to re-check the chart's shares.</p>
+    <h3 class="fx-h3">The lowest-rated perfumes with 500+ votes</h3>
+    <p class="fx-cap">Many of the very lowest scores look like protest votes rather than verdicts on the smell. Le Male Pride Collector lists the same notes as regular Le Male, which scores <b data-draw="lemale-score" data-source="low_examples" data-field="score" data-where="id=430" class="dash-skeleton">—</b>.</p>
+    <div class="fx-tablewrap">
+      <table class="fx-table fx-low" data-source="low_examples" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="name">Perfume</th>
+            <th data-field="score" class="fx-num">Score</th>
+            <th data-field="votes" class="fx-num">Votes</th>
+            <th data-field="label">Label</th>
+            <th data-field="year" class="fx-num">Year</th>
+          </tr>
+        </thead>
+        <tbody data-draw="low-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="fx-cards">
+    <section class="fx-card" id="fx-top" data-embeddable>
+      <h2>Highest rated men's fragrance</h2>
+      <div class="fx-stat dash-skeleton" data-draw="card-top"></div>
+    </section>
+    <section class="fx-card" id="fx-top-ulta" data-embeddable>
+      <h2>Highest rated men's with a price</h2>
+      <div class="fx-stat dash-skeleton" data-draw="card-ulta"></div>
+    </section>
+    <section class="fx-card" id="fx-cheap" data-embeddable>
+      <h2>Highest rated men's at <span data-draw="cheap-cap">—</span> or less per 100 ml</h2>
+      <div class="fx-stat dash-skeleton" data-draw="card-cheap"></div>
+      <p class="fx-warn" id="fx-cheap-caveat" hidden>Few votes so far, and scores usually slip as more people vote.</p>
+    </section>
+  </div>
+
+  <section class="fx-card" id="fx-scatter" data-embeddable>
+    <h2 class="fx-h">Score against price per 100 ml</h2>
+    <p class="fx-cap">Each dot is a fragrance priced at Ulta, a big US beauty shop used here as a price guide, by its largest bottle. Bigger dots have more votes, so their scores are more settled. Higher is better rated; further left is cheaper. A best-value pick is one nothing else beats on both counts: no other fragrance here is cheaper and better rated. Point at a dot for details.</p>
+    <div class="fx-legend" aria-hidden="true">
+      <span><i class="fx-dot" data-swatch="best"></i>Best value</span>
+      <span><i class="fx-dot" data-swatch="mine"></i>Your 9PM Elixir</span>
+      <span><i class="fx-dot" data-swatch="other"></i>Other fragrances</span>
+      <span class="fx-sizekey"><span data-draw="size-key"></span>votes</span>
+    </div>
+    <div class="fx-chart" data-draw="scatter" data-source="fragrances"></div>
+  </section>
+
+  <section class="fx-card" id="fx-list" data-embeddable>
+    <h2 class="fx-h">Every fragrance checked</h2>
+    <p class="fx-cap">Shared accords counts how many of 9PM Elixir's five main accords (warm spicy, vanilla, aromatic, fresh spicy, leather) a fragrance also has, as a rough guide to how alike they smell. Click a column heading to sort.</p>
+    <div class="fx-controls">
+      <label class="fx-small" for="fx-show">Show</label>
+      <select class="dash-select" id="fx-show">
+        <option value="priced">With a price</option>
+        <option value="all">All checked</option>
+      </select>
+    </div>
+    <div class="fx-tablewrap">
+      <table class="fx-table" data-source="fragrances" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="name" aria-sort="none"><button type="button" data-sort="name">Fragrance</button></th>
+            <th data-field="score" class="fx-num" aria-sort="descending"><button type="button" data-sort="score">Score</button></th>
+            <th data-field="votes" class="fx-num" aria-sort="none"><button type="button" data-sort="votes">Votes</button></th>
+            <th data-field="usd_per_100ml" class="fx-num" aria-sort="none"><button type="button" data-sort="usd_per_100ml">US$ per 100 ml</button></th>
+            <th data-field="price_usd" class="fx-num" aria-sort="none"><button type="button" data-sort="price_usd">Price</button></th>
+            <th data-field="bottle">Bottle</th>
+            <th data-field="shared_accords" class="fx-num" aria-sort="none"><button type="button" data-sort="shared_accords">Shared accords</button></th>
+            <th data-field="label">Label</th>
+            <th>Links</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="fx-card fx-health" id="fx-health" data-embeddable>
+    <h2 class="fx-h">What's in 9PM Elixir, and is it safe?</h2>
+    <p class="fx-cap">Two shops list different ingredients, and one says the list varies by batch. The box of your own bottle is the list that counts.</p>
+    <ul class="fx-points">
+      <li><b>Nothing on either list is banned.</b> Each named ingredient is a standard perfume material, and the scent materials among them are also used as food flavourings.</li>
+      <li><b>The known risk is a rash where you spray.</b> About 1 to 3% of people in Europe are allergic to a perfume ingredient. Spray on clothes or unbroken skin, and stop if it itches or reddens.</li>
+      <li><b>In strong sun, spray where clothes cover.</b> Lemon oil, on Ulta's list, can leave dark patches on sunlit skin.</li>
+      <li><b>Fakes are the bigger danger.</b> UK Trading Standards found a fake perfume that was about 80% methanol, which is poisonous. Buy from a proper shop.</li>
+    </ul>
+    <div class="fx-tablewrap">
+      <table class="fx-table fx-ingr" data-source="ingredients" data-row-key="ingredient">
+        <thead>
+          <tr>
+            <th data-field="ingredient">Ingredient</th>
+            <th data-field="listed_by">Listed by</th>
+            <th data-field="note">Safety note</th>
+          </tr>
+        </thead>
+        <tbody data-draw="ingredient-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="fx-notes" id="fx-notes">
+    <summary>How this was made, and what to keep in mind</summary>
+    <ul>
+      <li>The spread of scores in the first section comes from a public copy of Fragrantica's ratings taken in September 2024 (the Kaggle "fra_cleaned" dataset): 24,063 perfumes, each with 26 or more votes. Perfumes with fewer votes aren't in it. 9PM Elixir's own score is the one read live on 18 Dec 2026. Scores tend to slip a little as votes come in, so many of those 2024 scores are a touch lower today.</li>
+      <li>The live check read Fragrantica pages at random perfume numbers between 1 and 155,000. A number with no perfume behind it counts as read but not as a perfume. Fragrantica began refusing the reads after 11 pages, so the check stopped there.</li>
+      <li>Scores are Fragrantica's star ratings out of 5, read live on 18 Dec 2026. The price comparison includes only fragrances with at least 1,000 votes, so a handful of votes can't put something on top.</li>
+      <li>The price comparison isn't every fragrance on Fragrantica. It is the fragrances linked from the 9PM Elixir page, plus the top-rated men's and unisex fragrances in the 2024 dataset, all re-checked live.</li>
+      <li>Scores tend to slip as more people vote, so treat a new release with few votes as provisional.</li>
+      <li>Prices come from Ulta, a big US beauty shop, on 18 Dec 2026, for the largest bottle sold. It is the one perfume shop that could be read automatically from Indonesia: Shopee and Tokopedia block automated reading. Shopee prices in rupiah will differ, but a cheap brand there is usually cheap here too, so use these to compare.</li>
+      <li>Each Shopee link searches Shopee for that fragrance. Shopee also sells fakes and copies at a fraction of the real price, so buy from Shopee Mall or the brand's official store.</li>
+      <li>Ulta's marketplace listings (Afnan, Lattafa, French Avenue) don't state a bottle size. These brands almost always sell 100 ml, so 100 ml is assumed.</li>
+      <li>Niche houses such as Parfums de Marly, Xerjoff, Creed, Kilian, Roja and Louis Vuitton aren't sold at Ulta, so they have no price here, though Shopee may still have them.</li>
+      <li>"For men" and "Unisex" are Fragrantica's labels. 9PM Elixir itself is labelled unisex.</li>
+      <li>The ingredient lists are from <a href="https://www.ulta.com/p/9-pm-elixir-extrait-de-parfum-mkt77006374?sku=77009941" target="_blank" rel="noopener">Ulta</a> and <a href="https://beautyboothqa.com/product/afnan-9pm-elixir-extrait-de-parfum-spray-fragrance-for-unisex-100ml" target="_blank" rel="noopener">Beauty Booth</a> (Qatar), read on 18 Dec 2026. The safety notes summarise the EU's <a href="https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-products-specific-topics/fragrance-allergens-labelling_en" target="_blank" rel="noopener">fragrance allergen labelling rules</a> (Regulation 2023/1545), the EU scientific committee's <a href="https://ec.europa.eu/health/scientific_committees/opinions_layman/perfume-allergies/en" target="_blank" rel="noopener">2012 opinion on perfume allergies</a> (the 1 to 3% figure), IFRA's <a href="https://ifrafragrance.org/latest-updates/furocoumarins-update" target="_blank" rel="noopener">limits on citrus oils</a>, and UK Trading Standards' <a href="https://www.gov.uk/government/news/ipo-campaign-launched-as-toxins-found-in-counterfeit-beauty-products" target="_blank" rel="noopener">tests of seized fakes</a> (October 2026).</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+window.fx = {
+  CHEAP_CAP: 60,
+  FEW_VOTES: 3000,
+  sort: { key: 'score', dir: 'desc' },
+  num: d3.format(','),
+  score: d3.format('.2f'),
+  usd: d3.format('$,.0f'),
+  usd2: d3.format('$,.2f'),
+  safeUrl(u) { return typeof u === 'string' && /^https?:\/\//.test(u) ? u : null; },
+  el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  },
+  mark(e, field, id) {
+    e.setAttribute('data-source', 'fragrances');
+    e.setAttribute('data-field', field);
+    e.setAttribute('data-where', 'id=' + encodeURIComponent(id));
+    return e;
+  },
+  men(rows) { return rows.filter((r) => r.label === 'For men'); },
+  best(rows) {
+    return rows.slice().sort((a, b) => b.score - a.score || b.votes - a.votes)[0];
+  },
+  shopee(r) {
+    const name = String(r.name).replace(/\s+(19|20)\d\d$/, '');
+    const words = name.toLowerCase().includes(String(r.house).toLowerCase()) ? name : name + ' ' + r.house;
+    return 'https://shopee.co.id/search?keyword=' + encodeURIComponent(words);
+  },
+  SIZE_VOTES: 30000,
+  SIZE_R: 12,
+  MIN_R: 3.5,
+  radius(votes) { return Math.max(fx.MIN_R, fx.SIZE_R * Math.sqrt(Math.max(0, votes || 0) / fx.SIZE_VOTES)); },
+  colors() {
+    return { best: dash.colors[0], below: dash.colors[0], mine: dash.colors[1] || dash.colors[0], other: 'var(--cds-chart-muted)' };
+  }
+};
+
+dash.calc('elixir_compare', {
+  inputs: ['fragrances'],
+  title: 'How 9PM Elixir compares',
+  description: 'Among the other fragrances with a US price (Ulta): how many score higher than 9PM Elixir, and how many of those cost no more per 100 ml.',
+  fn: (fragrances) => {
+    const mine = fragrances.find((r) => r.is_9pm_elixir === true);
+    if (!mine) return [];
+    const priced = fragrances.filter((r) => r.usd_per_100ml != null && r.is_9pm_elixir !== true);
+    const higher = priced.filter((r) => r.score > mine.score);
+    return [{
+      priced: priced.length,
+      higher_rated: higher.length,
+      higher_and_no_dearer: higher.filter((r) => r.usd_per_100ml <= mine.usd_per_100ml).length
+    }];
+  }
+});
+
+dash.onData(() => {
+  const c = fx.colors();
+  document.querySelectorAll('[data-swatch]').forEach((s) => { s.style.background = c[s.getAttribute('data-swatch')]; });
+  const d = dash.data('fragrances');
+  const cav = document.getElementById('fx-cheap-caveat');
+  if (!cav) return;
+  if (d.status !== 'ok') { cav.hidden = true; return; }
+  const pick = fx.best(fx.men(d.data).filter((r) => r.usd_per_100ml != null && r.usd_per_100ml <= fx.CHEAP_CAP));
+  cav.hidden = !(pick && pick.votes < fx.FEW_VOTES);
+});
+</script>
+
+<script>
+dash.calc('elixir_percentile', {
+  inputs: ['score_bins', 'fragrances'],
+  title: 'Where 9PM Elixir ranks',
+  description: "How many perfumes in the 2024 dataset score below 9PM Elixir's live score, and what share that is: for all perfumes, men's only, and each again counting only perfumes with 1,000+ votes.",
+  fn: (score_bins, fragrances) => {
+    const mine = fragrances.find((r) => r.is_9pm_elixir === true);
+    if (!mine) return [];
+    const cut = Math.round(mine.score * 100);
+    return ['all', 'men', 'all_popular', 'men_popular'].map((group) => {
+      const perfumes = score_bins.reduce((sum, bin) => sum + bin[group], 0);
+      const below = score_bins.filter((bin) => Math.round(bin.score * 100) < cut).reduce((sum, bin) => sum + bin[group], 0);
+      return { group: group, perfumes: perfumes, below: below, share_below: perfumes ? Math.round((below / perfumes) * 1000) / 10 : null };
+    });
+  }
+});
+
+dash.calc('score_bands', {
+  inputs: ['score_bins'],
+  title: 'Perfumes by score band',
+  description: 'How many perfumes in the 2024 dataset score in each half-star band, and their share of the group, for each comparison group.',
+  fn: (score_bins) => {
+    const bands = [['Under 2', 1, 1.99], ['2 – 2.49', 2, 2.49], ['2.5 – 2.99', 2.5, 2.99], ['3 – 3.49', 3, 3.49], ['3.5 – 3.99', 3.5, 3.99], ['4 – 4.49', 4, 4.49], ['4.5 – 5', 4.5, 5]];
+    return ['all', 'men', 'all_popular', 'men_popular'].flatMap((group) => {
+      const total = score_bins.reduce((sum, bin) => sum + bin[group], 0);
+      return bands.map(([band, from, to]) => {
+        const inBand = score_bins.filter((bin) => Math.round(bin.score * 100) >= Math.round(from * 100) && Math.round(bin.score * 100) <= Math.round(to * 100));
+        const perfumes = inBand.reduce((sum, bin) => sum + bin[group], 0);
+        const pct = total ? (perfumes / total) * 100 : 0;
+        return { group: group, band: band, from: from, to: to, perfumes: perfumes, share: pct < 1 ? Math.round(pct * 100) / 100 : Math.round(pct * 10) / 10 };
+      });
+    });
+  }
+});
+
+dash.calc('sample_summary', {
+  inputs: ['random_sample'],
+  title: 'Live random sample',
+  description: 'Of the random Fragrantica perfume numbers read on 18 Dec 2026: how many were perfumes, and how many of those had fewer than 26 votes.',
+  fn: (random_sample) => {
+    const read = random_sample.filter((r) => r.exists === true || r.exists === false);
+    const perfumes = read.filter((r) => r.exists === true);
+    const fewVotes = perfumes.filter((r) => r.votes == null || r.votes < 26);
+    return [{ ids_read: read.length, perfumes: perfumes.length, few_votes: fewVotes.length }];
+  }
+});
+
+window.fxd = {
+  pct1: (v) => d3.format('.1f')(v) + '%',
+  share: (v) => (v === 0 ? '0' : v < 1 ? d3.format('.2f')(v) : d3.format('.1f')(v)) + '%',
+  group() {
+    let men = false;
+    let popular = false;
+    document.querySelectorAll('#fx-group').forEach((s) => { men = s.value === 'men'; });
+    document.querySelectorAll('#fx-popular').forEach((c) => { popular = c.checked; });
+    return (men ? 'men' : 'all') + (popular ? '_popular' : '');
+  },
+  mine() {
+    const f = dash.data('fragrances');
+    return f.status === 'ok' ? f.data.find((r) => r.is_9pm_elixir === true) || null : null;
+  }
+};
+</script>
+
+<script>
+(function () {
+  function rowOf(id, pick) {
+    const c = dash.data(id);
+    return { status: c.status, row: c.status === 'ok' && Array.isArray(c.data) ? pick(c.data) || null : null };
+  }
+
+  function plainNumber(name, id, field, fmt, pick) {
+    dash.draw(name, (el) => {
+      const r = rowOf(id, pick);
+      if (r.status !== 'loading') el.classList.remove('dash-skeleton');
+      el.textContent = r.row && r.row[field] != null ? fmt(r.row[field]) : '—';
+    });
+  }
+  plainNumber('lede-pct', 'elixir_percentile', 'share_below', fxd.pct1, (rows) => rows.find((r) => r.group === 'all'));
+  plainNumber('lede-n', 'elixir_percentile', 'perfumes', fx.num, (rows) => rows.find((r) => r.group === 'all'));
+  [['s-ids', 'ids_read'], ['s-perf', 'perfumes'], ['s-few', 'few_votes']]
+    .forEach(([name, field]) => plainNumber(name, 'sample_summary', field, fx.num, (rows) => rows[0]));
+  plainNumber('lemale-score', 'low_examples', 'score', fx.score, (rows) => rows.find((r) => String(r.id) === '430'));
+
+  function groupNumber(name, field, fmt) {
+    dash.draw(name, (el) => {
+      const g = fxd.group();
+      const r = rowOf('elixir_percentile', (rows) => rows.find((x) => x.group === g));
+      if (r.status !== 'loading') el.classList.remove('dash-skeleton');
+      if (!r.row || r.row[field] == null) { el.textContent = '—'; return; }
+      const s = fx.el('span', null, fmt(r.row[field]));
+      s.setAttribute('data-source', 'elixir_percentile');
+      s.setAttribute('data-field', field);
+      s.setAttribute('data-where', 'group=' + encodeURIComponent(g));
+      el.replaceChildren(s);
+    });
+  }
+  groupNumber('pct-beats', 'share_below', fxd.pct1);
+  groupNumber('pct-n', 'perfumes', fx.num);
+
+  function errorRow(tbody, cols, text) {
+    const tr = document.createElement('tr');
+    const td = fx.el('td', null, text);
+    td.colSpan = cols;
+    tr.append(td);
+    tbody.append(tr);
+  }
+
+  dash.draw('bands', (tbody) => {
+    const c = dash.data('score_bands');
+    tbody.replaceChildren();
+    if (c.status === 'error') { errorRow(tbody, 3, "Couldn't load the score data."); return; }
+    if (c.status !== 'ok' || !Array.isArray(c.data)) return;
+    const g = fxd.group();
+    const mine = fxd.mine();
+    const col = fx.colors();
+    c.data.filter((r) => r.group === g).forEach((r) => {
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-key', encodeURIComponent(r.group) + ',' + encodeURIComponent(r.band));
+      const band = fx.el('td', null, r.band);
+      if (mine && mine.score >= r.from && mine.score <= r.to) {
+        tr.className = 'fx-me';
+        const t = fx.el('span', 'fx-tag', 'Yours');
+        t.style.background = col.mine;
+        band.append(t);
+      }
+      tr.append(band, fx.el('td', 'fx-num', fx.num(r.perfumes)), fx.el('td', 'fx-num', fxd.share(r.share)));
+      tbody.append(tr);
+    });
+  });
+
+  dash.draw('low-rows', (tbody) => {
+    const d = dash.data('low_examples');
+    tbody.replaceChildren();
+    if (d.status === 'error') { errorRow(tbody, 5, "Couldn't load the list."); return; }
+    if (d.status !== 'ok') return;
+    const refLast = (r) => (r.is_reference === true ? 1 : 0);
+    d.data.slice().sort((a, b) => refLast(a) - refLast(b) || a.score - b.score).forEach((r) => {
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-key', encodeURIComponent(r.id));
+      const name = fx.el('td');
+      const link = fx.safeUrl(r.url);
+      const nm = link ? fx.el('a', null, r.name) : fx.el('span', null, r.name);
+      if (link) { nm.href = link; nm.target = '_blank'; nm.rel = 'noopener'; }
+      name.append(nm);
+      if (r.is_reference === true) name.append(fx.el('span', 'fx-tag fx-tag-plain', 'For comparison'));
+      name.append(fx.el('span', 'fx-house', r.house));
+      tr.append(name, fx.el('td', 'fx-num', fx.score(r.score)), fx.el('td', 'fx-num', fx.num(r.votes)),
+        fx.el('td', null, r.label), fx.el('td', 'fx-num', r.year != null ? String(r.year) : '—'));
+      tbody.append(tr);
+    });
+  });
+
+  dash.draw('ingredient-rows', (tbody) => {
+    const d = dash.data('ingredients');
+    tbody.replaceChildren();
+    if (d.status === 'error') { errorRow(tbody, 3, "Couldn't load the ingredient list."); return; }
+    if (d.status !== 'ok') return;
+    d.data.slice().sort((a, b) => a.order - b.order).forEach((r) => {
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-key', encodeURIComponent(r.ingredient));
+      const name = fx.el('td', 'fx-ingname');
+      name.append(fx.el('span', null, r.ingredient), fx.el('span', 'fx-house', r.what_it_is));
+      tr.append(name, fx.el('td', 'fx-ingby', r.listed_by), fx.el('td', 'fx-ingnote', r.note));
+      tbody.append(tr);
+    });
+  });
+
+  const redraw = () => ['hist', 'pct-beats', 'pct-n', 'bands'].forEach((n) => dash.draw(n));
+  document.querySelectorAll('#fx-group, #fx-popular').forEach((c) => c.addEventListener('change', redraw));
+})();
+</script>
+
+<script>
+(function () {
+  const STEP = 5; // bar width, in hundredths of a star
+
+  function binsFor(rows, group, cut) {
+    const bins = d3.range(80).map((i) => ({ lo: 100 + i * STEP, below: 0, other: 0 }));
+    rows.forEach((r) => {
+      const h = Math.round(r.score * 100);
+      const i = Math.min(bins.length - 1, Math.floor((h - 100) / STEP));
+      if (i < 0) return;
+      const n = r[group] || 0;
+      if (cut != null && h < cut) bins[i].below += n; else bins[i].other += n;
+    });
+    return bins;
+  }
+
+  const label = (h) => d3.format('.2f')(h / 100);
+
+  dash.draw('hist', (el) => {
+    const b = dash.data('score_bins');
+    const f = dash.data('fragrances');
+    el.replaceChildren();
+    if (b.status === 'error' || f.status === 'error') { el.append(fx.el('p', 'fx-small', "Couldn't load the score data.")); return; }
+    if (b.status !== 'ok' || f.status !== 'ok' || !b.data.length) { el.textContent = '—'; return; }
+    const mine = fxd.mine();
+    const group = fxd.group();
+    const cut = mine ? Math.round(mine.score * 100) : null;
+    const bins = binsFor(b.data, group, cut);
+    const total = d3.sum(bins, (d) => d.below + d.other);
+    const below = d3.sum(bins, (d) => d.below);
+    const col = fx.colors();
+
+    const W = Math.max(280, el.clientWidth || 600);
+    const H = Math.max(220, Math.min(320, Math.round(W * 0.42)));
+    const m = { top: 26, right: 8, bottom: 38, left: 40 };
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Histogram of ' + fx.num(total) + " perfumes' Fragrantica scores from 1 to 5." +
+        (mine ? ' A line marks 9PM Elixir at ' + fx.score(mine.score) + ', above ' + fxd.pct1(total ? (below / total) * 100 : 0) + ' of them.' : ''));
+
+    const y = d3.scaleLinear().domain([0, d3.max(bins, (d) => d.below + d.other) || 1]).nice();
+    const yTicks = y.ticks(Math.max(3, Math.floor((H - m.top - m.bottom) / 46)));
+    const probe = svg.append('g').attr('class', 'tick');
+    const widest = d3.max(yTicks, (v) => probe.append('text').text(fx.num(v)).node().getComputedTextLength()) || 24;
+    probe.remove();
+    m.left = Math.ceil(widest) + 12;
+    y.range([H - m.bottom, m.top]);
+    const x = d3.scaleLinear().domain([1, 5]).range([m.left, W - m.right]);
+    const xTicks = (W - m.left - m.right) / 8 >= 40 ? d3.range(1, 5.01, 0.5) : d3.range(1, 6);
+
+    svg.append('g').attr('class', 'fx-grid').attr('transform', 'translate(' + m.left + ',0)')
+      .call(d3.axisLeft(y).tickValues(yTicks).tickFormat(fx.num).tickSize(-(W - m.left - m.right)));
+    svg.append('g').attr('transform', 'translate(0,' + (H - m.bottom) + ')')
+      .call(d3.axisBottom(x).tickValues(xTicks).tickFormat(d3.format('~g')));
+    svg.append('text').attr('class', 'fx-axt').attr('x', 0).attr('y', 12).text('Perfumes');
+    svg.append('text').attr('class', 'fx-axt').attr('x', W - m.right).attr('y', H - 4).attr('text-anchor', 'end').text('Score (out of 5)');
+
+    const hover = svg.append('rect').attr('y', m.top).attr('height', H - m.bottom - m.top)
+      .style('fill', 'var(--color-fg)').style('opacity', 0.07).style('display', 'none');
+
+    const y0 = y(0);
+    const bw = x(1 + STEP / 100) - x(1);
+    const gap = bw > 4 ? 1 : 0;
+    const bars = svg.append('g');
+    bins.forEach((d) => {
+      const n = d.below + d.other;
+      if (!n) return;
+      const yTop = Math.min(y(n), y0 - 1);
+      const yMid = d.below ? Math.min(y(d.below), y0 - 1) : y0;
+      const bx = x(d.lo / 100) + gap / 2;
+      if (d.below) bars.append('rect').attr('x', bx).attr('width', bw - gap).attr('y', yMid).attr('height', y0 - yMid).style('fill', col.below);
+      if (d.other) bars.append('rect').attr('x', bx).attr('width', bw - gap).attr('y', yTop).attr('height', Math.max(0, yMid - yTop)).style('fill', col.other);
+    });
+
+    if (mine) {
+      const mx = x(mine.score);
+      svg.append('line').attr('x1', mx).attr('x2', mx).attr('y1', m.top - 6).attr('y2', y0)
+        .style('stroke', col.mine).style('stroke-width', 2);
+      const t = svg.append('text').attr('class', 'fx-lbl').attr('y', m.top - 10).text('9PM Elixir ' + fx.score(mine.score));
+      const tw = t.node().getComputedTextLength();
+      if (mx + 4 + tw <= W - m.right) t.attr('x', mx + 4).attr('text-anchor', 'start');
+      else t.attr('x', mx - 4).attr('text-anchor', 'end');
+    }
+
+    const tip = fx.el('div', 'fx-tip');
+    tip.style.display = 'none';
+    el.append(tip);
+    const hide = () => { tip.style.display = 'none'; hover.style('display', 'none'); };
+    const show = (ev) => {
+      const [px, py] = d3.pointer(ev, svg.node());
+      const i = Math.floor((x.invert(px) * 100 - 100) / STEP);
+      if (i < 0 || i >= bins.length || py < m.top - 8 || py > y0) { hide(); return; }
+      const d = bins[i];
+      const n = d.below + d.other;
+      hover.attr('x', x(d.lo / 100)).attr('width', bw).style('display', null);
+      const lines = [fx.num(n) + (n === 1 ? ' perfume' : ' perfumes')];
+      if (n) lines.push(fxd.share((n / total) * 100) + ' of the ' + fx.num(total));
+      if (d.below && d.other) lines.push(fx.num(d.below) + ' of them score below 9PM Elixir');
+      const hi = i === bins.length - 1 ? 500 : d.lo + STEP - 1;
+      tip.replaceChildren(fx.el('strong', null, 'Score ' + label(d.lo) + ' – ' + label(hi)), ...lines.map((s) => fx.el('div', null, s)));
+      tip.style.display = 'block';
+      const tw = tip.offsetWidth;
+      const th = tip.offsetHeight;
+      const cx = x(d.lo / 100) + bw / 2;
+      tip.style.left = (cx + 12 + tw > W ? Math.max(0, cx - 12 - tw) : cx + 12) + 'px';
+      tip.style.top = Math.min(Math.max(0, py - th / 2), H - th) + 'px';
+    };
+    svg.on('pointermove', show).on('pointerdown', show).on('pointerleave', hide);
+  });
+})();
+</script>
+
+<script>
+(function () {
+  function calcNumber(name, field) {
+    dash.draw(name, (el) => {
+      const c = dash.data('elixir_compare');
+      if (c.status !== 'loading') el.classList.remove('dash-skeleton');
+      if (c.status !== 'ok' || !Array.isArray(c.data) || !c.data.length) { el.textContent = '—'; return; }
+      el.textContent = fx.num(c.data[0][field]);
+    });
+  }
+  calcNumber('n-cheaper', 'higher_and_no_dearer');
+
+  dash.draw('elixir-score', (el) => {
+    const d = dash.data('fragrances');
+    if (d.status !== 'loading') el.classList.remove('dash-skeleton');
+    const mine = d.status === 'ok' ? d.data.find((r) => r.is_9pm_elixir === true) : null;
+    el.textContent = mine ? fx.score(mine.score) : '—';
+  });
+
+  dash.draw('cheap-cap', (el) => { el.textContent = fx.usd(fx.CHEAP_CAP); });
+
+  function statCard(name, pickFn) {
+    dash.draw(name, (el) => {
+      const d = dash.data('fragrances');
+      if (d.status !== 'loading') el.classList.remove('dash-skeleton');
+      el.replaceChildren();
+      if (d.status === 'error') { el.append(fx.el('span', 'fx-small', "Couldn't load the fragrance data.")); return; }
+      const r = d.status === 'ok' ? pickFn(d.data) : null;
+      if (!r) { el.textContent = '—'; return; }
+      el.append(fx.mark(fx.el('span', 'fx-big', fx.score(r.score)), 'score', r.id));
+      const nm = fx.el('span', 'fx-name');
+      nm.append(fx.mark(fx.el('span', null, r.name), 'name', r.id), ' · ', fx.mark(fx.el('span', null, r.house), 'house', r.id));
+      el.append(nm);
+      const meta = fx.el('span', 'fx-small');
+      meta.append(fx.mark(fx.el('span', null, fx.num(r.votes)), 'votes', r.id), ' votes · ');
+      if (r.usd_per_100ml != null) {
+        meta.append(fx.mark(fx.el('span', null, fx.usd(r.usd_per_100ml)), 'usd_per_100ml', r.id), ' per 100 ml (US price)');
+      } else {
+        meta.append('no price found');
+      }
+      el.append(meta);
+      const buy = fx.el('a', 'fx-small fx-buy', 'Find on Shopee');
+      buy.href = fx.shopee(r); buy.target = '_blank'; buy.rel = 'noopener';
+      el.append(buy);
+    });
+  }
+  statCard('card-top', (rows) => fx.best(fx.men(rows)));
+  statCard('card-ulta', (rows) => fx.best(fx.men(rows).filter((r) => r.usd_per_100ml != null)));
+  statCard('card-cheap', (rows) => fx.best(fx.men(rows).filter((r) => r.usd_per_100ml != null && r.usd_per_100ml <= fx.CHEAP_CAP)));
+})();
+</script>
+
+<script>
+(function () {
+  function tipLines(r) {
+    const lines = [r.house + ' · ' + r.label, 'Score ' + fx.score(r.score) + ' from ' + fx.num(r.votes) + ' votes'];
+    if (r.price_usd != null) {
+      lines.push(fx.usd2(r.price_usd) + ' for ' + r.bottle + ' = ' + fx.usd(r.usd_per_100ml) + ' per 100 ml');
+    }
+    lines.push('Shares ' + r.shared_accords + ' of 9PM Elixir\'s 5 accords');
+    return lines;
+  }
+
+  function placeLabels(svg, items, W, H, m) {
+    const placed = items.map((it) => ({ x: it.px - it.r, y: it.py - it.r, w: it.r * 2, h: it.r * 2 }));
+    const overlaps = (a) => placed.some((b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y);
+    items.forEach((it) => {
+      const t = svg.append('text').attr('class', 'fx-lbl').text(it.text);
+      const w = t.node().getComputedTextLength();
+      const h = 14;
+      const g = it.r + 3;
+      const tries = [
+        { x: it.px + g, y: it.py + 4, anchor: 'start' },
+        { x: it.px - g, y: it.py + 4, anchor: 'end' },
+        { x: it.px + 2, y: it.py - g - 3, anchor: 'start' },
+        { x: it.px + 2, y: it.py + g + 12, anchor: 'start' },
+        { x: it.px - 2, y: it.py - g - 3, anchor: 'end' },
+        { x: it.px - 2, y: it.py + g + 12, anchor: 'end' }
+      ];
+      let pick = null;
+      for (const c of tries) {
+        const box = { x: c.anchor === 'start' ? c.x : c.x - w, y: c.y - h + 3, w: w, h: h };
+        const inside = box.x >= m.left && box.x + box.w <= W - 2 && box.y >= 0 && box.y + box.h <= H - m.bottom;
+        if (inside && !overlaps(box)) { pick = { c: c, box: box }; break; }
+      }
+      if (!pick) { const c = tries[0]; pick = { c: c, box: { x: c.x, y: c.y - h + 3, w: w, h: h } }; }
+      placed.push(pick.box);
+      t.attr('x', pick.c.x).attr('y', pick.c.y).attr('text-anchor', pick.c.anchor);
+    });
+  }
+
+  dash.draw('size-key', (el) => {
+    el.replaceChildren();
+    const votes = [1000, 10000, 30000];
+    const H = Math.ceil(fx.radius(votes[votes.length - 1]) * 2) + 2;
+    const svg = d3.select(el).append('svg').attr('height', H).attr('aria-hidden', 'true');
+    let at = 1;
+    votes.forEach((v, i) => {
+      const r = fx.radius(v);
+      svg.append('circle').attr('cx', at + r).attr('cy', H / 2).attr('r', r)
+        .style('fill', 'none').style('stroke', 'var(--cds-text-secondary)').style('stroke-width', 1);
+      const t = svg.append('text').attr('class', 'fx-axt').attr('x', at + 2 * r + 3).attr('y', H / 2 + 4).text(d3.format('~s')(v));
+      at += 2 * r + 3 + t.node().getComputedTextLength() + (i < votes.length - 1 ? 8 : 0);
+    });
+    svg.attr('width', Math.ceil(at));
+  });
+
+  dash.draw('scatter', (el) => {
+    const d = dash.data('fragrances');
+    el.replaceChildren();
+    if (d.status === 'error') { el.append(fx.el('p', 'fx-small', "Couldn't load the fragrance data.")); return; }
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const pts = d.data.filter((r) => r.usd_per_100ml != null && r.score != null);
+    if (!pts.length) { el.textContent = '—'; return; }
+    const col = fx.colors();
+    const W = Math.max(280, el.clientWidth || 600);
+    const H = Math.max(280, Math.min(440, Math.round(W * 0.58)));
+    const m = { top: 24, right: 10, bottom: 40, left: 40 };
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Scatter chart of ' + pts.length + ' fragrances: Fragrantica score against US price per 100 ml, with bigger circles for more votes. Best-value picks and 9PM Elixir are labelled.');
+
+    const lo = Math.floor((d3.min(pts, (p) => p.score) - 0.02) * 20) / 20;
+    const hi = Math.ceil((d3.max(pts, (p) => p.score) + 0.02) * 20) / 20;
+    const y = d3.scaleLinear().domain([lo, hi]);
+    const yTicks = y.ticks(Math.max(3, Math.floor((H - m.top - m.bottom) / 44)));
+    const probe = svg.append('g').attr('class', 'tick');
+    const widest = d3.max(yTicks, (v) => probe.append('text').text(d3.format('.2f')(v)).node().getComputedTextLength()) || 26;
+    probe.remove();
+    m.left = Math.ceil(widest) + 12;
+    y.range([H - m.bottom, m.top]);
+    const xMin = d3.min(pts, (p) => p.usd_per_100ml);
+    const xMax = d3.max(pts, (p) => p.usd_per_100ml);
+    const x = d3.scaleLinear().domain([Math.max(0, xMin - (xMax - xMin) * 0.06), xMax + (xMax - xMin) * 0.04]).nice().range([m.left, W - m.right]);
+
+    svg.append('g').attr('class', 'fx-grid').attr('transform', 'translate(' + m.left + ',0)')
+      .call(d3.axisLeft(y).tickValues(yTicks).tickFormat(d3.format('.2f')).tickSize(-(W - m.left - m.right)));
+    svg.append('g').attr('transform', 'translate(0,' + (H - m.bottom) + ')')
+      .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.left - m.right) / 85))).tickFormat(d3.format('$,.0f')));
+    svg.append('text').attr('class', 'fx-axt').attr('x', 0).attr('y', 12).text('Score (out of 5)');
+    svg.append('text').attr('class', 'fx-axt').attr('x', W - m.right).attr('y', H - 6).attr('text-anchor', 'end').text('US$ per 100 ml (US shop price)');
+
+    const best = pts.filter((p) => p.best_value === true).sort((a, b) => a.usd_per_100ml - b.usd_per_100ml);
+    if (best.length > 1) {
+      svg.append('path').datum(best)
+        .attr('d', d3.line().x((p) => x(p.usd_per_100ml)).y((p) => y(p.score)))
+        .style('fill', 'none').style('stroke', col.best).style('stroke-width', 1.5).style('stroke-dasharray', '4 3').style('opacity', 0.7);
+    }
+    const kind = (p) => (p.is_9pm_elixir === true ? 'mine' : p.best_value === true ? 'best' : 'other');
+    const order = { other: 0, best: 1, mine: 2 };
+    // bigger circles first, so a small one is never hidden under a big one of the same kind
+    const sorted = pts.slice().sort((a, b) => order[kind(a)] - order[kind(b)] || b.votes - a.votes);
+    svg.append('g').selectAll('circle').data(sorted).join('circle')
+      .attr('cx', (p) => x(p.usd_per_100ml)).attr('cy', (p) => y(p.score))
+      .attr('r', (p) => fx.radius(p.votes))
+      .style('fill', (p) => col[kind(p)])
+      .style('fill-opacity', (p) => (kind(p) === 'other' ? 0.7 : 0.92))
+      .style('stroke', 'var(--color-panel)').style('stroke-width', 1.2);
+
+    const labelled = sorted.filter((p) => kind(p) !== 'other').sort((a, b) => b.score - a.score)
+      .map((p) => ({ text: p.name, px: x(p.usd_per_100ml), py: y(p.score), r: fx.radius(p.votes) }));
+    placeLabels(svg, labelled, W, H, m);
+
+    const ring = svg.append('circle').attr('r', 9).style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-width', 1.5).style('display', 'none');
+    const tip = fx.el('div', 'fx-tip');
+    tip.style.display = 'none';
+    el.append(tip);
+    const delaunay = d3.Delaunay.from(pts, (p) => x(p.usd_per_100ml), (p) => y(p.score));
+    const hide = () => { tip.style.display = 'none'; ring.style('display', 'none'); };
+    const show = (ev) => {
+      const [mx, my] = d3.pointer(ev, svg.node());
+      const p = pts[delaunay.find(mx, my)];
+      if (!p) { hide(); return; }
+      const px = x(p.usd_per_100ml);
+      const py = y(p.score);
+      if (Math.hypot(px - mx, py - my) > 40) { hide(); return; }
+      ring.attr('cx', px).attr('cy', py).attr('r', fx.radius(p.votes) + 3).style('display', null);
+      tip.replaceChildren(fx.el('strong', null, p.name), ...tipLines(p).map((t) => fx.el('div', null, t)));
+      tip.style.display = 'block';
+      const tw = tip.offsetWidth;
+      const th = tip.offsetHeight;
+      const left = px + 14 + tw > W ? Math.max(0, px - 14 - tw) : px + 14;
+      const top = Math.min(Math.max(0, py - th / 2), H - th);
+      tip.style.left = left + 'px';
+      tip.style.top = top + 'px';
+    };
+    svg.on('pointermove', show).on('pointerdown', show).on('pointerleave', hide);
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const NUMERIC = { score: 1, votes: 1, usd_per_100ml: 1, price_usd: 1, shared_accords: 1 };
+
+  function setSortMarks() {
+    document.querySelectorAll('.fx-table th').forEach((th) => {
+      const b = th.querySelector('button[data-sort]');
+      if (!b) return;
+      const k = b.getAttribute('data-sort');
+      th.setAttribute('aria-sort', k === fx.sort.key ? (fx.sort.dir === 'asc' ? 'ascending' : 'descending') : 'none');
+    });
+  }
+
+  document.querySelectorAll('.fx-table th button[data-sort]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const k = b.getAttribute('data-sort');
+      if (fx.sort.key === k) {
+        fx.sort.dir = fx.sort.dir === 'asc' ? 'desc' : 'asc';
+      } else {
+        fx.sort.key = k;
+        fx.sort.dir = NUMERIC[k] && k !== 'usd_per_100ml' && k !== 'price_usd' ? 'desc' : 'asc';
+      }
+      setSortMarks();
+      dash.draw('rows');
+    });
+  });
+  document.querySelectorAll('#fx-show').forEach((s) => s.addEventListener('change', () => dash.draw('rows')));
+
+  function compare(a, b) {
+    const k = fx.sort.key;
+    const av = a[k];
+    const bv = b[k];
+    if (av == null && bv == null) return b.score - a.score;
+    if (av == null) return 1;
+    if (bv == null) return -1;
+    const c = NUMERIC[k] ? av - bv : String(av).localeCompare(String(bv));
+    return (fx.sort.dir === 'asc' ? c : -c) || b.score - a.score;
+  }
+
+  function cell(tr, text, cls) {
+    const td = fx.el('td', cls || null, text);
+    tr.append(td);
+    return td;
+  }
+
+  function row(r) {
+    const col = fx.colors();
+    const tr = document.createElement('tr');
+    tr.setAttribute('data-key', encodeURIComponent(r.id));
+    if (r.is_9pm_elixir === true) tr.className = 'fx-me';
+    const nameTd = cell(tr, null);
+    const link = fx.safeUrl(r.fragrantica_url);
+    const nm = link ? fx.el('a', null, r.name) : fx.el('span', null, r.name);
+    if (link) { nm.href = link; nm.target = '_blank'; nm.rel = 'noopener'; }
+    nameTd.append(nm);
+    if (r.best_value === true) { const t = fx.el('span', 'fx-tag', 'Best value'); t.style.background = col.best; nameTd.append(t); }
+    if (r.is_9pm_elixir === true) { const t = fx.el('span', 'fx-tag', 'Yours'); t.style.background = col.mine; nameTd.append(t); }
+    nameTd.append(fx.el('span', 'fx-house', r.house));
+    cell(tr, fx.score(r.score), 'fx-num');
+    cell(tr, fx.num(r.votes), 'fx-num');
+    cell(tr, r.usd_per_100ml != null ? fx.usd(r.usd_per_100ml) : 'no price', 'fx-num');
+    cell(tr, r.price_usd != null ? fx.usd2(r.price_usd) : '—', 'fx-num');
+    cell(tr, r.bottle || '—');
+    cell(tr, r.shared_accords + '/5', 'fx-num');
+    cell(tr, r.label);
+    const links = cell(tr, null, 'fx-links');
+    const f = fx.safeUrl(r.fragrantica_url);
+    [[fx.shopee(r), 'Shopee'], [f, 'Fragrantica']].forEach(([href, text]) => {
+      if (!href) return;
+      const a = fx.el('a', null, text);
+      a.href = href; a.target = '_blank'; a.rel = 'noopener';
+      links.append(a);
+    });
+    return tr;
+  }
+
+  dash.draw('rows', (tbody) => {
+    const d = dash.data('fragrances');
+    tbody.replaceChildren();
+    if (d.status === 'error') {
+      const tr = document.createElement('tr');
+      const td = fx.el('td', null, "Couldn't load the fragrance data.");
+      td.colSpan = 9;
+      tr.append(td);
+      tbody.append(tr);
+      return;
+    }
+    if (d.status !== 'ok') return;
+    const sel = document.getElementById('fx-show');
+    const showAll = sel && sel.value === 'all';
+    const rows = d.data.filter((r) => showAll || r.usd_per_100ml != null).sort(compare);
+    tbody.append(...rows.map(row));
+  });
+})();
+</script>

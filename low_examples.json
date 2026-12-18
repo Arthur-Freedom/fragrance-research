@@ -1,0 +1,137 @@
+{
+ "rows": [
+  {
+   "id": "60765",
+   "name": "Le Male Pride Collector",
+   "house": "Jean Paul Gaultier",
+   "label": "For men",
+   "score": 1.93,
+   "votes": 632,
+   "year": "2020",
+   "url": "https://www.fragrantica.com/perfume/jean-paul-gaultier/le-male-pride-collector-60765.html",
+   "is_reference": false
+  },
+  {
+   "id": "81774",
+   "name": "Le Male Pride 2023",
+   "house": "Jean Paul Gaultier",
+   "label": "For men",
+   "score": 1.95,
+   "votes": 531,
+   "year": "2023",
+   "url": "https://www.fragrantica.com/perfume/jean-paul-gaultier/le-male-pride-2023-81774.html",
+   "is_reference": false
+  },
+  {
+   "id": "73607",
+   "name": "Le Male Pride Edition",
+   "house": "Jean Paul Gaultier",
+   "label": "For men",
+   "score": 2.53,
+   "votes": 662,
+   "year": "2022",
+   "url": "https://www.fragrantica.com/perfume/jean-paul-gaultier/le-male-pride-edition-73607.html",
+   "is_reference": false
+  },
+  {
+   "id": "22530",
+   "name": "Donald Trump",
+   "house": "Trump",
+   "label": "For men",
+   "score": 2.68,
+   "votes": 569,
+   "year": "2004",
+   "url": "https://www.fragrantica.com/perfume/trump/donald-trump-22530.html",
+   "is_reference": false
+  },
+  {
+   "id": "83963",
+   "name": "Tutti Twilly d'Hermès",
+   "house": "Hermès",
+   "label": "For women",
+   "score": 3.03,
+   "votes": 615,
+   "year": "2023",
+   "url": "https://www.fragrantica.com/perfume/hermes/tutti-twilly-d-hermes-83963.html",
+   "is_reference": false
+  },
+  {
+   "id": "75835",
+   "name": "Vanilla Milk",
+   "house": "Ellis Brooklyn",
+   "label": "For women",
+   "score": 3.09,
+   "votes": 662,
+   "year": "2022",
+   "url": "https://www.fragrantica.com/perfume/ellis-brooklyn/vanilla-milk-75835.html",
+   "is_reference": false
+  },
+  {
+   "id": "88588",
+   "name": "Vanilla Sex",
+   "house": "Tom Ford",
+   "label": "Unisex",
+   "score": 3.11,
+   "votes": 1539,
+   "year": "2023",
+   "url": "https://www.fragrantica.com/perfume/tom-ford/vanilla-sex-88588.html",
+   "is_reference": false
+  },
+  {
+   "id": "2350",
+   "name": "Giordani Gold",
+   "house": "Oriflame",
+   "label": "For women",
+   "score": 3.11,
+   "votes": 1386,
+   "year": "2002",
+   "url": "https://www.fragrantica.com/perfume/oriflame/giordani-gold-2350.html",
+   "is_reference": false
+  },
+  {
+   "id": "4910",
+   "name": "Summer White",
+   "house": "Avon",
+   "label": "For women",
+   "score": 3.19,
+   "votes": 1086,
+   "year": "2011",
+   "url": "https://www.fragrantica.com/perfume/avon/summer-white-4910.html",
+   "is_reference": false
+  },
+  {
+   "id": "49269",
+   "name": "Hyrax",
+   "house": "Zoologist Perfumes",
+   "label": "Unisex",
+   "score": 3.19,
+   "votes": 717,
+   "year": "2018",
+   "url": "https://www.fragrantica.com/perfume/zoologist-perfumes/hyrax-49269.html",
+   "is_reference": false
+  },
+  {
+   "id": "430",
+   "name": "Le Male",
+   "house": "Jean Paul Gaultier",
+   "label": "For men",
+   "score": 4.01,
+   "votes": 18841,
+   "year": "1995",
+   "url": "https://www.fragrantica.com/perfume/jean-paul-gaultier/le-male-430.html",
+   "is_reference": true
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Fragrantica perfumes as captured in a public dataset in September 2024 (fra_cleaned.csv); the 10 lowest scores among perfumes with 500+ votes, plus regular Le Male for comparison"
+  },
+  {
+   "label": "build_low.py",
+   "value": "\"\"\"Lowest-scoring Fragrantica perfumes with 500+ votes (Sept 2024 dataset), plus regular Le Male\nfor comparison -> low_examples.json. Names are rebuilt from the dataset's URL slugs.\"\"\"\nimport csv\nimport json\nimport re\nimport sys\n\nMIN_VOTES = 500\nHOW_MANY = 10\nCOMPARE = (\"jean-paul-gaultier\", \"le-male\")  # same notes as Le Male Pride Collector\nLABELS = {\"men\": \"For men\", \"women\": \"For women\", \"unisex\": \"Unisex\"}\n\n\n# Slugs lose accents and apostrophes; these names are as Fragrantica's pages spell them.\nSPELLING = {\"Tutti Twilly D Hermes\": \"Tutti Twilly d'Herm\\u00e8s\", \"Hermes\": \"Herm\\u00e8s\"}\n\n\ndef pretty(slug):\n    name = \" \".join(w.capitalize() for w in slug.split(\"-\"))\n    return SPELLING.get(name, name)\n\n\ndef main(src, out):\n    rows = []\n    with open(src, encoding=\"cp1252\", errors=\"replace\") as f:\n        for r in csv.DictReader(f, delimiter=\";\"):\n            try:\n                score = float(r[\"Rating Value\"].replace(\",\", \".\"))\n                votes = int(r[\"Rating Count\"])\n            except ValueError:\n                continue  # a row without a numeric score or vote count is left out\n            m = re.search(r\"-(\\d+)\\.html$\", r[\"url\"])\n            rows.append({\"id\": m.group(1) if m else r[\"url\"], \"name\": pretty(r[\"Perfume\"]),\n                         \"house\": pretty(r[\"Brand\"]), \"label\": LABELS.get(r[\"Gender\"], r[\"Gender\"]),\n                         \"score\": score, \"votes\": votes, \"year\": r[\"Year\"] or None, \"url\": r[\"url\"],\n                         \"slug\": (r[\"Brand\"], r[\"Perfume\"])})\n    low = sorted((r for r in rows if r[\"votes\"] >= MIN_VOTES), key=lambda r: r[\"score\"])[:HOW_MANY]\n    ref = [r for r in rows if r[\"slug\"] == COMPARE]\n    out_rows = []\n    for r in low + ref:\n        r = dict(r)\n        r[\"is_reference\"] = r[\"slug\"] == COMPARE\n        del r[\"slug\"]\n        out_rows.append(r)\n    meta = [{\"label\": \"Source\", \"value\": \"Fragrantica perfumes as captured in a public dataset in September 2024 (fra_cleaned.csv); the 10 lowest scores among perfumes with 500+ votes, plus regular Le Male for comparison\"},\n            {\"label\": \"build_low.py\", \"value\": open(__file__, encoding=\"utf-8\").read(), \"type\": \"code\", \"lang\": \"python\"}]\n    json.dump({\"rows\": out_rows, \"meta\": meta}, open(out, \"w\", encoding=\"utf-8\"), ensure_ascii=False, indent=1)\n    for r in out_rows:\n        print(r[\"id\"], r[\"score\"], r[\"votes\"], r[\"name\"], \"|\", r[\"house\"], \"| ref\" if r[\"is_reference\"] else \"\")\n\n\nif __name__ == \"__main__\":\n    main(sys.argv[1], sys.argv[2])\n",
+   "type": "code",
+   "lang": "python"
+  }
+ ]
+}

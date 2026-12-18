@@ -1,0 +1,15 @@
+# Other sites' pages and the Kaggle dataset: fetch them again (see README), never commit them
+/dataset/
+/ulta/
+/raw/
+*.html
+!page/index.html
+!harness/head.html
+
+# Generated
+harness/*.png
+page/doc_*.json
+match_review.txt
+*.log
+__pycache__/
+node_modules/

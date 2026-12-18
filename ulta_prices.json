@@ -1,0 +1,425 @@
+[
+ {
+  "url": "https://www.ulta.com/p/9-pm-elixir-extrait-de-parfum-mkt77006374?sku=77009941",
+  "size": null,
+  "ml": 100,
+  "ml_assumed": true,
+  "list": 50.0,
+  "sale": null,
+  "usd_per_100ml": 50.0
+ },
+ {
+  "url": "https://www.ulta.com/p/most-wanted-parfum-pimprod2032753?sku=2595944",
+  "size": "3.38 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 145.0,
+  "sale": null,
+  "usd_per_100ml": 145.0
+ },
+ {
+  "url": "https://www.ulta.com/p/most-wanted-eau-de-parfum-intense-pimprod2023922?sku=2579632",
+  "size": "3.4 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 135.0,
+  "sale": null,
+  "usd_per_100ml": 135.0
+ },
+ {
+  "url": "https://www.ulta.com/p/le-male-le-parfum-pimprod2023265?sku=2581247",
+  "size": "4.2 oz",
+  "ml": 125.0,
+  "ml_assumed": false,
+  "list": 160.0,
+  "sale": null,
+  "usd_per_100ml": 128.0
+ },
+ {
+  "url": "https://www.ulta.com/p/emporio-armani-stronger-with-you-intensely-eau-de-parfum-pimprod2045709?sku=2656029",
+  "size": "3.4 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 130.0,
+  "sale": null,
+  "usd_per_100ml": 130.0
+ },
+ {
+  "url": "https://www.ulta.com/p/uomo-born-in-roma-coral-fantasy-eau-de-toilette-pimprod2032199?sku=2595268",
+  "size": "3.4 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 138.0,
+  "sale": null,
+  "usd_per_100ml": 138.0
+ },
+ {
+  "url": "https://www.ulta.com/p/dior-homme-parfum-pimprod2049571?sku=2631676",
+  "size": "4.2oz",
+  "ml": 125.0,
+  "ml_assumed": false,
+  "list": 250.0,
+  "sale": null,
+  "usd_per_100ml": 200.0
+ },
+ {
+  "url": "https://www.ulta.com/p/invictus-victory-elixir-parfum-intense-pimprod2037776?sku=2607902",
+  "size": "3.4 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 176.0,
+  "sale": null,
+  "usd_per_100ml": 176.0
+ },
+ {
+  "url": "https://www.ulta.com/p/lynked-freedom-men-eau-de-parfum-mkt77008905?sku=77013992",
+  "size": null,
+  "ml": 100,
+  "ml_assumed": true,
+  "list": 50.0,
+  "sale": null,
+  "usd_per_100ml": 50.0
+ },
+ {
+  "url": "https://www.ulta.com/p/emporio-armani-stronger-with-you-absolutely-pimprod2049948?sku=2636385",
+  "size": "3.4 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 135.0,
+  "sale": null,
+  "usd_per_100ml": 135.0
+ },
+ {
+  "url": "https://www.ulta.com/p/le-beau-le-parfum-pimprod2053447?sku=2646384",
+  "size": "4.2 oz",
+  "ml": 125.0,
+  "ml_assumed": false,
+  "list": 169.0,
+  "sale": null,
+  "usd_per_100ml": 135.2
+ },
+ {
+  "url": "https://www.ulta.com/p/le-male-elixir-with-lavender-tonka-bean-pimprod2041722?sku=2616350",
+  "size": "4.2 oz",
+  "ml": 125.0,
+  "ml_assumed": false,
+  "list": 178.0,
+  "sale": null,
+  "usd_per_100ml": 142.4
+ },
+ {
+  "url": "https://www.ulta.com/p/uomo-born-in-roma-intense-eau-de-parfum-with-vanilla-pimprod2037333?sku=2607782",
+  "size": "3.4 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 165.0,
+  "sale": null,
+  "usd_per_100ml": 165.0
+ },
+ {
+  "url": "https://www.ulta.com/p/homme-intense-eau-de-parfum-pimprod2058963?sku=2657344",
+  "size": "3.4 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 173.0,
+  "sale": null,
+  "usd_per_100ml": 173.0
+ },
+ {
+  "url": "https://www.ulta.com/p/supremacy-collectors-edition-eau-de-parfum-mkt77008068?sku=77012561",
+  "size": null,
+  "ml": 100,
+  "ml_assumed": true,
+  "list": 60.0,
+  "sale": null,
+  "usd_per_100ml": 60.0
+ },
+ {
+  "url": "https://www.ulta.com/p/spicebomb-extreme-eau-de-parfum-pimprod2031500?sku=2595266",
+  "size": "3.04 oz",
+  "ml": 90.0,
+  "ml_assumed": false,
+  "list": 155.0,
+  "sale": null,
+  "usd_per_100ml": 172.22
+ },
+ {
+  "url": "https://www.ulta.com/p/one-men-eau-de-parfum-pimprod2057233?sku=2651795",
+  "size": "5.0 oz",
+  "ml": 150.0,
+  "ml_assumed": false,
+  "list": 205.0,
+  "sale": null,
+  "usd_per_100ml": 136.67
+ },
+ {
+  "url": "https://www.ulta.com/p/lhomme-eau-de-toilette-pimprod2056031?sku=2651844",
+  "size": "3.3 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 136.0,
+  "sale": null,
+  "usd_per_100ml": 136.0
+ },
+ {
+  "url": "https://www.ulta.com/p/boss-bottled-absolu-parfum-intense-pimprod2059834?sku=2660379",
+  "size": "3.3 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 169.0,
+  "sale": null,
+  "usd_per_100ml": 169.0
+ },
+ {
+  "url": "https://www.ulta.com/p/la-nuit-de-lhomme-eau-de-toilette-xlsImpprod1610131?sku=2211462",
+  "size": "2.0 oz",
+  "ml": 60.0,
+  "ml_assumed": false,
+  "list": 105.0,
+  "sale": null,
+  "usd_per_100ml": 175.0
+ },
+ {
+  "url": "https://www.ulta.com/p/bleu-de-chanel-parfum-spray-pimprod2015976?sku=2527085",
+  "size": "3.4 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 210.0,
+  "sale": null,
+  "usd_per_100ml": 210.0
+ },
+ {
+  "url": "https://www.ulta.com/p/acqua-di-gio-parfum-pimprod2046794?sku=2629017",
+  "size": "3.3 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 186.0,
+  "sale": null,
+  "usd_per_100ml": 186.0
+ },
+ {
+  "url": "https://www.ulta.com/p/gentleman-eau-de-parfum-reserve-privee-pimprod2031535?sku=2595940",
+  "size": "6.7 oz",
+  "ml": 200.0,
+  "ml_assumed": false,
+  "list": 225.0,
+  "sale": null,
+  "usd_per_100ml": 112.5
+ },
+ {
+  "url": "https://www.ulta.com/p/bleu-de-chanel-eau-de-parfum-spray-pimprod2015836?sku=2286830",
+  "size": "5.0 oz",
+  "ml": 150.0,
+  "ml_assumed": false,
+  "list": 211.0,
+  "sale": null,
+  "usd_per_100ml": 140.67
+ },
+ {
+  "url": "https://www.ulta.com/p/y-eau-de-parfum-with-fresh-geranium-sensual-woods-pimprod2000239?sku=2534072",
+  "size": "6.8 oz",
+  "ml": 200.0,
+  "ml_assumed": false,
+  "list": 239.0,
+  "sale": null,
+  "usd_per_100ml": 119.5
+ },
+ {
+  "url": "https://www.ulta.com/p/noir-extreme-eau-de-parfum-pimprod2007695?sku=2554072",
+  "size": "3.4 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 240.0,
+  "sale": null,
+  "usd_per_100ml": 240.0
+ },
+ {
+  "url": "https://www.ulta.com/p/liquid-brun-eau-de-parfum-mkt77016910?sku=77025885",
+  "size": null,
+  "ml": 100,
+  "ml_assumed": true,
+  "list": 50.0,
+  "sale": null,
+  "usd_per_100ml": 50.0
+ },
+ {
+  "url": "https://www.ulta.com/p/armani-code-parfum-pimprod2035683?sku=2601711",
+  "size": "4.2 oz",
+  "ml": 125.0,
+  "ml_assumed": false,
+  "list": 205.0,
+  "sale": null,
+  "usd_per_100ml": 164.0
+ },
+ {
+  "url": "https://www.ulta.com/p/lhomme-eau-de-toilette-VP12563?sku=2150713",
+  "size": "3.3 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 130.0,
+  "sale": null,
+  "usd_per_100ml": 130.0
+ },
+ {
+  "url": "https://www.ulta.com/p/myslf-eau-de-parfum-with-fresh-accord-warm-woods-pimprod2040826?sku=2614198",
+  "size": "5.0 oz",
+  "ml": 150.0,
+  "ml_assumed": false,
+  "list": 210.0,
+  "sale": null,
+  "usd_per_100ml": 140.0
+ },
+ {
+  "url": "https://www.ulta.com/p/supremacy-not-only-intense-men-extrait-de-parfum-mkt77009272?sku=77014608",
+  "size": null,
+  "ml": 100,
+  "ml_assumed": true,
+  "list": 50.0,
+  "sale": null,
+  "usd_per_100ml": 50.0
+ },
+ {
+  "url": "https://www.ulta.com/p/9-pm-edition-men-mkt77006392?sku=77009959",
+  "size": null,
+  "ml": 100,
+  "ml_assumed": true,
+  "list": 50.0,
+  "sale": null,
+  "usd_per_100ml": 50.0
+ },
+ {
+  "url": "https://www.ulta.com/p/gentleman-society-ambree-eau-de-parfum-pimprod2050477?sku=2634921",
+  "size": "3.3 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 168.0,
+  "sale": null,
+  "usd_per_100ml": 168.0
+ },
+ {
+  "url": "https://www.ulta.com/p/le-beau-paradise-garden-eau-de-parfum-pimprod2050461?sku=2638920",
+  "size": "4.2 oz",
+  "ml": 125.0,
+  "ml_assumed": false,
+  "list": 159.0,
+  "sale": null,
+  "usd_per_100ml": 127.2
+ },
+ {
+  "url": "https://www.ulta.com/p/eros-flame-eau-de-parfum-pimprod2004721?sku=2543417",
+  "size": "3.4 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 149.0,
+  "sale": null,
+  "usd_per_100ml": 149.0
+ },
+ {
+  "url": "https://www.ulta.com/p/turathi-blue-eau-de-parfum-men-mkt77006391?sku=77009958",
+  "size": null,
+  "ml": 100,
+  "ml_assumed": true,
+  "list": 50.0,
+  "sale": null,
+  "usd_per_100ml": 50.0
+ },
+ {
+  "url": "https://www.ulta.com/p/le-beau-eau-de-toilette-pimprod2045710?sku=2628302",
+  "size": "4.2 oz",
+  "ml": 125.0,
+  "ml_assumed": false,
+  "list": 138.0,
+  "sale": null,
+  "usd_per_100ml": 110.4
+ },
+ {
+  "url": "https://www.ulta.com/p/luna-rossa-carbon-eau-de-toilette-xlsImpprod15781033?sku=2506278",
+  "size": "5.0 oz (Refill) (Refill)",
+  "ml": 150.0,
+  "ml_assumed": false,
+  "list": 155.0,
+  "sale": null,
+  "usd_per_100ml": 103.33
+ },
+ {
+  "url": "https://www.ulta.com/p/emporio-armani-stronger-with-you-parfum-pimprod2050558?sku=2636384",
+  "size": "3.4 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 145.0,
+  "sale": null,
+  "usd_per_100ml": 145.0
+ },
+ {
+  "url": "https://www.ulta.com/p/uomo-born-in-roma-eau-de-toilette-pimprod2016297?sku=2568848",
+  "size": "3.4 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 138.0,
+  "sale": null,
+  "usd_per_100ml": 138.0
+ },
+ {
+  "url": "https://www.ulta.com/p/explorer-eau-de-parfum-pimprod2007159?sku=2548501",
+  "size": "3.3 oz",
+  "ml": 100.0,
+  "ml_assumed": false,
+  "list": 136.0,
+  "sale": null,
+  "usd_per_100ml": 136.0
+ },
+ {
+  "url": "https://www.ulta.com/p/9pm-night-out-eau-de-parfum-mkt77008069?sku=77012562",
+  "size": null,
+  "ml": 100,
+  "ml_assumed": true,
+  "list": 60.0,
+  "sale": null,
+  "usd_per_100ml": 60.0
+ },
+ {
+  "url": "https://www.ulta.com/p/vulcan-feu-eau-de-parfum-mkt77016901?sku=77025876",
+  "size": null,
+  "ml": 100,
+  "ml_assumed": true,
+  "list": 50.0,
+  "sale": null,
+  "usd_per_100ml": 50.0
+ },
+ {
+  "url": "https://www.ulta.com/p/khamrah-qahwa-eau-de-parfum-mkt77007211?sku=77011181",
+  "size": null,
+  "ml": 100,
+  "ml_assumed": true,
+  "list": 44.99,
+  "sale": null,
+  "usd_per_100ml": 44.99
+ },
+ {
+  "url": "https://www.ulta.com/p/9-pm-rebel-unisex-extrait-de-parfum-mkt77009252?sku=77014583",
+  "size": null,
+  "ml": 100,
+  "ml_assumed": true,
+  "list": 50.0,
+  "sale": null,
+  "usd_per_100ml": 50.0
+ },
+ {
+  "url": "https://www.ulta.com/p/rare-reef-extrait-de-parfum-mkt77009253?sku=77014584",
+  "size": null,
+  "ml": 100,
+  "ml_assumed": true,
+  "list": 50.0,
+  "sale": null,
+  "usd_per_100ml": 50.0
+ },
+ {
+  "url": "https://www.ulta.com/p/khamrah-eau-de-parfum-mkt77007202?sku=77011172",
+  "size": null,
+  "ml": 100,
+  "ml_assumed": true,
+  "list": 44.99,
+  "sale": null,
+  "usd_per_100ml": 44.99
+ }
+]

@@ -1,0 +1,123 @@
+[
+ {
+  "path": "/perfume/x/x-101003.html",
+  "http": "200",
+  "title": "Kick Rasasi cologne - a fragrance for men 2023",
+  "gender": "men",
+  "year": 2023,
+  "rating": 1.0,
+  "votes": 1,
+  "id": 101003,
+  "exists": true
+ },
+ {
+  "path": "/perfume/x/x-3777.html",
+  "http": "200",
+  "title": "Osmo Scents Encens Epice Il Profvmo cologne - a fragrance for men",
+  "gender": "men",
+  "year": null,
+  "rating": 3.23,
+  "votes": 78,
+  "id": 3777,
+  "exists": true
+ },
+ {
+  "path": "/perfume/x/x-151056.html",
+  "http": "200",
+  "title": "Perfumes and Colognes Magazine, Perfume Reviews and Online Community&mdash;Fragrantica.com",
+  "gender": "?",
+  "year": null,
+  "rating": null,
+  "votes": null,
+  "id": 151056,
+  "exists": false
+ },
+ {
+  "path": "/perfume/x/x-70192.html",
+  "http": "200",
+  "title": "Open Sky Bath &amp; Body Works perfume - a fragrance for women 2021",
+  "gender": "women",
+  "year": 2021,
+  "rating": 4.25,
+  "votes": 207,
+  "id": 70192,
+  "exists": true
+ },
+ {
+  "path": "/perfume/x/x-73119.html",
+  "http": "200",
+  "title": "Princesse d&#039;Albret Jean d&#039;Albret perfume - a fragrance for women 1960",
+  "gender": "women",
+  "year": 1960,
+  "rating": 4.12,
+  "votes": 8,
+  "id": 73119,
+  "exists": true
+ },
+ {
+  "path": "/perfume/x/x-8940.html",
+  "http": "200",
+  "title": "Fuji Flower Stacked Style perfume - a fragrance for women",
+  "gender": "women",
+  "year": null,
+  "rating": 4.38,
+  "votes": 13,
+  "id": 8940,
+  "exists": true
+ },
+ {
+  "path": "/perfume/x/x-75427.html",
+  "http": "200",
+  "title": "Cedro di Calabria (Calabrian Citron) L&#039;Erbolario perfume - a fragrance for women and men 2022",
+  "gender": "unisex",
+  "year": 2022,
+  "rating": 3.94,
+  "votes": 185,
+  "id": 75427,
+  "exists": true
+ },
+ {
+  "path": "/perfume/x/x-117088.html",
+  "http": "200",
+  "title": "Rose du Matin Claudio Zucca Parfums perfume - a new fragrance for women and men 2025",
+  "gender": "unisex",
+  "year": 2025,
+  "rating": 4.6,
+  "votes": 20,
+  "id": 117088,
+  "exists": true
+ },
+ {
+  "path": "/perfume/x/x-122579.html",
+  "http": "200",
+  "title": "Electric Fumo (Spark) Kilani Essence perfume - a new fragrance for women and men 2025",
+  "gender": "unisex",
+  "year": 2025,
+  "rating": 5.0,
+  "votes": 6,
+  "id": 122579,
+  "exists": true
+ },
+ {
+  "path": "/perfume/x/x-39452.html",
+  "http": "200",
+  "title": "Biancofiore ArteOlfatto perfume - a fragrance for women and men",
+  "gender": "unisex",
+  "year": null,
+  "rating": 3.0,
+  "votes": 2,
+  "id": 39452,
+  "exists": true
+ },
+ {
+  "path": "/perfume/x/x-66879.html",
+  "http": "200",
+  "title": "Ombre Rose Edition d&#039;Exception Eau de Parfum Jean Charles Brosseau perfume - a fragrance for women",
+  "gender": "women",
+  "year": null,
+  "rating": 4.2,
+  "votes": 30,
+  "id": 66879,
+  "exists": true
+ }
+]
