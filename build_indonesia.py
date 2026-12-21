@@ -14,7 +14,7 @@ def main():
             if not r.get('rating') or not r.get('title'): continue
             m = re.search(r'-(\d+)\.html$', r['path'])
             if m and m[1] not in by_id:
-                by_id[m[1]] = dict(id=m[1], name=r['title'].split(' cologne - ')[0].split(' perfume - ')[0], house='', score=r['rating'], votes=r['votes'], accords=', '.join(r.get('accords',[])), fragrantica_url='https://www.fragrantica.com'+r['path'])
+                by_id[m[1]] = dict(id=m[1], name=r['title'].split(' cologne - ')[0].split(' perfume - ')[0], house='', label={'men':'For men','women':'For women','unisex':'Unisex'}.get(r.get('gender'),'Unknown'), score=r['rating'], votes=r['votes'], accords=', '.join(r.get('accords',[])), fragrantica_url='https://www.fragrantica.com'+r['path'])
     originals = read('clone_pairs.json')['rows']
     clone_by_id = {r['copy_key']: r for r in originals}
     raw = read('indonesia_offers.json')
@@ -24,7 +24,7 @@ def main():
         assert o['price_idr'] > 0 and o['bottle_ml'] > 0
         r = by_id[o['fragrance_id']]
         clone = clone_by_id.get(o['fragrance_id'])
-        enriched.append(dict(o, score=r['score'], votes=r['votes'], name=r['name'], house=r['house'], accords=r.get('accords',''), fragrantica_url=r.get('fragrantica_url'), per100_idr=round(o['price_idr']*100/o['bottle_ml']), checked_date=raw['checked_date'], rankable=o['evidence'] in ('page','collector') and o['availability']=='in stock', clone=clone))
+        enriched.append(dict(o, score=r['score'], votes=r['votes'], name=r['name'], house=r['house'], gender_label=r.get('label','Unknown'), accords=r.get('accords',''), fragrantica_url=r.get('fragrantica_url'), per100_idr=round(o['price_idr']*100/o['bottle_ml']), checked_date=raw['checked_date'], rankable=o['evidence'] in ('page','collector') and o['availability']=='in stock', clone=clone))
     output = dict(rows=enriched, meta=dict(checked_date=raw['checked_date'], rating_date='2026-12-18', baseline=raw['user_baseline'], budget_per100=1000000, budget_bottle=1000000, min_score=4.5, shipping=raw['shipping'], limitations='Seller listings and claims do not authenticate the actual bottle. A search-index price is never ranked. Ratings are saved Fragrantica scores, not marketplace reviews. Selected market sample; not every perfume or seller.'))
     (ROOT/'indonesia_prices.json').write_text(json.dumps(output,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     dist=ROOT/'dist'; dist.mkdir(exist_ok=True)

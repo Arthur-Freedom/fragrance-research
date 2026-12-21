@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 — 2026-12-21
+
+- Show saved Fragrantica men/women/unisex classifications on buying cards, shortlist rows and evidence, and include them in downloadable data.
+
+
 ## 0.3.0 — 2026-12-21
 
 - Indonesia prices: 22 documented offers for 16 fragrances, with stock and evidence distinctions.
