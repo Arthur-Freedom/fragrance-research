@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1 — 2026-12-21
+
+- Open Indonesia prices with men and unisex, 4.45+, 200+ votes and a Rp1 million limit. Reset restores the same filters.
+
 ## 0.8.0 — 2026-12-21
 
 - Add five dated score and vote snapshots, per-perfume history and change filters.

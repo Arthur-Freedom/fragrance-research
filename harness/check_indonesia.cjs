@@ -5,6 +5,23 @@ const server=http.createServer((req,res)=>{const rel=decodeURIComponent(new URL(
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;const browser=await chromium.launch({headless:true});try{
 for(const width of [1440,400]){
  const page=await browser.newPage({viewport:{width,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(origin);await page.waitForFunction(()=>historyLoaded);
+ const checkDefaults=async()=>{
+  const filters=await page.evaluate(()=>({mode,gender:prefs().gender,score:prefs().min,votes:prefs().votes,budget:prefs().budget}));
+  assert.deepEqual(filters,{mode:'prices',gender:'both',score:4.45,votes:200,budget:1000000});
+  assert.ok(await page.locator('#budget-field').isVisible());
+  assert.ok(await page.evaluate(()=>matchingRows.length>0&&matchingRows.every(r=>r.score>=4.45&&r.votes>=200&&['For men','Unisex'].includes(r.gender_label)&&r.price_idr<=1000000&&r.per100_idr<=1000000)));
+  assert.equal(await page.evaluate(()=>matchingRows.length),16);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ };
+ await checkDefaults();
+ await page.screenshot({path:`harness/buying-defaults-${width}.png`});
+ await page.selectOption('#gender','women');await page.selectOption('#vote-preset','500');
+ await page.fill('#min-score','4.70');await page.fill('#budget','500000');
+ await page.click('#reset');await checkDefaults();
+ await page.click('#tab-catalog');
+ assert.equal(await page.inputValue('#min-votes'),'200');
+ const clearProfile=async()=>{await page.selectOption('#gender','all');await page.selectOption('#vote-preset','0');};
+ await clearProfile();
  const facts=await page.evaluate(()=>({catalog:catalog.length,priced:priced.length,plotted:plotPoints.length,width:document.querySelector('#chart').clientWidth,height:document.querySelector('#chart').clientHeight,chartTop:document.querySelector('#chart-panel').getBoundingClientRect().top,overflow:document.documentElement.scrollWidth>innerWidth}));assert.equal(facts.catalog,140232);assert.equal(facts.plotted,121236);assert.ok(facts.priced>=721);assert.ok(facts.height>=500);assert.ok(facts.chartTop<570);assert.equal(facts.overflow,false);assert.equal(await page.locator('#scents').isVisible(),false);assert.equal(await page.locator('#budget-field').isVisible(),false);assert.equal(await page.locator('#results-table tbody tr').count(),20);
  await page.screenshot({path:`harness/redesign-${width}-top.png`});await page.locator('#chart-panel').screenshot({path:`harness/redesign-${width}-catalog.png`});
  await page.waitForFunction(()=>!document.querySelector('#snapshot').disabled);
@@ -42,7 +59,7 @@ for(const width of [1440,400]){
  await popup.waitForLoadState();assert.ok(popup.url().startsWith('https://www.fragrantica.com/perfume/'));await popup.close();
  await page.keyboard.press('Escape');assert.ok(await card.isHidden());
  await page.mouse.click(target.x,target.y);await page.mouse.click(1,1);assert.ok(await card.isHidden());
- await page.selectOption('#snapshot','2024-09');await page.selectOption('#direction','lost');
+ await clearProfile();await page.selectOption('#snapshot','2024-09');await page.selectOption('#direction','lost');
  assert.equal(await page.evaluate(()=>matchingRows.length),206);
  await page.fill('#search','Cocktail Intense');
  const historical=page.locator('tr[data-id="95180"]');
@@ -60,7 +77,7 @@ for(const width of [1440,400]){
  await page.click('#reset');
  console.log(width,'pinned links, focus on both axes, snapshots and vote minimums passed');
  await page.locator('[data-page="next"]').click();assert.match(await page.locator('#pagination').innerText(),/21–40/);await page.locator('[data-page="prev"]').click();
- await page.click('#scent-toggle');assert.equal(await page.locator('#scents').isVisible(),true);await page.click('[data-accord="vanilla"]');await page.selectOption('#gender','men');const ids=await page.evaluate(()=>matchingRows.map(r=>r.fragrance_id));assert.ok(ids.length>0);assert.ok(await page.evaluate(()=>matchingRows.every(r=>r.gender_label==='For men'&&tokens(r).includes('vanilla')&&r.score>=4.5)));assert.ok(Number(await page.locator('#chart-canvas').getAttribute('data-plotted'))<121236);
+ await page.click('#scent-toggle');assert.equal(await page.locator('#scents').isVisible(),true);await page.click('[data-accord="vanilla"]');await page.selectOption('#gender','men');const ids=await page.evaluate(()=>matchingRows.map(r=>r.fragrance_id));assert.ok(ids.length>0);assert.ok(await page.evaluate(()=>matchingRows.every(r=>r.gender_label==='For men'&&tokens(r).includes('vanilla')&&r.score>=4.45&&r.votes>=200)));assert.ok(Number(await page.locator('#chart-canvas').getAttribute('data-plotted'))<121236);
  await page.click('#elixir-preset');assert.equal(await page.inputValue('#min-score'),'4.23');assert.equal(await page.inputValue('#gender'),'both');assert.equal(await page.locator('[data-accord][aria-pressed=true]').count(),5);assert.ok(await page.evaluate(()=>matchingRows.every(r=>shared(r)>=2&&r.score>elixir.score&&['For men','Unisex'].includes(r.gender_label))));await page.click('#scent-toggle');
  await page.click('#zoom-focus');const focused=Number(await page.locator('#chart-canvas').getAttribute('data-plotted'));assert.ok(focused<121236);assert.match(await page.locator('#plot-count').innerText(),/140,232/);await page.click('#zoom-focus');assert.ok(Number(await page.locator('#chart-canvas').getAttribute('data-plotted'))<121236);
  await page.click('#reset');await page.click('#tab-prices');
@@ -77,13 +94,13 @@ for(const width of [1440,400]){
  const point=await page.evaluate(()=>{const p=plotPoints.find(pt=>pt.r.fragrance_id==='119003');const b=document.querySelector('#chart').getBoundingClientRect();return {x:b.x+p.x,y:b.y+p.y}});await page.mouse.move(point.x,point.y);assert.equal(await page.locator('#tooltip').isVisible(),true);assert.match(await page.locator('#tooltip').innerText(),/Lynked Freedom/);await page.mouse.move(2,2);await page.waitForTimeout(200);assert.equal(await page.locator('#tooltip').isVisible(),false);
  await page.mouse.move(point.x,point.y);await page.locator('#tooltip a').first().hover();await page.waitForTimeout(200);assert.equal(await page.locator('#tooltip').isVisible(),true);await page.keyboard.press('Escape');assert.equal(await page.locator('#tooltip').isVisible(),false);await page.mouse.click(point.x,point.y);await page.locator('.tip-close').click();assert.equal(await page.locator('#tooltip').isVisible(),false);
  await page.fill('#budget','100000');await page.locator('#budget').dispatchEvent('change');assert.equal(await page.locator('#results-table tbody tr').count(),0);assert.match(await page.locator('#results-table').innerText(),/No matches/);
- await page.click('#tab-catalog');await page.click('#reset');await page.selectOption('#collection','new');await page.fill('#min-score','');await page.locator('#min-score').dispatchEvent('change');
+ await page.click('#tab-catalog');await page.click('#reset');await clearProfile();await page.selectOption('#collection','new');await page.fill('#min-score','');await page.locator('#min-score').dispatchEvent('change');
  console.log('UAE releases',await page.evaluate(()=>matchingRows.length));assert.ok(await page.evaluate(()=>matchingRows.some(r=>!r.votes)&&matchingRows.every(r=>['2025','2026'].includes(r.year))));
  await page.click('#bottle-life summary');assert.match(await page.locator('#bottle-result').innerText(),/500 days/);assert.match(await page.locator('#bottle-result').innerText(),/16.4 months/);await page.fill('#sprays-day','4');assert.match(await page.locator('#bottle-result').innerText(),/250 days/);await page.fill('#bottle-ml','50');assert.match(await page.locator('#bottle-result').innerText(),/125 days/);await page.fill('#sprays-day','0');assert.match(await page.locator('#bottle-result').innerText(),/positive values/);await page.fill('#sprays-day','2');await page.fill('#bottle-ml','100');await page.locator('#bottle-life').screenshot({path:`harness/redesign-${width}-calculator.png`});
  await page.click('#clone-sheet summary');await page.waitForFunction(()=>sheetRows.length===541);await page.fill('#sheet-search','Aventus');assert.match(await page.locator('#sheet-results').innerText(),/Aventus/i);await page.fill('#sheet-search','zzzxno');assert.equal(await page.locator('#sheet-results tbody tr').count(),0);await page.fill('#sheet-search','');assert.equal(await page.locator('#sheet-results tbody tr').count(),20);await page.locator('[data-sheet="next"]').click();assert.match(await page.locator('#sheet-pagination').innerText(),/2 \/ 28/);
  assert.equal((await page.request.get(origin+'/favicon.svg')).status(),200);assert.ok((await page.request.get(origin+'/research.html')).ok());assert.equal(errors.length,0);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);console.log(width,facts,'full canvas, filters, budget, dates, pagination, fullscreen, tooltip, bottle calculator, workbook: passed');await page.close();
 }
-const fail=await browser.newPage();await fail.route('**/catalog.json.gz*',r=>r.abort());await fail.goto(origin);await fail.waitForFunction(()=>historyFailed);assert.match(await fail.locator('#chart-description').innerText(),/could not load/);await fail.click('#tab-prices');assert.ok(Number(await fail.locator('#chart-canvas').getAttribute('data-plotted'))>300);await fail.close();console.log('Historical-load fallback passed');
+const fail=await browser.newPage();await fail.route('**/catalog.json.gz*',r=>r.abort());await fail.goto(origin);await fail.waitForFunction(()=>historyFailed);await fail.click('#tab-catalog');assert.match(await fail.locator('#chart-description').innerText(),/could not load/);await fail.click('#tab-prices');await fail.selectOption('#gender','all');await fail.selectOption('#vote-preset','0');assert.ok(Number(await fail.locator('#chart-canvas').getAttribute('data-plotted'))>300);await fail.close();console.log('Historical-load fallback passed');
  const missing=await browser.newPage();
  await missing.route('**/rating_history.json.gz*',r=>r.abort());await missing.goto(origin);
  await missing.locator('#history-error').waitFor();assert.ok(await missing.isDisabled('#snapshot'));assert.equal(await missing.evaluate(()=>catalog.length),140232);await missing.close();

@@ -4,7 +4,9 @@ Live GitHub Pages dashboard: https://arthur-freedom.github.io/fragrance-research
 
 The GitHub Pages link above is the current dashboard. The earlier private Sites publication is an older version.
 
-## Explorer 0.8.0
+## Explorer 0.8.1
+
+The dashboard opens on Indonesia prices with men and unisex fragrances, a minimum rating of 4.45 and at least 200 votes. Both the bottle and the price per 100 ml must fit Rp1 million. Reset restores these filters in the current tab. All perfumes shares the score, vote and gender filters and ignores prices.
 
 Choose **Rating date** to switch the plot, results and vote minimum to any of five snapshots. The default is each perfume's latest saved pair. Release year, name, profile and IDR offers remain attached to the perfume. An older snapshot includes only perfumes rated in that file. The arrow compares with the most recent later rating for the same ID. Open **History** on a result for every available score and vote count. Changes use rounded cumulative ratings. These comparisons cannot reveal individual votes, explain a trend or establish manipulation.
 
@@ -72,7 +74,7 @@ The original dashboard is still at `research.html`, built from unchanged `page/i
 
 `indonesia_offers.json` records the seller, exact size, stock status, price, link and evidence level. `python -X utf8 -I build_indonesia.py` generates `indonesia_prices.json` and the standalone `dist/` site from `page/indonesia.html`. Ratings are dated Fragrantica observations from multiple archives and saved pages, and prices were checked 21 December 2026. Neither is a live feed.
 
-The default target is 4.50+ with both bottle cost and normalized cost capped at Rp1 million. A separate dupe view pauses the score threshold explicitly. Only page/collector evidence with an in-stock claim enters rankings; indexed Shopee offers, preorders and unknown stock remain visible as evidence. Shipping to Bali is excluded. Seller authenticity claims do not independently authenticate bottles. Similarity percentages and unsupported original-price savings are not invented.
+Only page/collector evidence with an in-stock claim enters rankings; indexed Shopee offers, preorders and unknown stock remain visible as evidence. Shipping to Bali is excluded. Seller authenticity claims do not independently authenticate bottles. Similarity percentages and unsupported original-price savings are not invented.
 
 Install dependencies with `npm ci`, build with `npm run build`, then run `npm run check:indonesia` in headless Chromium. Set `PLAYWRIGHT_BROWSERS_PATH` if browsers are stored outside the default location. Inspect the generated screenshots. Sites uses `.openai/hosting.json` and packages generated `dist/`. The GitHub repository preserves source and data; rebuild the site from them.
 

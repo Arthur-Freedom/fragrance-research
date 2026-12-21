@@ -10,7 +10,7 @@ const elixir=LOCAL.catalog.find(r=>r.fragrance_id==='111894');
 const elixirAccords=tokens(elixir);
 const primaryAccords=['warm spicy','vanilla','woody','aromatic','fresh spicy','leather','sweet','citrus','amber','musky','fruity','powdery'];
 let catalog=LOCAL.catalog,priced=LOCAL.catalog.filter(r=>r.rankable),historyLoaded=false,historyFailed=false;
-let mode='catalog',pageNumber=1,focusChart=false,plotPoints=[],plotNearest=null,plotScale=null;
+let mode=$('[data-mode][aria-selected=true]').dataset.mode,pageNumber=1,focusChart=false,plotPoints=[],plotNearest=null,plotScale=null;
 let sheetRows=[],sheetPage=1,matchingRows=[];
 const PAGE_SIZE=20;
 const shopee=r=>'https://shopee.co.id/search?keyword='+encodeURIComponent([r.house,r.name,r.bottle_ml?r.bottle_ml+'ml':'','original'].filter(Boolean).join(' '));
@@ -108,7 +108,7 @@ function render(){
  $('#explorer').setAttribute('aria-labelledby',mode==='catalog'?'tab-catalog':'tab-prices');
  $('#catalog-count').textContent=currentCatalog.length.toLocaleString();$('#price-count').textContent=currentPrices.length.toLocaleString();
  $('#chart-title').textContent=mode==='catalog'?`${currentCatalog.length.toLocaleString()} perfumes · ${key?snapshotNames[key]:'the full catalogue'}`:`${currentPrices.length.toLocaleString()} perfumes · Indonesian prices`;
- $('#chart-description').textContent=mode==='catalog'?'Rated perfumes only · clear the score to include unrated entries in the table.':`${LOCAL.rows.length.toLocaleString()} seller offers · normalized to 100 ml. Both bottle cost and unit price must fit your budget.`;
+ $('#chart-description').textContent=mode==='catalog'?'To include unrated entries, clear the score and set minimum votes to 0.':`${LOCAL.rows.length.toLocaleString()} seller offers · normalized to 100 ml. Both bottle cost and unit price must fit your budget.`;
  if(key){
    $('#comparison-note').textContent='Filters use '+snapshotNames[key]+'. Arrows show the latest later score. Prices are from Dec 2026.';
    $('#chart-description').textContent='Rated in the '+snapshotNames[key]+' snapshot only. '+(mode==='prices'?'Prices from Dec 2026. ':'')+(key==='2026-12'?'Selected pages only.':key==='2025-10'?'Partial archive.':'');
@@ -218,7 +218,7 @@ let searchTimer;$('#search').addEventListener('input',()=>{clearTimeout(searchTi
 for(const id of ['#accord-options','#more-accords'])$(id).addEventListener('click',event=>{const button=event.target.closest('[data-accord]');if(!button)return;const a=button.dataset.accord;selectedAccords.has(a)?selectedAccords.delete(a):selectedAccords.add(a);pageNumber=1;renderAccords();render();});
 $('#clear-accords').addEventListener('click',()=>{selectedAccords.clear();pageNumber=1;renderAccords();render();});
 $('#elixir-preset').addEventListener('click',()=>{selectedAccords.clear();elixirAccords.forEach(a=>selectedAccords.add(a));$('#accord-mode').value='two';$('#gender').value='both';$('#min-score').value=(elixir.score+.01).toFixed(2);$('#search').value='';pageNumber=1;renderAccords();render();});
-$('#reset').addEventListener('click',()=>{selectedAccords.clear();$('#gender').value='all';$('#collection').value='all';$('#snapshot').value='';selectSnapshot();$('#min-votes').value='0';$('#min-score').value='4.50';$('#budget').value='1000000';$('#search').value='';$('#accord-mode').value='any';$('#sort').value='votes';pageNumber=1;focusChart=false;renderAccords();render();});
+$('#reset').addEventListener('click',()=>{selectedAccords.clear();$('#gender').value=$('#gender option[selected]').value;$('#collection').value='all';$('#snapshot').value='';selectSnapshot();for(const field of ['#min-votes','#min-score','#budget'])$(field).value=$(field).defaultValue;$('#search').value='';$('#accord-mode').value='any';$('#sort').value='votes';pageNumber=1;focusChart=false;renderAccords();render();});
 $('#pagination').addEventListener('click',event=>{const b=event.target.closest('[data-page]');if(!b)return;pageNumber+=b.dataset.page==='next'?1:-1;renderTable(prefs());$('#results-table').scrollTop=0;});
 $('#zoom-focus').addEventListener('click',()=>{focusChart=!focusChart;hideTip();drawChart();});
 $('#chart-fullscreen').addEventListener('click',async()=>{const panel=$('#chart-panel');if(panel.classList.contains('expanded')){panel.classList.remove('expanded');document.body.style.overflow='';}else{try{if(document.fullscreenElement)await document.exitFullscreen();else await panel.requestFullscreen();}catch{panel.classList.add('expanded');document.body.style.overflow='hidden';}}hideTip();requestAnimationFrame(drawChart);});
@@ -231,11 +231,11 @@ function renderSheet(){const query=$('#sheet-search').value.toLowerCase().trim()
 $('#sheet-search').addEventListener('input',()=>{sheetPage=1;renderSheet();});$('#sheet-pagination').addEventListener('click',event=>{const b=event.target.closest('[data-sheet]');if(b){sheetPage+=b.dataset.sheet==='next'?1:-1;renderSheet();$('#sheet-results').scrollTop=0;}});
 $('#clone-sheet').addEventListener('toggle',async()=>{if(!$('#clone-sheet').open||sheetRows.length)return;try{const response=await fetch('clone_sheet_catalog.json');if(!response.ok)throw Error();sheetRows=(await response.json()).rows;renderSheet();}catch{$('#sheet-status').textContent='The workbook listing could not load. Use the source workbook link below.';}});
 $('#offer-evidence').addEventListener('toggle',()=>{if(!$('#offer-evidence').open||$('#evidence-list').childElementCount)return;$('#evidence-list').innerHTML=`<table><thead><tr><th>Perfume / seller</th><th>Price</th><th>Stock / read date</th><th>Evidence</th></tr></thead><tbody>${LOCAL.rows.map(r=>`<tr><td><a href="${safe(r.url)}" target="_blank" rel="noopener">${html(r.name)}</a><small>${html(r.seller)}</small></td><td class="num">${fmt(r.price_idr)} / ${r.bottle_ml} ml</td><td>${html(r.availability)}<small>${html(r.checked_date)}</small></td><td>${html(r.note)}</td></tr>`).join('')}</tbody></table>`;});
-async function loadHistory(){try{const response=await fetch('catalog.json.gz?v=0.8.0');if(!response.ok)throw Error();const bytes=new Uint8Array(await response.arrayBuffer());const blob=new Blob([bytes]);const stream=bytes[0]===31?blob.stream().pipeThrough(new DecompressionStream('gzip')):blob.stream();const data=await new Response(stream).json();const merged=new Map(data.map(r=>[r.fragrance_id,r]));LOCAL.catalog.forEach(r=>merged.set(r.fragrance_id,r));catalog=[...merged.values()];currentCatalog=catalog;historyLoaded=true;vocabulary=null;}catch{historyFailed=true;}renderAccords();render();}
+async function loadHistory(){try{const response=await fetch('catalog.json.gz?v=0.8.1');if(!response.ok)throw Error();const bytes=new Uint8Array(await response.arrayBuffer());const blob=new Blob([bytes]);const stream=bytes[0]===31?blob.stream().pipeThrough(new DecompressionStream('gzip')):blob.stream();const data=await new Response(stream).json();const merged=new Map(data.map(r=>[r.fragrance_id,r]));LOCAL.catalog.forEach(r=>merged.set(r.fragrance_id,r));catalog=[...merged.values()];currentCatalog=catalog;historyLoaded=true;vocabulary=null;}catch{historyFailed=true;}renderAccords();render();}
 async function loadSnapshots(){
  if(!historyLoaded)return;
  try{
-  const response=await fetch('rating_history.json.gz?v=0.8.0');
+  const response=await fetch('rating_history.json.gz?v=0.8.1');
   if(!response.ok)throw Error();
   const bytes=new Uint8Array(await response.arrayBuffer());
   const stream=new Blob([bytes]).stream();

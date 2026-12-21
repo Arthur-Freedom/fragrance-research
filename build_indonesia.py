@@ -41,7 +41,7 @@ def main():
             accords=r.get('accords', ''), fragrantica_url=r.get('fragrantica_url'),
             clone=clone, rankable=False, price_idr=None, per100_idr=None, bottle_ml=None,
             seller=None, url=None) | (best or {}))
-    output = dict(rows=enriched, catalog=catalogue, meta=dict(checked_date=max(o['checked_date'] for o in enriched), rating_dates=sorted({r['rating_date'] for r in records}), baseline=raw['user_baseline'], budget_per100=1000000, budget_bottle=1000000, min_score=4.5, shipping=raw['shipping'], limitations='Seller listings and claims do not authenticate the actual bottle. A search-index price is never ranked. Ratings are saved Fragrantica scores, not marketplace reviews. Selected market sample; not every perfume or seller.'))
+    output = dict(rows=enriched, catalog=catalogue, meta=dict(checked_date=max(o['checked_date'] for o in enriched), rating_dates=sorted({r['rating_date'] for r in records}), baseline=raw['user_baseline'], budget_per100=1000000, budget_bottle=1000000, min_score=4.45, min_votes=200, gender='both', shipping=raw['shipping'], limitations='Seller listings and claims do not authenticate the actual bottle. A search-index price is never ranked. Ratings are saved Fragrantica scores, not marketplace reviews. Selected market sample; not every perfume or seller.'))
     (ROOT/'indonesia_prices.json').write_text(json.dumps(output,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     dist=ROOT/'dist'; dist.mkdir(exist_ok=True)
     template=(ROOT/'page/indonesia.html').read_text(encoding='utf8')

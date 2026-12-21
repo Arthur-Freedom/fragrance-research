@@ -52746,7 +52746,9 @@
     },
     "budget_per100": 1000000,
     "budget_bottle": 1000000,
-    "min_score": 4.5,
+    "min_score": 4.45,
+    "min_votes": 200,
+    "gender": "both",
     "shipping": "Excluded; Bali checkout shipping not verified",
     "limitations": "Seller listings and claims do not authenticate the actual bottle. A search-index price is never ranked. Ratings are saved Fragrantica scores, not marketplace reviews. Selected market sample; not every perfume or seller."
   }
