@@ -19,11 +19,14 @@ def main():
     enriched = []
     combined = {o['url']: dict(o) for o in raw['offers']}
     if (ROOT/'bulk_offers.json').exists():
-        for o in read('bulk_offers.json')['offers'] + read('expanded_offers.json') + read('local_offers.json') + read('batch_offers.json'):
+        for o in read('bulk_offers.json')['offers'] + read('expanded_offers.json') + read('local_offers.json') + read('batch_offers.json') + read('additional_offers.json') + read('shopee_references.json'):
             previous = combined.get(o['url'])
             if previous and previous['fragrance_id'] != o['fragrance_id']:
                 raise ValueError('Conflicting fragrance identity: '+o['url'])
             combined[o['url']] = dict(o, note=((previous.get('note', '')+' ') if previous else '')+o['note'])
+    for ref in read('shopee_references.json'):
+        assert ref['url'].startswith('https://shopee.co.id/') and ref['evidence']=='Shopee index'
+        assert ref['availability']=='stock unknown' and 30 <= ref['bottle_ml'] <= 250
     for o in combined.values():
         assert o['fragrance_id'] in by_id, o
         assert o['price_idr'] > 0 and o['bottle_ml'] > 0

@@ -4,7 +4,7 @@ Live GitHub Pages dashboard: https://arthur-freedom.github.io/fragrance-research
 
 The GitHub Pages link above is the current dashboard. The earlier private Sites publication is an older version.
 
-## Explorer 0.9.0
+## Explorer 0.10.0
 
 The dashboard opens on Indonesia prices with men and unisex fragrances, a minimum rating of 4.45 and at least 200 votes. Both the bottle and the price per 100 ml must fit Rp1 million. Reset restores these filters in the current tab. All perfumes shares the score, vote and gender filters and ignores prices.
 
@@ -39,7 +39,11 @@ We looked for an unusually large share of maximum responses in all three polls, 
 
 ### Price coverage
 
-The latest pass checked 1,842 additional Indonesian seller records with a stated size and price, from [Zervinco](https://www.zervinco.com/), [BEYOUTEE](https://beyoutee.id/shop/), [Asba Jaya Berkah](https://asbajayaberkah.com/) and [Butiqque](https://www.butiqque.com/). We also rechecked unmatched records from earlier passes. This produced 1,229 additional offers, including 706 eligible in-stock listings, for 448 newly priced perfumes and 20 lower best prices for previously priced perfumes. [Butiqque's terms](https://www.butiqque.com/blogs/12) describe possible older and display inventory. Its prices appear only for reference, outside the shortlist and price rankings. The stock labels are seller claims on 21 December 2026. They do not establish current availability or authenticity.
+The December 21–22 scan added 1,209 matched retailer listings, of which 1,073 were marked in stock. That covers 736 previously unpriced fragrances and lowers the best recorded per-100-ml price for 59 others. We compared 1,791 new bottle records from [C&F](https://cnfstore.com/), [Rumah Parfum](https://rumahparfum.com/) and [Tuesbelle Scent](https://www.tuesbellescent.com/) and reviewed missed matches from older sources. We used product offers in IDR at C&F, the selling price with a positive stock count at Rumah Parfum, and in-stock new bottles with consistent size and price across eligible listings at Tuesbelle. The scan excluded samples, damaged items, testers and ambiguous volumes. Seller claims can change. Fawwaz reported all 362 products out of stock, so we left it out.
+
+Run `python -I price_extension.py` to reproduce `additional_offers.json` from the saved observations in `price_listings.json`, earlier retailers, the existing matcher and reviewed URL decisions in `price_review.json`. The dashboard keeps 33 indexed Shopee bottle prices in `shopee_references.json` separate. Open **Shopee prices to verify** above the results to see matches for the active filters, ordered by price per 100 ml. The index was read December 21 and some listings were cached months earlier. Voucher prices are flagged. The site blocked a direct stock check. These references can overlap checked listings and never enter the price chart, shortlist or coverage counts.
+
+The previous pass checked 1,842 additional Indonesian seller records with a stated size and price, from [Zervinco](https://www.zervinco.com/), [BEYOUTEE](https://beyoutee.id/shop/), [Asba Jaya Berkah](https://asbajayaberkah.com/) and [Butiqque](https://www.butiqque.com/). We also rechecked unmatched records from earlier passes. This produced 1,229 additional offers, including 706 eligible in-stock listings, for 448 newly priced perfumes and 20 lower best prices for previously priced perfumes. [Butiqque's terms](https://www.butiqque.com/blogs/12) describe possible older and display inventory. Its prices appear only for reference, outside the shortlist and price rankings. The stock labels are seller claims on 21 December 2026. They do not establish current availability or authenticity.
 
 Run `python -X utf8 -I retail_match.py` to regenerate `batch_offers.json` from the tracked seller observations in `retail_batch.json`, the two earlier retailer files and URL decisions in `batch_review.json`. The matcher skips existing offers and uses brand, fragrance, concentration and marketed gender to resolve variants. Some seller titles are incomplete or use the same name for multiple editions. Confirm the product and condition on the seller's page. No unmatched item is assigned a price.
 
@@ -50,13 +54,13 @@ The earlier pass compared 2,880 seller records including 963 from Gallery Parfum
 | Minimum votes | Eligible price among top 2,000 |
 | ---: | ---: |
 | 0 | 1 |
-| 100 | 101 |
-| 500 | 197 |
-| 1,000 | 245 |
+| 100 | 122 |
+| 500 | 235 |
+| 1,000 | 288 |
 
 8,791 perfumes have 5.00 in the saved data. The first 2,000 by raw score have just 2–40 votes apiece. High vote thresholds change the selection dramatically. The lists overlap.
 
-To update the existing seller comparison, run `python match_local.py`, `python retail_match.py`, `python price_coverage.py`, `python build_indonesia.py`, `python price_coverage.py`, then `npm run build` to copy the updated CSV. The standalone site builds directly from tracked files without importing external archives.
+To update the existing seller comparison, run `python match_local.py`, `python retail_match.py`, `python price_extension.py`, `python price_coverage.py`, `python build_indonesia.py`, `python price_coverage.py`, then `npm run build` to copy the updated CSV. The standalone site builds directly from tracked files without importing external archives.
 
 ### Full catalogue
 
@@ -71,9 +75,9 @@ Place the September 20 release zip in raw/db.zip, then run python refresh_catalo
 
 ### Indonesian prices
 
-The December 21 snapshot combines indonesia_offers.json, bulk_offers.json, expanded_offers.json, local_offers.json and batch_offers.json. The additional 1,917 structured seller observations in expanded_retailers.json include previously checked pages and unmatched listings. Run python match_expanded.py to rebuild the extra price matches. The original bulk_prices.py covers the first three stores only. The saved expanded observations include Bakul Parfum, Golden Gift, Qammaris, Puri Parfum and FRAG. C&F stopped responding to bulk requests and was excluded from the expansion. Matching is automated by normalized brand and product name, marketed gender and size. Check the seller link for the precise variant. Prices and availability are saved observations and can change.
+The December 21–22 snapshot combines indonesia_offers.json, bulk_offers.json, expanded_offers.json, local_offers.json, batch_offers.json, additional_offers.json and shopee_references.json. The additional 1,917 structured seller observations in expanded_retailers.json include previously checked pages and unmatched listings. Run python match_expanded.py to rebuild the extra price matches. The original bulk_prices.py covers the first three stores only. The saved expanded observations include Bakul Parfum, Golden Gift, Qammaris, Puri Parfum and FRAG. C&F was added in the December 21–22 scan. Matching is automated by normalized brand and product name, marketed gender and size. Check the seller link for the precise variant. Prices and availability are saved observations and can change.
 
-2,527 offers across 1,625 IDs give 1,169 distinct perfumes with at least one eligible in-stock seller listing, including seven without votes. The explorer uses the lowest per-100-ml offer for each perfume and checks the bottle price against the same limit. Shopee search links do not establish a price. Shipping is excluded. Unmatched perfumes retain unknown prices.
+3,769 observations across 2,431 IDs give 1,905 distinct perfumes with at least one eligible in-stock seller listing, including 26 without votes. The explorer uses the lowest per-100-ml offer for each perfume and checks the bottle price against the same limit. Shopee search links do not establish a price. Shipping is excluded. Unmatched perfumes retain unknown prices.
 
 ### Other retained tools and data
 

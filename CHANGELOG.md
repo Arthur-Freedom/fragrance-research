@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0 — 2026-12-22
+
+- Add 736 newly priced perfumes and improve 59 previous per-100-ml prices. The in-stock sample now covers 1,905 fragrances.
+- Show 33 indexed Shopee prices and seller links separately from verified listings, with filters for budget, scent profile, rating date, votes and gender.
+- Include Riiffs Perfumes in the UAE brand filter. Refresh the top-2,000 price reports.
+
 ## 0.9.0 — 2026-12-21
 
 - Exclude seven additional novelty scents by ID after reviewing the rating, longevity and sillage votes. Check the catalogue, history and price lists at build time.

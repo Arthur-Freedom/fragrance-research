@@ -36,3 +36,12 @@
   .timeline summary{font-size:11px}
   #compare{gap:5px}
 }
+#shop-index{margin:10px 0 14px;font-size:13px;color:var(--green)}
+#shop-index summary{font-weight:600;cursor:pointer;width:fit-content}
+#shop-index .hint{margin:8px 0}
+#shop-rows{max-height:330px;overflow:auto}
+.shop-offer{display:grid;grid-template-columns:1fr minmax(0, min(43%, 260px));align-items:center;gap:10px;padding:10px 6px;border-top:1px solid var(--line)}
+.shop-offer>div:last-child{text-align:right}
+.shop-offer small{display:block;color:#49594f;font-size:12px;line-height:1.5;margin-top:3px}
+.shop-offer a{font-weight:600}
+@media(max-width:560px){.shop-offer{padding:10px 0;font-size:12px}.shop-offer small{font-size:11px}}

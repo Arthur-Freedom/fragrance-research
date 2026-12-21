@@ -16,6 +16,7 @@ const PAGE_SIZE=20;
 const shopee=r=>'https://shopee.co.id/search?keyword='+encodeURIComponent([r.house,r.name,r.bottle_ml?r.bottle_ml+'ml':'','original'].filter(Boolean).join(' '));
 const dateLabel=r=>({'2025-10':'Export · Oct 2025','2026-06':'Export · Jun 2026','2024-09':'Export · Sep 2024','2026-09':'Export · Sep 2026','2026-12-18':'Page · 18 Dec 2026','2026-12-21':'Reader · 21 Dec 2026'})[r.rating_date];
 let archives={},currentCatalog=catalog,currentPrices=priced;
+const shopSnapshot=new Map();
 const snapshotNames={'2024-09':'Sep 2024','2025-10':'Oct 2025','2026-06':'Jun 2026','2026-09':'Sep 2026','2026-12':'Dec 2026'};
 function selectSnapshot(){
  const key=$('#snapshot').value;
@@ -23,6 +24,7 @@ function selectSnapshot(){
  $('#direction').value='';
  if(!key){currentCatalog=catalog;currentPrices=priced;return;}
  currentCatalog=[];
+ shopSnapshot.clear();
  const pairs=archives[key];
  for(const latest of catalog){
   const pair=pairs[latest.fragrance_id];
@@ -33,6 +35,7 @@ function selectSnapshot(){
    delta:later?Math.round(100*(latest.score-pair[0])):null});
  }
  currentPrices=currentCatalog.filter(r=>r.rankable);
+ for(const r of currentCatalog)if(shopById.has(r.fragrance_id))shopSnapshot.set(r.fragrance_id,r);
 }
 function timeline(r){
  const points=Object.entries(archives).filter(([,rows])=>rows[r.fragrance_id]);
@@ -55,7 +58,7 @@ function compareDirection(r,dir){
  return dir==='up'?r.delta>0:dir==='down'?r.delta<0:r.delta===0;
 }
 const rating=r=>r.votes?r.score.toFixed(2):'Unrated';
-const uae=new Set(['afnan','armaf','lattafa perfumes','maison alhambra','french avenue','fragrance world','rasasi','khadlaj perfumes','paris corner','zimaya','al haramain perfumes','arabiyat prestige','ahmed al maghribi','rayhaan','riiffs','emir','swiss arabian','orientica','al wataniah']);
+const uae=new Set(['afnan','armaf','lattafa perfumes','maison alhambra','french avenue','fragrance world','rasasi','khadlaj perfumes','paris corner','zimaya','al haramain perfumes','arabiyat prestige','ahmed al maghribi','rayhaan','riiffs','riiffs perfumes','emir','swiss arabian','orientica','al wataniah']);
 
 function prefs(){return {direction:$('#direction').value,min:Math.max(0,Math.min(5,Number($('#min-score').value)||0)),votes:Math.max(0,Number($('#min-votes').value)||0),collection:$('#collection').value,budget:Math.max(1,Number($('#budget').value)||1),gender:$('#gender').value,query:$('#search').value.trim().toLowerCase(),accordMode:$('#accord-mode').value};}
 function profileMatches(r,p){
@@ -95,6 +98,8 @@ for(const row of LOCAL.rows){
  if(!item||row.per100_idr<item.per100_idr)alternatePrices.set(row.fragrance_id,row);
 }
 function priceCell(r){
+ const indexed=shopById.get(r.fragrance_id);
+ if(!r.rankable&&indexed)return `—<small>Shopee index</small><small><a href="${safe(indexed.url)}" target="_blank" rel="noopener">${fmt(indexed.price_idr)} / ${indexed.bottle_ml} ml ↗</a></small><small>Verify stock & price</small>`;
  if(r.rankable)return `${fmt(r.per100_idr)}<small>${fmt(r.price_idr)} / ${r.bottle_ml} ml</small>`;
  const ref=alternatePrices.get(r.fragrance_id);
  if(!ref)return '<span title="No checked in-stock Indonesian price">—</span><small>IDR unknown</small>';
@@ -104,7 +109,26 @@ function tableRow(r){
  const profile=tokens(r).map(a=>selectedAccords.has(a)?`<mark>${html(a)}</mark>`:html(a)).join(' · ');
  return `<tr data-id="${html(r.fragrance_id)}" class="${r.fragrance_id==='111894'?'my-row':''}"><td><a href="${safe(r.fragrantica_url)}" target="_blank" rel="noopener"><strong>${html(r.name)}</strong></a><small>${html(r.house)} · ${html(r.gender_label)}${r.year?' · '+html(r.year):''}</small>${timeline(r)}</td><td class="num"><strong>${rating(r)}</strong><small>${r.votes.toLocaleString('en-US')} votes</small><small>${dateLabel(r)}</small>${deltaLabel(r)}</td><td class="profile mobile-hide">${profile}${selectedAccords.size?`<small>${shared(r)}/5 accords shared with Elixir</small>`:''}</td><td class="num">${priceCell(r)}</td><td class="links"><a href="${shopee(r)}" target="_blank" rel="noopener">Shopee ↗</a>${r.rankable?`<a href="${safe(r.url)}" target="_blank" rel="noopener">Seller ↗</a>`:''}<a href="${safe(r.fragrantica_url)}" target="_blank" rel="noopener">Notes ↗</a></td></tr>`;
 }
+const shopById=new Map(LOCAL.rows.filter(o=>o.evidence==='Shopee index').map(o=>[o.fragrance_id,o]));
+function renderShopReferences(p){
+ const box=$('#shop-index');
+ box.hidden=true;
+ if(mode!=='prices')return;
+ const ratings=$('#snapshot').value;
+ const matches=[];
+ for(const offer of shopById.values()){
+  const r=ratings?shopSnapshot.get(offer.fragrance_id):offer;
+  if(!r||!profileMatches(r,p)||(p.min&&r.score<p.min)||offer.price_idr>p.budget||offer.per100_idr>p.budget)continue;
+  matches.push({r,offer});
+ }
+ if(!matches.length){$('#shop-rows').replaceChildren();return;}
+ box.hidden=false;
+ box.querySelector('summary').textContent='Shopee prices to verify ('+matches.length+')';
+ matches.sort((a,b)=>a.offer.per100_idr-b.offer.per100_idr);
+ $('#shop-rows').innerHTML=matches.map(({r,offer:o})=>`<div class="shop-offer"><div><a href="${safe(r.fragrantica_url)}" target="_blank" rel="noopener">${html(r.name)}</a><small>${html(r.house)} · ${html(r.gender_label)} · ${rating(r)} / 5 · ${r.votes.toLocaleString('en-US')} votes · ${dateLabel(r)}</small></div><div><a href="${safe(o.url)}" target="_blank" rel="noopener">${fmt(o.price_idr)} / ${o.bottle_ml} ml ↗</a><small>${o.note.includes('Voucher price')?'Voucher · ':''}${o.bottle_ml===100?html(o.seller.replace(' · Shopee','')):fmt(o.per100_idr)+' per 100 ml'}</small></div></div>`).join('');
+}
 function renderTable(p){
+ renderShopReferences(p);
  matchingRows=sortedRows(p);
  const totalPages=Math.max(1,Math.ceil(matchingRows.length/PAGE_SIZE));pageNumber=Math.min(pageNumber,totalPages);
  const local=matchingRows.filter(r=>r.rankable).length;
@@ -120,7 +144,7 @@ function render(){
  $('#explorer').setAttribute('aria-labelledby',mode==='catalog'?'tab-catalog':'tab-prices');
  $('#catalog-count').textContent=currentCatalog.length.toLocaleString();$('#price-count').textContent=currentPrices.length.toLocaleString();
  $('#chart-title').textContent=mode==='catalog'?`${currentCatalog.length.toLocaleString()} perfumes · ${key?snapshotNames[key]:'the full catalogue'}`:`${currentPrices.length.toLocaleString()} perfumes · Indonesian prices`;
- $('#chart-description').textContent=mode==='catalog'?'To include unrated entries, clear the score and set minimum votes to 0.':`${LOCAL.rows.length.toLocaleString()} seller offers · normalized to 100 ml. Both bottle cost and unit price must fit your budget.`;
+ $('#chart-description').textContent=mode==='catalog'?'To include unrated entries, clear the score and set minimum votes to 0.':`${LOCAL.rows.filter(r=>r.rankable).length.toLocaleString()} eligible offers · normalized to 100 ml. Both bottle cost and unit price must fit your budget.`;
  if(key){
    $('#comparison-note').textContent='Filters use '+snapshotNames[key]+'. Arrows show the latest later score. Prices are from Dec 2026.';
    $('#chart-description').textContent='Rated in the '+snapshotNames[key]+' snapshot only. '+(mode==='prices'?'Prices from Dec 2026. ':'')+(key==='2026-12'?'Selected pages only.':key==='2025-10'?'Partial archive.':'');
@@ -138,7 +162,7 @@ function showTip(point,pin=false){
  pinned=pin;tip.dataset.pinned=String(pin);
  clearTimeout(hideTimer);const r=point.r,rect=$('#chart').getBoundingClientRect();
  if(lastTipId!==r.fragrance_id||tip.hidden){
- tip.innerHTML=`<button class="tip-close" type="button" aria-label="Close fragrance details">×</button><strong>${html(r.name)}</strong><div>${html(r.house)} · ${html(r.gender_label)}<br>${rating(r)} / 5 · ${r.votes.toLocaleString()} ratings · ${dateLabel(r)}${r.later?'<br>Latest '+r.later.score.toFixed(2)+' · '+r.later.votes.toLocaleString()+' votes · '+dateLabel(r.later):''}</div><p style="margin-top:6px">${html(r.accords)}</p><p style="margin-top:6px">${r.rankable?`${fmt(r.price_idr)} / ${r.bottle_ml} ml · ${fmt(r.per100_idr)} per 100 ml`:alternatePrices.has(r.fragrance_id)?'Check condition · see reference price in table':'Indonesian price unknown'}</p><div class="tip-links"><a href="${safe(r.fragrantica_url)}" target="_blank" rel="noopener">Fragrantica ↗</a><a href="${shopee(r)}" target="_blank" rel="noopener">Shopee ↗</a></div>`;
+ tip.innerHTML=`<button class="tip-close" type="button" aria-label="Close fragrance details">×</button><strong>${html(r.name)}</strong><div>${html(r.house)} · ${html(r.gender_label)}<br>${rating(r)} / 5 · ${r.votes.toLocaleString()} ratings · ${dateLabel(r)}${r.later?'<br>Latest '+r.later.score.toFixed(2)+' · '+r.later.votes.toLocaleString()+' votes · '+dateLabel(r.later):''}</div><p style="margin-top:6px">${html(r.accords)}</p><p style="margin-top:6px">${r.rankable?`${fmt(r.price_idr)} / ${r.bottle_ml} ml · ${fmt(r.per100_idr)} per 100 ml`:shopById.has(r.fragrance_id)?'Shopee price unverified · see table':alternatePrices.has(r.fragrance_id)?'Check condition · see reference price in table':'Indonesian price unknown'}</p><div class="tip-links"><a href="${safe(r.fragrantica_url)}" target="_blank" rel="noopener">Fragrantica ↗</a><a href="${shopee(r)}" target="_blank" rel="noopener">Shopee ↗</a></div>`;
  tip.hidden=false;lastTipId=r.fragrance_id;
  }
  const t=tip.getBoundingClientRect(),x=rect.left+point.x,y=rect.top+point.y;
@@ -243,11 +267,11 @@ function renderSheet(){const query=$('#sheet-search').value.toLowerCase().trim()
 $('#sheet-search').addEventListener('input',()=>{sheetPage=1;renderSheet();});$('#sheet-pagination').addEventListener('click',event=>{const b=event.target.closest('[data-sheet]');if(b){sheetPage+=b.dataset.sheet==='next'?1:-1;renderSheet();$('#sheet-results').scrollTop=0;}});
 $('#clone-sheet').addEventListener('toggle',async()=>{if(!$('#clone-sheet').open||sheetRows.length)return;try{const response=await fetch('clone_sheet_catalog.json');if(!response.ok)throw Error();sheetRows=(await response.json()).rows;renderSheet();}catch{$('#sheet-status').textContent='The workbook listing could not load. Use the source workbook link below.';}});
 $('#offer-evidence').addEventListener('toggle',()=>{if(!$('#offer-evidence').open||$('#evidence-list').childElementCount)return;$('#evidence-list').innerHTML=`<table><thead><tr><th>Perfume / seller</th><th>Price</th><th>Stock / read date</th><th>Evidence</th></tr></thead><tbody>${LOCAL.rows.map(r=>`<tr><td><a href="${safe(r.url)}" target="_blank" rel="noopener">${html(r.name)}</a><small>${html(r.seller)}</small></td><td class="num">${fmt(r.price_idr)} / ${r.bottle_ml} ml</td><td>${html(r.availability)}<small>${html(r.checked_date)}</small></td><td>${html(r.note)}</td></tr>`).join('')}</tbody></table>`;});
-async function loadHistory(){try{const response=await fetch('catalog.json.gz?v=0.9.0');if(!response.ok)throw Error();const bytes=new Uint8Array(await response.arrayBuffer());const blob=new Blob([bytes]);const stream=bytes[0]===31?blob.stream().pipeThrough(new DecompressionStream('gzip')):blob.stream();const data=await new Response(stream).json();const merged=new Map(data.map(r=>[r.fragrance_id,r]));LOCAL.catalog.forEach(r=>merged.set(r.fragrance_id,r));catalog=[...merged.values()];currentCatalog=catalog;historyLoaded=true;vocabulary=null;}catch{historyFailed=true;}renderAccords();render();}
+async function loadHistory(){try{const response=await fetch('catalog.json.gz?v=0.10.0');if(!response.ok)throw Error();const bytes=new Uint8Array(await response.arrayBuffer());const blob=new Blob([bytes]);const stream=bytes[0]===31?blob.stream().pipeThrough(new DecompressionStream('gzip')):blob.stream();const data=await new Response(stream).json();const merged=new Map(data.map(r=>[r.fragrance_id,r]));LOCAL.catalog.forEach(r=>merged.set(r.fragrance_id,r));catalog=[...merged.values()];currentCatalog=catalog;historyLoaded=true;vocabulary=null;}catch{historyFailed=true;}renderAccords();render();}
 async function loadSnapshots(){
  if(!historyLoaded)return;
  try{
-  const response=await fetch('rating_history.json.gz?v=0.9.0');
+  const response=await fetch('rating_history.json.gz?v=0.10.0');
   if(!response.ok)throw Error();
   const bytes=new Uint8Array(await response.arrayBuffer());
   const stream=new Blob([bytes]).stream();
