@@ -10,13 +10,16 @@ def main():
     base = read('fragrances.json')['rows']
     records=json.load(gzip.open(ROOT/'catalog.json.gz'))
     by_id={r['fragrance_id']:dict(r,id=r['fragrance_id'],label=r['gender_label']) for r in records}
+    excluded = set(read('catalog_exclusions.json'))
+    if excluded.intersection(by_id):
+        raise ValueError('Rebuild the catalogue before publishing excluded records')
     originals = read('clone_pairs.json')['rows']
     clone_by_id = {r['copy_key']: r for r in originals}
     raw = read('indonesia_offers.json')
     enriched = []
     combined = {o['url']: dict(o) for o in raw['offers']}
     if (ROOT/'bulk_offers.json').exists():
-        for o in read('bulk_offers.json')['offers'] + read('expanded_offers.json') + read('local_offers.json'):
+        for o in read('bulk_offers.json')['offers'] + read('expanded_offers.json') + read('local_offers.json') + read('batch_offers.json'):
             previous = combined.get(o['url'])
             if previous and previous['fragrance_id'] != o['fragrance_id']:
                 raise ValueError('Conflicting fragrance identity: '+o['url'])
@@ -43,6 +46,13 @@ def main():
             seller=None, url=None) | (best or {}))
     output = dict(rows=enriched, catalog=catalogue, meta=dict(checked_date=max(o['checked_date'] for o in enriched), rating_dates=sorted({r['rating_date'] for r in records}), baseline=raw['user_baseline'], budget_per100=1000000, budget_bottle=1000000, min_score=4.45, min_votes=200, gender='both', shipping=raw['shipping'], limitations='Seller listings and claims do not authenticate the actual bottle. A search-index price is never ranked. Ratings are saved Fragrantica scores, not marketplace reviews. Selected market sample; not every perfume or seller.'))
     (ROOT/'indonesia_prices.json').write_text(json.dumps(output,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    with gzip.open(ROOT/'rating_history.json.gz') as snapshots:
+        if any(excluded.intersection(rows) for rows in json.load(snapshots).values()):
+            raise ValueError('Rebuild rating history to remove excluded IDs')
+    import csv
+    with (ROOT/'price_coverage.csv').open(encoding='utf-8-sig') as report:
+        if any(r['id'] in excluded for r in csv.DictReader(report)):
+            raise ValueError('Rebuild price_coverage.csv after exclusions')
     dist=ROOT/'dist'; dist.mkdir(exist_ok=True)
     template=(ROOT/'page/indonesia.html').read_text(encoding='utf8')
     data=json.dumps(output,ensure_ascii=False).replace('</','<\\/')

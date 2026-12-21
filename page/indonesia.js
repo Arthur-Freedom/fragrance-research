@@ -88,16 +88,28 @@ function renderAccords(){
  $('#scent-toggle').classList.toggle('active',selectedAccords.size>0);
  $('#scent-note').textContent=selectedAccords.size?`${[...selectedAccords].join(' · ')}. Shared accords describe a scent family, not an identical perfume.`:'Shared accords suggest a similar scent family, not an identical perfume.';
 }
+const alternatePrices=new Map();
+for(const row of LOCAL.rows){
+ if(row.evidence!=='condition unknown'||row.availability!=='in stock')continue;
+ const item=alternatePrices.get(row.fragrance_id);
+ if(!item||row.per100_idr<item.per100_idr)alternatePrices.set(row.fragrance_id,row);
+}
+function priceCell(r){
+ if(r.rankable)return `${fmt(r.per100_idr)}<small>${fmt(r.price_idr)} / ${r.bottle_ml} ml</small>`;
+ const ref=alternatePrices.get(r.fragrance_id);
+ if(!ref)return '<span title="No checked in-stock Indonesian price">—</span><small>IDR unknown</small>';
+ return `—<small>Reference only</small><small><a href="${safe(ref.url)}" target="_blank" rel="noopener">${fmt(ref.price_idr)} / ${ref.bottle_ml} ml ↗</a></small><small>Check condition</small>`;
+}
 function tableRow(r){
  const profile=tokens(r).map(a=>selectedAccords.has(a)?`<mark>${html(a)}</mark>`:html(a)).join(' · ');
- return `<tr data-id="${html(r.fragrance_id)}" class="${r.fragrance_id==='111894'?'my-row':''}"><td><a href="${safe(r.fragrantica_url)}" target="_blank" rel="noopener"><strong>${html(r.name)}</strong></a><small>${html(r.house)} · ${html(r.gender_label)}${r.year?' · '+html(r.year):''}</small>${timeline(r)}</td><td class="num"><strong>${rating(r)}</strong><small>${r.votes.toLocaleString('en-US')} votes</small><small>${dateLabel(r)}</small>${deltaLabel(r)}</td><td class="profile mobile-hide">${profile}${selectedAccords.size?`<small>${shared(r)}/5 accords shared with Elixir</small>`:''}</td><td class="num">${r.rankable?fmt(r.per100_idr):'<span title="No checked in-stock Indonesian price">—</span>'}${r.rankable?`<small>${fmt(r.price_idr)} / ${r.bottle_ml} ml</small>`:'<small>IDR unknown</small>'}</td><td class="links"><a href="${shopee(r)}" target="_blank" rel="noopener">Shopee ↗</a>${r.rankable?`<a href="${safe(r.url)}" target="_blank" rel="noopener">Seller ↗</a>`:''}<a href="${safe(r.fragrantica_url)}" target="_blank" rel="noopener">Notes ↗</a></td></tr>`;
+ return `<tr data-id="${html(r.fragrance_id)}" class="${r.fragrance_id==='111894'?'my-row':''}"><td><a href="${safe(r.fragrantica_url)}" target="_blank" rel="noopener"><strong>${html(r.name)}</strong></a><small>${html(r.house)} · ${html(r.gender_label)}${r.year?' · '+html(r.year):''}</small>${timeline(r)}</td><td class="num"><strong>${rating(r)}</strong><small>${r.votes.toLocaleString('en-US')} votes</small><small>${dateLabel(r)}</small>${deltaLabel(r)}</td><td class="profile mobile-hide">${profile}${selectedAccords.size?`<small>${shared(r)}/5 accords shared with Elixir</small>`:''}</td><td class="num">${priceCell(r)}</td><td class="links"><a href="${shopee(r)}" target="_blank" rel="noopener">Shopee ↗</a>${r.rankable?`<a href="${safe(r.url)}" target="_blank" rel="noopener">Seller ↗</a>`:''}<a href="${safe(r.fragrantica_url)}" target="_blank" rel="noopener">Notes ↗</a></td></tr>`;
 }
 function renderTable(p){
  matchingRows=sortedRows(p);
  const totalPages=Math.max(1,Math.ceil(matchingRows.length/PAGE_SIZE));pageNumber=Math.min(pageNumber,totalPages);
  const local=matchingRows.filter(r=>r.rankable).length;
  $('#results-title').textContent=`${matchingRows.length.toLocaleString()} matching perfume${matchingRows.length===1?'':'s'}`;
- $('#result-summary').textContent=mode==='prices'?`Score ${p.min?p.min.toFixed(2)+'+':'any'} · bottle and price per 100 ml ≤ ${fmt(p.budget)} · shipping extra.`:`${local.toLocaleString()} with checked IDR prices. A dash means price unknown. Rating dates are shown below each score.`;
+ $('#result-summary').textContent=mode==='prices'?`Score ${p.min?p.min.toFixed(2)+'+':'any'} · bottle and price per 100 ml ≤ ${fmt(p.budget)} · shipping extra.`:`${local.toLocaleString()} with checked IDR prices. A dash means no eligible price. Rating dates are shown below each score.`;
  $('#results-table').innerHTML=matchingRows.length?`<table><thead><tr><th>Fragrance</th><th class="num">Score</th><th class="mobile-hide">Scent profile</th><th class="num">IDR / 100 ml</th><th>Links</th></tr></thead><tbody>${matchingRows.slice((pageNumber-1)*PAGE_SIZE,pageNumber*PAGE_SIZE).map(tableRow).join('')}</tbody></table>`:'<div class="empty">No matches. Try fewer scent accords, a lower score, or a higher budget.</div>';
  $('#pagination').innerHTML=`<span>${matchingRows.length?((pageNumber-1)*PAGE_SIZE+1).toLocaleString()+'–'+Math.min(pageNumber*PAGE_SIZE,matchingRows.length).toLocaleString()+' of '+matchingRows.length.toLocaleString():'0 results'}</span><div class="pages"><button data-page="prev" ${pageNumber===1?'disabled':''}>← Previous</button><span>${pageNumber} / ${totalPages.toLocaleString()}</span><button data-page="next" ${pageNumber>=totalPages?'disabled':''}>Next →</button></div>`;
 }
@@ -126,7 +138,7 @@ function showTip(point,pin=false){
  pinned=pin;tip.dataset.pinned=String(pin);
  clearTimeout(hideTimer);const r=point.r,rect=$('#chart').getBoundingClientRect();
  if(lastTipId!==r.fragrance_id||tip.hidden){
- tip.innerHTML=`<button class="tip-close" type="button" aria-label="Close fragrance details">×</button><strong>${html(r.name)}</strong><div>${html(r.house)} · ${html(r.gender_label)}<br>${rating(r)} / 5 · ${r.votes.toLocaleString()} ratings · ${dateLabel(r)}${r.later?'<br>Latest '+r.later.score.toFixed(2)+' · '+r.later.votes.toLocaleString()+' votes · '+dateLabel(r.later):''}</div><p style="margin-top:6px">${html(r.accords)}</p><p style="margin-top:6px">${r.rankable?`${fmt(r.price_idr)} / ${r.bottle_ml} ml · ${fmt(r.per100_idr)} per 100 ml`:'Indonesian price unknown'}</p><div class="tip-links"><a href="${safe(r.fragrantica_url)}" target="_blank" rel="noopener">Fragrantica ↗</a><a href="${shopee(r)}" target="_blank" rel="noopener">Shopee ↗</a></div>`;
+ tip.innerHTML=`<button class="tip-close" type="button" aria-label="Close fragrance details">×</button><strong>${html(r.name)}</strong><div>${html(r.house)} · ${html(r.gender_label)}<br>${rating(r)} / 5 · ${r.votes.toLocaleString()} ratings · ${dateLabel(r)}${r.later?'<br>Latest '+r.later.score.toFixed(2)+' · '+r.later.votes.toLocaleString()+' votes · '+dateLabel(r.later):''}</div><p style="margin-top:6px">${html(r.accords)}</p><p style="margin-top:6px">${r.rankable?`${fmt(r.price_idr)} / ${r.bottle_ml} ml · ${fmt(r.per100_idr)} per 100 ml`:alternatePrices.has(r.fragrance_id)?'Check condition · see reference price in table':'Indonesian price unknown'}</p><div class="tip-links"><a href="${safe(r.fragrantica_url)}" target="_blank" rel="noopener">Fragrantica ↗</a><a href="${shopee(r)}" target="_blank" rel="noopener">Shopee ↗</a></div>`;
  tip.hidden=false;lastTipId=r.fragrance_id;
  }
  const t=tip.getBoundingClientRect(),x=rect.left+point.x,y=rect.top+point.y;
@@ -231,11 +243,11 @@ function renderSheet(){const query=$('#sheet-search').value.toLowerCase().trim()
 $('#sheet-search').addEventListener('input',()=>{sheetPage=1;renderSheet();});$('#sheet-pagination').addEventListener('click',event=>{const b=event.target.closest('[data-sheet]');if(b){sheetPage+=b.dataset.sheet==='next'?1:-1;renderSheet();$('#sheet-results').scrollTop=0;}});
 $('#clone-sheet').addEventListener('toggle',async()=>{if(!$('#clone-sheet').open||sheetRows.length)return;try{const response=await fetch('clone_sheet_catalog.json');if(!response.ok)throw Error();sheetRows=(await response.json()).rows;renderSheet();}catch{$('#sheet-status').textContent='The workbook listing could not load. Use the source workbook link below.';}});
 $('#offer-evidence').addEventListener('toggle',()=>{if(!$('#offer-evidence').open||$('#evidence-list').childElementCount)return;$('#evidence-list').innerHTML=`<table><thead><tr><th>Perfume / seller</th><th>Price</th><th>Stock / read date</th><th>Evidence</th></tr></thead><tbody>${LOCAL.rows.map(r=>`<tr><td><a href="${safe(r.url)}" target="_blank" rel="noopener">${html(r.name)}</a><small>${html(r.seller)}</small></td><td class="num">${fmt(r.price_idr)} / ${r.bottle_ml} ml</td><td>${html(r.availability)}<small>${html(r.checked_date)}</small></td><td>${html(r.note)}</td></tr>`).join('')}</tbody></table>`;});
-async function loadHistory(){try{const response=await fetch('catalog.json.gz?v=0.8.2');if(!response.ok)throw Error();const bytes=new Uint8Array(await response.arrayBuffer());const blob=new Blob([bytes]);const stream=bytes[0]===31?blob.stream().pipeThrough(new DecompressionStream('gzip')):blob.stream();const data=await new Response(stream).json();const merged=new Map(data.map(r=>[r.fragrance_id,r]));LOCAL.catalog.forEach(r=>merged.set(r.fragrance_id,r));catalog=[...merged.values()];currentCatalog=catalog;historyLoaded=true;vocabulary=null;}catch{historyFailed=true;}renderAccords();render();}
+async function loadHistory(){try{const response=await fetch('catalog.json.gz?v=0.9.0');if(!response.ok)throw Error();const bytes=new Uint8Array(await response.arrayBuffer());const blob=new Blob([bytes]);const stream=bytes[0]===31?blob.stream().pipeThrough(new DecompressionStream('gzip')):blob.stream();const data=await new Response(stream).json();const merged=new Map(data.map(r=>[r.fragrance_id,r]));LOCAL.catalog.forEach(r=>merged.set(r.fragrance_id,r));catalog=[...merged.values()];currentCatalog=catalog;historyLoaded=true;vocabulary=null;}catch{historyFailed=true;}renderAccords();render();}
 async function loadSnapshots(){
  if(!historyLoaded)return;
  try{
-  const response=await fetch('rating_history.json.gz?v=0.8.2');
+  const response=await fetch('rating_history.json.gz?v=0.9.0');
   if(!response.ok)throw Error();
   const bytes=new Uint8Array(await response.arrayBuffer());
   const stream=new Blob([bytes]).stream();

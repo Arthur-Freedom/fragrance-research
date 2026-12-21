@@ -28,9 +28,10 @@ def build():
     assert data['95180']['name']=='Cocktail Intense'
     data['95180'].update(score=4.38,votes=674,rating_date='2026-12-21',rating_source='Reader-reported Fragrantica page')
     # Explicit catalogue exclusion. All history and ranking exports join against these IDs.
-    data.pop('28286', None)
+    for pid in read('catalog_exclusions.json'):
+        data.pop(pid, None)
     assert all(r['votes']>0 and 1<=r['score']<=5 or r['votes']==0 and r['score'] is None for r in data.values())
-    audit=[dict(id=r['fragrance_id'],name=r['name'],old=r['score'],new=data[r['fragrance_id']]['score']) for r in old if r['score']>=4.5 and (data[r['fragrance_id']]['score'] or 0)<4.5]
+    audit=[dict(id=r['fragrance_id'],name=r['name'],old=r['score'],new=data[r['fragrance_id']]['score']) for r in old if r['fragrance_id'] in data and r['score']>=4.5 and (data[r['fragrance_id']]['score'] or 0)<4.5]
     print(len(data),len(audit),'crossed below',sum(x['new'] is None for x in audit),'now unrated')
     raw=json.dumps(list(data.values()),ensure_ascii=False,separators=(',',':')).encode()
     Path('catalog.json.gz').write_bytes(gzip.compress(raw,compresslevel=5,mtime=0))

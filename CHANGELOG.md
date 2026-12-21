@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0 — 2026-12-21
+
+- Exclude seven additional novelty scents by ID after reviewing the rating, longevity and sillage votes. Check the catalogue, history and price lists at build time.
+- Add 1,229 seller offers and reach 1,169 perfumes with eligible prices. Keep uncertain stock condition out of price rankings.
+
 ## 0.8.2 — 2026-12-21
 
 - Remove the requested fragrance from the catalogue, all historical snapshots and price comparisons. Keep the exclusion on refresh.

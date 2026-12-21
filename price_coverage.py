@@ -10,10 +10,12 @@ def cell(s):
 
 
 def coverage():
-    ratings=json.load(gzip.open('catalog.json.gz'))
+    with gzip.open('catalog.json.gz') as catalog:
+        ratings=json.load(catalog)
     prices=json.loads(Path('indonesia_prices.json').read_text(encoding='utf8'))
     best={r['fragrance_id']:r for r in prices['catalog'] if r['rankable']}
     offers={r['fragrance_id'] for r in prices['rows']}
+    reference={r['fragrance_id'] for r in prices['rows'] if r['evidence']=='condition unknown' and r['availability']=='in stock'}
     ranked=sorted((r for r in ratings if r['votes']),key=lambda r:(-r['score'],-r['votes'],int(r['fragrance_id'])))
     with open('price_coverage.csv','w',encoding='utf-8-sig',newline='') as stream:
         w=csv.writer(stream,lineterminator='\n')
@@ -24,7 +26,7 @@ def coverage():
             for i,r in enumerate(top,1):
                 pid=r['fragrance_id']
                 b=best.get(pid,{})
-                flag='in stock' if b else 'no eligible stock' if pid in offers else 'no match in seller sample'
+                flag='in stock' if b else 'verify condition' if pid in reference else 'no eligible stock' if pid in offers else 'no match in seller sample'
                 w.writerow((threshold,i,pid,cell(r['house']),cell(r['name']),r['score'],r['votes'],r['rating_date'],r['fragrantica_url'],flag,
                             b.get('bottle_ml'),b.get('price_idr'),b.get('per100_idr'),b.get('checked_date'),b.get('url')))
 
