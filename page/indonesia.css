@@ -7,3 +7,32 @@
 .chart-tools button{white-space:nowrap}@media(max-width:760px){.table-shell table{min-width:0}.num small{white-space:normal}.links a{font-size:11px}td:first-child{max-width:150px;overflow-wrap:anywhere}.num{min-width:62px}th,td{padding:9px 5px}.profile{min-width:0}}
 
 .chart-section.expanded{position:fixed;inset:0;z-index:40;border-radius:0;display:flex;flex-direction:column;background:var(--paper)}.chart-section.expanded .plot{flex:1;height:auto}.chart-section.expanded .chart-head{padding-top:16px}
+
+.vote-controls{display:flex;align-items:center}
+.vote-controls #min-votes{width:72px;border-radius:4px 0 0 4px}
+.vote-controls #vote-preset{width:28px;padding:0 2px;border-left:0;border-radius:0 4px 4px 0;color:var(--green);background:#edf3e8;appearance:none;text-align:center;font-size:17px;cursor:pointer}
+.vote-controls option{font-size:14px;color:var(--ink)}
+#compare{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:12px}
+#compare select{margin-left:5px;padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:4px}
+#snapshot:disabled{opacity:.62}
+#history-error{margin-bottom:10px}
+.timeline{margin-top:5px;text-align:left;max-width:255px}
+.timeline summary{font-size:12px;color:var(--green);font-weight:600;cursor:pointer;padding:3px 0}
+.timeline div{display:grid;grid-template-columns:minmax(80px,1fr) 40px 1fr;gap:5px;font-variant-numeric:tabular-nums;font-size:11px;padding:4px 0;white-space:nowrap}
+.timeline div+div{border-top:1px solid var(--line)}
+.timeline .chosen{color:var(--green);font-weight:650}
+.timeline span:last-child{text-align:right}
+.delta-up{color:var(--green)}.delta-down{color:#994415}
+.tooltip[data-pinned="true"]{box-shadow:0 0 0 2px #88ad8b,0 6px 16px #0003}
+.tooltip .tip-links a{padding:5px 0;display:inline-block}
+.tooltip{max-height:calc(100dvh - 20px);overflow:auto}
+@media(max-width:760px){
+  .field:has(#snapshot),.field:has(#collection){min-width:122px}
+  .vote-controls #min-votes{width:calc(100% - 30px);min-width:0}
+  .vote-controls #vote-preset{width:30px}
+  .timeline div{display:block;white-space:normal}
+  .timeline span{display:block}
+  .timeline span:last-child{text-align:left}
+  .timeline summary{font-size:11px}
+  #compare{gap:5px}
+}

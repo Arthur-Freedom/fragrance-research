@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 — 2026-12-21
+
+- Add five dated score and vote snapshots, per-perfume history and change filters.
+- Add quick vote minimums, fit both chart axes and let clicked bubbles keep their links open.
+- Add 467 Indonesian offers, reaching 721 perfumes with eligible stock, and publish four top-2,000 price checks.
+
 ## 0.7.0 — 2026-12-21
 
 - Merge 140,228 September 2026 Fragrantica records with dated updates and four older IDs.

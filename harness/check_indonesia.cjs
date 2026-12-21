@@ -5,13 +5,68 @@ const server=http.createServer((req,res)=>{const rel=decodeURIComponent(new URL(
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;const browser=await chromium.launch({headless:true});try{
 for(const width of [1440,400]){
  const page=await browser.newPage({viewport:{width,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(origin);await page.waitForFunction(()=>historyLoaded);
- const facts=await page.evaluate(()=>({catalog:catalog.length,priced:priced.length,plotted:plotPoints.length,width:document.querySelector('#chart').clientWidth,height:document.querySelector('#chart').clientHeight,chartTop:document.querySelector('#chart-panel').getBoundingClientRect().top,overflow:document.documentElement.scrollWidth>innerWidth}));assert.equal(facts.catalog,140232);assert.equal(facts.plotted,121236);assert.ok(facts.priced>300);assert.ok(facts.height>=500);assert.ok(facts.chartTop<570);assert.equal(facts.overflow,false);assert.equal(await page.locator('#scents').isVisible(),false);assert.equal(await page.locator('#budget-field').isVisible(),false);assert.equal(await page.locator('#results-table tbody tr').count(),20);
+ const facts=await page.evaluate(()=>({catalog:catalog.length,priced:priced.length,plotted:plotPoints.length,width:document.querySelector('#chart').clientWidth,height:document.querySelector('#chart').clientHeight,chartTop:document.querySelector('#chart-panel').getBoundingClientRect().top,overflow:document.documentElement.scrollWidth>innerWidth}));assert.equal(facts.catalog,140232);assert.equal(facts.plotted,121236);assert.ok(facts.priced>=721);assert.ok(facts.height>=500);assert.ok(facts.chartTop<570);assert.equal(facts.overflow,false);assert.equal(await page.locator('#scents').isVisible(),false);assert.equal(await page.locator('#budget-field').isVisible(),false);assert.equal(await page.locator('#results-table tbody tr').count(),20);
  await page.screenshot({path:`harness/redesign-${width}-top.png`});await page.locator('#chart-panel').screenshot({path:`harness/redesign-${width}-catalog.png`});
+ await page.waitForFunction(()=>!document.querySelector('#snapshot').disabled);
+ await page.selectOption('#vote-preset','1000');
+ assert.equal(await page.inputValue('#min-votes'),'1000');
+ assert.ok(await page.evaluate(()=>matchingRows.length>0&&matchingRows.every(r=>r.votes>=1000)));
+ const fullX=await page.evaluate(()=>plotScale.x.domain());
+ await page.click('#zoom-focus');
+ const fitted=await page.evaluate(()=>({x:plotScale.x.domain(),y:plotScale.y.domain(),visible:plotPoints.filter(pt=>pt.match).length,total:matchingRows.length}));
+ assert.ok(fitted.x[0]>fullX[0]&&fitted.x[1]<fullX[1]&&fitted.y[0]>4);
+ assert.equal(fitted.visible,fitted.total);
+ await page.click('#reset');
+ await page.locator('#chart').scrollIntoViewIfNeeded();
+ const target=await page.evaluate(()=>{
+  const b=document.querySelector('#chart-canvas').getBoundingClientRect();
+  const pt=plotPoints.find(p=>p.r.fragrance_id==='111894');
+  return {x:b.left+pt.x,y:b.top+pt.y};
+ });
+ await page.mouse.click(target.x,target.y);
+ const card=page.locator('#tooltip');
+ assert.equal(await card.getAttribute('data-pinned'),'true');
+ const label=await card.innerText();
+ await page.mouse.move(target.x-130,target.y+20,{steps:18});
+ await page.waitForTimeout(230);
+ assert.equal(await card.innerText(),label);assert.ok(await card.isVisible());
+ for(const label of ['Fragrantica','Shopee']){
+  const link=card.getByRole('link',{name:new RegExp(label)});
+  await link.hover();await link.click({trial:true});
+  assert.ok((await link.getAttribute('href')).startsWith(label==='Fragrantica'?'https://www.fragrantica.com/':'https://shopee.co.id/'));
+ }
+ await page.screenshot({path:`harness/pin-${width}.png`});
+ const firstLink=card.getByRole('link',{name:/Fragrantica/});
+ await page.context().route('https://www.fragrantica.com/**',r=>r.fulfill({status:200,body:'test destination'}));
+ const [popup]=await Promise.all([page.waitForEvent('popup'),firstLink.click()]);
+ await popup.waitForLoadState();assert.ok(popup.url().startsWith('https://www.fragrantica.com/perfume/'));await popup.close();
+ await page.keyboard.press('Escape');assert.ok(await card.isHidden());
+ await page.mouse.click(target.x,target.y);await page.mouse.click(1,1);assert.ok(await card.isHidden());
+ await page.selectOption('#snapshot','2024-09');await page.selectOption('#direction','lost');
+ assert.equal(await page.evaluate(()=>matchingRows.length),206);
+ await page.fill('#search','Cocktail Intense');
+ const historical=page.locator('tr[data-id="95180"]');
+ await historical.waitFor();
+ await page.waitForFunction(()=>matchingRows.length===1);
+ assert.match(await historical.innerText(),/55 votes/);assert.match(await historical.innerText(),/674 votes/);
+ await historical.locator('summary').click();assert.match(await historical.innerText(),/589 votes/);
+ await page.locator('.results').screenshot({path:`harness/history-${width}.png`});
+ await page.fill('#min-votes','56');await page.locator('#min-votes').dispatchEvent('change');
+ assert.equal(await historical.count(),0);
+ await page.click('#reset');await page.selectOption('#snapshot','2025-10');assert.equal(await page.evaluate(()=>currentCatalog.length),2797);
+ await page.selectOption('#snapshot','2026-06');assert.equal(await page.evaluate(()=>currentCatalog.find(r=>r.fragrance_id==='111894').votes),1596);
+ await page.selectOption('#snapshot','2026-09');assert.equal(await page.evaluate(()=>currentCatalog.find(r=>r.fragrance_id==='95180').votes),632);
+ await page.selectOption('#snapshot','2026-12');assert.equal(await page.evaluate(()=>currentCatalog.length),228);
+ await page.click('#reset');
+ console.log(width,'pinned links, focus on both axes, snapshots and vote minimums passed');
  await page.locator('[data-page="next"]').click();assert.match(await page.locator('#pagination').innerText(),/21–40/);await page.locator('[data-page="prev"]').click();
  await page.click('#scent-toggle');assert.equal(await page.locator('#scents').isVisible(),true);await page.click('[data-accord="vanilla"]');await page.selectOption('#gender','men');const ids=await page.evaluate(()=>matchingRows.map(r=>r.fragrance_id));assert.ok(ids.length>0);assert.ok(await page.evaluate(()=>matchingRows.every(r=>r.gender_label==='For men'&&tokens(r).includes('vanilla')&&r.score>=4.5)));assert.ok(Number(await page.locator('#chart-canvas').getAttribute('data-plotted'))<121236);
  await page.click('#elixir-preset');assert.equal(await page.inputValue('#min-score'),'4.23');assert.equal(await page.inputValue('#gender'),'both');assert.equal(await page.locator('[data-accord][aria-pressed=true]').count(),5);assert.ok(await page.evaluate(()=>matchingRows.every(r=>shared(r)>=2&&r.score>elixir.score&&['For men','Unisex'].includes(r.gender_label))));await page.click('#scent-toggle');
  await page.click('#zoom-focus');const focused=Number(await page.locator('#chart-canvas').getAttribute('data-plotted'));assert.ok(focused<121236);assert.match(await page.locator('#plot-count').innerText(),/140,232/);await page.click('#zoom-focus');assert.ok(Number(await page.locator('#chart-canvas').getAttribute('data-plotted'))<121236);
- await page.click('#reset');await page.click('#tab-prices');await page.selectOption('#gender','both');assert.equal(await page.locator('#budget-field').isVisible(),true);assert.ok(Number(await page.locator('#chart-canvas').getAttribute('data-plotted'))<=facts.priced);assert.match(await page.locator('#results-table').innerText(),/Lynked Freedom/);assert.doesNotMatch(await page.locator('#results-table').innerText(),/Cocktail Intense/);
+ await page.click('#reset');await page.click('#tab-prices');
+ const pricesDomain=await page.evaluate(()=>plotScale.x.domain());
+ await page.click('#zoom-focus');assert.ok(await page.evaluate(full=>plotScale.x.domain()[1]<full[1]&&plotPoints.filter(pt=>pt.match).length===matchingRows.length,pricesDomain));
+ await page.click('#zoom-focus');await page.selectOption('#gender','both');assert.equal(await page.locator('#budget-field').isVisible(),true);assert.ok(Number(await page.locator('#chart-canvas').getAttribute('data-plotted'))<=facts.priced);assert.match(await page.locator('#results-table').innerText(),/Lynked Freedom/);assert.doesNotMatch(await page.locator('#results-table').innerText(),/Cocktail Intense/);
  await page.fill('#search','Cocktail Intense');await page.fill('#min-score','4.38');await page.locator('#min-score').dispatchEvent('change');
  const cocktail=page.locator('tr[data-id="95180"]');assert.match(await cocktail.innerText(),/674 votes/);assert.match(await cocktail.innerText(),/4.38/);assert.match(await cocktail.innerText(),/Reader/);
  await page.fill('#min-votes','675');await page.locator('#min-votes').dispatchEvent('change');assert.equal(await cocktail.count(),0);
@@ -29,6 +84,9 @@ for(const width of [1440,400]){
  assert.equal((await page.request.get(origin+'/favicon.svg')).status(),200);assert.ok((await page.request.get(origin+'/research.html')).ok());assert.equal(errors.length,0);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);console.log(width,facts,'full canvas, filters, budget, dates, pagination, fullscreen, tooltip, bottle calculator, workbook: passed');await page.close();
 }
 const fail=await browser.newPage();await fail.route('**/catalog.json.gz*',r=>r.abort());await fail.goto(origin);await fail.waitForFunction(()=>historyFailed);assert.match(await fail.locator('#chart-description').innerText(),/could not load/);await fail.click('#tab-prices');assert.ok(Number(await fail.locator('#chart-canvas').getAttribute('data-plotted'))>300);await fail.close();console.log('Historical-load fallback passed');
+ const missing=await browser.newPage();
+ await missing.route('**/rating_history.json.gz*',r=>r.abort());await missing.goto(origin);
+ await missing.locator('#history-error').waitFor();assert.ok(await missing.isDisabled('#snapshot'));assert.equal(await missing.evaluate(()=>catalog.length),140232);await missing.close();
  const archive=await browser.newPage();const archiveErrors=[];archive.on('pageerror',e=>archiveErrors.push(e.message));await archive.goto(origin+'/research.html');await archive.waitForSelector('#fx-list tbody tr');assert.ok(await archive.locator('#fx-health').count());assert.ok(await archive.locator('#fx-copies').count());assert.equal(archiveErrors.length,0);await archive.close();console.log('Original research archive preserved and rendered');
  const offers=JSON.parse(fs.readFileSync('bulk_offers.json','utf8')).offers;const invictus=offers.find(r=>r.url.includes('original-parfum-paco-rabanne-invictus-men-edt'));assert.equal(invictus.fragrance_id,'18471');assert.ok(offers.every(r=>r.price_idr>0&&r.bottle_ml>=30));console.log('Bulk-price identity and size regression checks passed');
 }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exitCode=1});

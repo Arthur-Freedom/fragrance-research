@@ -16,7 +16,7 @@ def main():
     enriched = []
     combined = {o['url']: dict(o) for o in raw['offers']}
     if (ROOT/'bulk_offers.json').exists():
-        for o in read('bulk_offers.json')['offers'] + read('expanded_offers.json'):
+        for o in read('bulk_offers.json')['offers'] + read('expanded_offers.json') + read('local_offers.json'):
             previous = combined.get(o['url'])
             if previous and previous['fragrance_id'] != o['fragrance_id']:
                 raise ValueError('Conflicting fragrance identity: '+o['url'])
@@ -52,7 +52,7 @@ def main():
     shutil.copy(ROOT/'page/indonesia.js',dist/'indonesia.js')
     shutil.copy(ROOT/'page/indonesia.css',dist/'indonesia.css')
     shutil.copy(ROOT/'page/favicon.svg',dist/'favicon.svg')
-    for name in ('historical_catalog.json', 'clone_sheet_catalog.json', 'catalog.json.gz'):
+    for name in ('historical_catalog.json', 'clone_sheet_catalog.json', 'catalog.json.gz', 'rating_history.json.gz', 'price_coverage.csv'):
         shutil.copy(ROOT/name, dist/name)
     # Keep the previous research and its original currency clearly separated.
     import importlib.util

@@ -4,7 +4,41 @@ Live GitHub Pages dashboard: https://arthur-freedom.github.io/fragrance-research
 
 The GitHub Pages link above is the current dashboard. The earlier private Sites publication is an older version.
 
-## Explorer — 0.7.0
+## Explorer 0.8.0
+
+Choose **Rating date** to switch the plot, results and vote minimum to any of five snapshots. The default is each perfume's latest saved pair. Release year, name, profile and IDR offers remain attached to the perfume. An older snapshot includes only perfumes rated in that file. The arrow compares with the most recent later rating for the same ID. Open **History** on a result for every available score and vote count. Changes use rounded cumulative ratings. These comparisons cannot reveal individual votes, explain a trend or establish manipulation.
+
+| Archive or reading | Rated IDs displayed | Source |
+| --- | ---: | --- |
+| Sep 2024 | 24,063 | [Fragrantica.com Fragrance Dataset](https://www.kaggle.com/datasets/olgagmiufana1/fragrantica-com-fragrance-dataset), 26+ votes |
+| Oct 2025 | 2,797 | [Wilson Anthony W, v4](https://www.kaggle.com/datasets/wilsonanthony/fragrantica-perfumes/versions/4), partial |
+| Jun 2026 | 114,655 | [LeDecanteur, v1](https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes/versions/1) |
+| Sep 2026 | 121,232 | [LeDecanteur, v3](https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes/versions/3) |
+| Dec 2026 | 228 | Saved pages (18 Dec) plus one reader observation (21 Dec) |
+
+Archive dates are release months. The exact capture day for each exported record is unknown. There are 114,486 IDs with at least two observations. The 2025 release has no stated licence in the Kaggle metadata. Only aggregate numerical facts by ID are retained here. The seven source workbooks, comments and usernames are excluded. Rows without a score and three conflicting IDs are omitted from that archive. June and September pairs are kept independently, including the 228 IDs updated in December. The dashboard archive uses the same noncommercial share-alike terms described below for the adapted data.
+
+To rebuild the history, install openpyxl, place the original Kaggle downloads for Wilson v4, LeDecanteur v1 and v3 at `raw/oct.zip`, `raw/june.zip` and `raw/db.zip`, then run `python -X utf8 -I build_rating_history.py`. The output `rating_history.json.gz` maps archive month to Fragrantica ID to [score, votes]. It is fetched separately so that a failed history request leaves the latest catalogue available. Data snapshots are committed for offline builds.
+
+### Price coverage
+
+The new pass compares 2,880 seller records including 963 from Gallery Parfum, Parfum Asli, Multi Parfum and Love by Winni. These are public product structured data and WooCommerce product listings checked on 21 Dec 2026. `match_local.py` uses only the dated retail facts in `local_retailers.json` and `expanded_retailers.json`, the previous URL assignments and explicitly reviewed name matches from `reviewed_matches.json`. It excludes ambiguous editions, sets, decants and missing or atypical sizes. Automated matching may still confuse variants. Only positive IDR prices with a checked size and eligible in-stock status qualify. Confirm the variant and stock on the seller page before ordering.
+
+`price_coverage.csv` shows all 2,000 rows for each of four lists, including missing prices. Each list is sorted by latest saved score descending, then votes descending and numeric Fragrantica ID ascending. An unmatched entry has no eligible match in the sampled stores. A store elsewhere may carry it. We did not independently search every bottle across the web. These are seller prices in Indonesia. Shopee searches and unverified offers stay out of the rankings.
+
+| Minimum votes | Eligible price among top 2,000 |
+| ---: | ---: |
+| 0 | 1 |
+| 100 | 82 |
+| 500 | 166 |
+| 1,000 | 211 |
+
+8,791 perfumes have 5.00 in the saved data. The first 2,000 by raw score have just 2–40 votes apiece. High vote thresholds change the selection dramatically. The lists overlap.
+
+To update the existing seller comparison, run `python match_local.py`, `python build_indonesia.py`, `python price_coverage.py`, then `npm run build` to copy the updated CSV. The standalone site builds directly from tracked files without importing external archives.
+
+### Full catalogue
+
 
 The main page uses 140,232 records. 121,236 have votes and can be plotted. Clear the score field with minimum votes set to zero to browse unrated perfumes. The table and chart show the observation source and date. The UAE collection is a curated house filter covering originals and dupes. Its 2025–26 subset uses release years.
 
@@ -16,9 +50,9 @@ Place the September 20 release zip in raw/db.zip, then run python refresh_catalo
 
 ### Indonesian prices
 
-The December 21 snapshot combines indonesia_offers.json, bulk_offers.json and expanded_offers.json. The additional 1,917 structured seller observations in expanded_retailers.json include previously checked pages and unmatched listings. Run python match_expanded.py to rebuild the extra price matches. The original bulk_prices.py covers the first three stores only. The saved expanded observations include Bakul Parfum, Golden Gift, Qammaris, Puri Parfum and FRAG. C&F stopped responding to bulk requests and was excluded from the expansion. Matching is automated by normalized brand and product name, marketed gender and size. Check the seller link for the precise variant. Prices and availability are saved observations and can change.
+The December 21 snapshot combines indonesia_offers.json, bulk_offers.json expanded_offers.json and local_offers.json. The additional 1,917 structured seller observations in expanded_retailers.json include previously checked pages and unmatched listings. Run python match_expanded.py to rebuild the extra price matches. The original bulk_prices.py covers the first three stores only. The saved expanded observations include Bakul Parfum, Golden Gift, Qammaris, Puri Parfum and FRAG. C&F stopped responding to bulk requests and was excluded from the expansion. Matching is automated by normalized brand and product name, marketed gender and size. Check the seller link for the precise variant. Prices and availability are saved observations and can change.
 
-831 offers across 644 IDs give 570 distinct perfumes with at least one eligible in-stock seller listing, including six without votes. The explorer uses the lowest per-100-ml offer for each perfume and checks the bottle price against the same limit. Shopee search links do not establish a price. Shipping is excluded. Unmatched perfumes retain unknown prices.
+1,298 offers across 789 IDs give 721 distinct perfumes with at least one eligible in-stock seller listing, including six without votes. The explorer uses the lowest per-100-ml offer for each perfume and checks the bottle price against the same limit. Shopee search links do not establish a price. Shipping is excluded. Unmatched perfumes retain unknown prices.
 
 ### Other retained tools and data
 
@@ -32,11 +66,11 @@ The original dashboard is still at `research.html`, built from unchanged `page/i
 
 ### Build and check
 
-`npm ci`, then `npm run build` and `npm run check:indonesia`. The headless check serves `dist/` locally, verifies all 24,088 points, filters, price limits, date labels, pagination, fullscreen, tooltip dismissal, the calculator, workbook lookup and historical-load failure. It saves desktop/phone PNGs under `harness/`; inspect them. Use `PLAYWRIGHT_BROWSERS_PATH` and optionally `PLAYWRIGHT_MODULE` for a non-default local browser/module location. GitHub Pages rebuilds and deploys on pushes to `main`. The old ChatGPT Site is not updated.
+`npm ci`, then `npm run build` and `npm run check:indonesia`. The headless check serves `dist/` locally, checks 121,236 plotted ratings, pinned chart links, two-axis focus, dated score comparisons, vote presets, filters, price limits, date labels, pagination, fullscreen, tooltip dismissal, the calculator, workbook lookup and historical-load failure. It saves desktop/phone PNGs under `harness/`; inspect them. Use `PLAYWRIGHT_BROWSERS_PATH` and optionally `PLAYWRIGHT_MODULE` for a non-default local browser/module location. GitHub Pages rebuilds and deploys on pushes to `main`. The old ChatGPT Site is not updated.
 
 ## Indonesia comparison
 
-`indonesia_offers.json` records the seller, exact size, stock status, price, link and evidence level. `python -X utf8 -I build_indonesia.py` generates `indonesia_prices.json` and the standalone `dist/` site from `page/indonesia.html`. Ratings are saved Fragrantica observations from 18 December 2026; prices were checked 21 December 2026. Neither is a live feed.
+`indonesia_offers.json` records the seller, exact size, stock status, price, link and evidence level. `python -X utf8 -I build_indonesia.py` generates `indonesia_prices.json` and the standalone `dist/` site from `page/indonesia.html`. Ratings are dated Fragrantica observations from multiple archives and saved pages, and prices were checked 21 December 2026. Neither is a live feed.
 
 The default target is 4.50+ with both bottle cost and normalized cost capped at Rp1 million. A separate dupe view pauses the score threshold explicitly. Only page/collector evidence with an in-stock claim enters rankings; indexed Shopee offers, preorders and unknown stock remain visible as evidence. Shipping to Bali is excluded. Seller authenticity claims do not independently authenticate bottles. Similarity percentages and unsupported original-price savings are not invented.
 
