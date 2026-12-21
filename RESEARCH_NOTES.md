@@ -1,0 +1,34 @@
+# Research notes and corrections
+
+## Prices: Bali versus the US
+
+The user reports Afnan 9PM Elixir 100 ml at approximately Rp400,000-500,000 in Bali. This is a user-reported local price range, not an independently checked shop quote or wholesale price.
+
+The dashboard records USD50 from an Ulta US marketplace listing, with a 100 ml bottle size assumed because the listing did not specify it. It is a US retail reference only. It should not be presented as the price in Bali, a Shopee price, or the manufacturer's wholesale cost. Local prices can change the value ranking substantially; current comparisons cannot establish Indonesia's best value.
+
+## Product identity
+
+The original Afnan 9pm is commonly compared with Jean Paul Gaultier Ultra Male. 9PM Elixir is a separate fragrance. Do not transfer that clone claim to Elixir: its copy_of field is deliberately empty.
+
+## Scope and evidence limits
+
+The September 2024 dataset contains 24,063 perfumes with at least 26 votes. It is not a complete current census. Comparing Elixir's later 4.22 score with it is an approximate historical benchmark. The selected 136-perfume list cannot establish the absolute highest score across today's entire site.
+
+Brand scores are medians of eligible products in the historical dataset, not proof of overall quality or cloning accuracy. Small samples and prices from one US retailer limit the comparisons.
+
+Retail price minus estimated liquid cost is not net profit. Exact wholesale prices, manufacturing costs and clone-house profit margins were not established. Earlier percentage breakdowns were rough secondary estimates and must not be treated as verified accounts.
+
+Retail ingredient lists differ and concentrations are unknown. They cannot certify a particular bottle's safety, absence of long-term effects or compliance. Fragrances can cause nasal irritation as well as skin reactions. Stop a fragrance that provokes symptoms; do not deliberately re-expose to diagnose an allergy. Breathing difficulty or throat swelling needs urgent medical attention.
+
+## Four videos and comment themes
+
+- Scent From Heaven, Al Jazeera: https://www.youtube.com/watch?v=jv69pYSm2oo . Only four comments were retrieved; too few to infer audience consensus. Brief praise and discussion of Ajmal's history.
+- BBC child-labour investigation: https://www.youtube.com/watch?v=3295wEpmajo . 400 comments retrieved from about 2,645 reported. Prominent themes: low adult wages, anger at brands, concern about retaliation against families, and disagreement over whether boycotts help. Commenters' claimed bottle-cost figures were not independently verified.
+- The Perfumed Perspective dupe essay: https://www.youtube.com/watch?v=UcMW8Ar6Yfs . 310 comments retrieved from about 711 reported. Themes: affordable discovery, discontinued scents, shared perfumers, disagreement about drydown similarity, and praise for the presenter. These are viewer opinions, not controlled scent comparisons.
+- BBC Perfume episode 1: https://www.youtube.com/watch?v=annRzLYrRwM . 400 comments retrieved from about 1,015 reported. Themes: criticism of the Tommy Hilfiger marketing process, appreciation of Guerlain, nostalgia and reformulation complaints.
+
+Comments were requested in top order and include replies. This is a selected sample, not a representative survey. Raw comment downloads and the entire chat transcript are not in this repository.
+
+## What is backed up
+
+The repository contains the dashboard HTML, structured datasets, source links, collection/build scripts, README, changelog and these notes. The hosted Claude page is a separate service; its editable service state is not a standalone website deployment here. Raw third-party pages, the full source CSV and local screenshot outputs are excluded; README documents their provenance.

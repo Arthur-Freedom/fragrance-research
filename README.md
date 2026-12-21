@@ -95,3 +95,5 @@ in headless Chromium, print what the page shows, and save PNGs to `harness/`. **
   endpoints (429)** can't be read by script. Niche prices stay a range in the Notes, not data.
 - **`harness/shoot2.js` hovers the histogram only after scrolling it into view.** Before that fix the tooltip
   check printed `none` even on a working page, because an earlier screenshot had scrolled the chart away.
+
+Research context, the Bali price correction and video comment summaries: see [RESEARCH_NOTES.md](RESEARCH_NOTES.md).

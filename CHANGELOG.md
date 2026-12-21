@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Save the user-reported Bali price, clarify US price comparisons, and preserve documentary comment themes and evidence limits in RESEARCH_NOTES.md.
+
 ## 0.2.0 — 2026-12-18
 
 - Cheap copies of the top fragrances: 22 clones each named by two public clone lists, or one list and
