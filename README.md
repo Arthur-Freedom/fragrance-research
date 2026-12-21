@@ -4,7 +4,7 @@ Live GitHub Pages dashboard: https://arthur-freedom.github.io/fragrance-research
 
 The GitHub Pages link above is the current dashboard. The earlier private Sites publication is an older version.
 
-## Explorer 0.8.1
+## Explorer 0.8.2
 
 The dashboard opens on Indonesia prices with men and unisex fragrances, a minimum rating of 4.45 and at least 200 votes. Both the bottle and the price per 100 ml must fit Rp1 million. Reset restores these filters in the current tab. All perfumes shares the score, vote and gender filters and ignores prices.
 
@@ -13,12 +13,12 @@ Choose **Rating date** to switch the plot, results and vote minimum to any of fi
 | Archive or reading | Rated IDs displayed | Source |
 | --- | ---: | --- |
 | Sep 2024 | 24,063 | [Fragrantica.com Fragrance Dataset](https://www.kaggle.com/datasets/olgagmiufana1/fragrantica-com-fragrance-dataset), 26+ votes |
-| Oct 2025 | 2,797 | [Wilson Anthony W, v4](https://www.kaggle.com/datasets/wilsonanthony/fragrantica-perfumes/versions/4), partial |
-| Jun 2026 | 114,655 | [LeDecanteur, v1](https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes/versions/1) |
-| Sep 2026 | 121,232 | [LeDecanteur, v3](https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes/versions/3) |
+| Oct 2025 | 2,796 | [Wilson Anthony W, v4](https://www.kaggle.com/datasets/wilsonanthony/fragrantica-perfumes/versions/4), partial |
+| Jun 2026 | 114,654 | [LeDecanteur, v1](https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes/versions/1) |
+| Sep 2026 | 121,231 | [LeDecanteur, v3](https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes/versions/3) |
 | Dec 2026 | 228 | Saved pages (18 Dec) plus one reader observation (21 Dec) |
 
-Archive dates are release months. The exact capture day for each exported record is unknown. There are 114,486 IDs with at least two observations. The 2025 release has no stated licence in the Kaggle metadata. Only aggregate numerical facts by ID are retained here. The seven source workbooks, comments and usernames are excluded. Rows without a score and three conflicting IDs are omitted from that archive. June and September pairs are kept independently, including the 228 IDs updated in December. The dashboard archive uses the same noncommercial share-alike terms described below for the adapted data.
+Archive dates are release months. The exact capture day for each exported record is unknown. There are 114,485 IDs with at least two observations. The 2025 release has no stated licence in the Kaggle metadata. Only aggregate numerical facts by ID are retained here. The seven source workbooks, comments and usernames are excluded. Rows without a score and three conflicting IDs are omitted from that archive. June and September pairs are kept independently, including the 228 IDs updated in December. The dashboard archive uses the same noncommercial share-alike terms described below for the adapted data.
 
 To rebuild the history, install openpyxl, place the original Kaggle downloads for Wilson v4, LeDecanteur v1 and v3 at `raw/oct.zip`, `raw/june.zip` and `raw/db.zip`, then run `python -X utf8 -I build_rating_history.py`. The output `rating_history.json.gz` maps archive month to Fragrantica ID to [score, votes]. It is fetched separately so that a failed history request leaves the latest catalogue available. Data snapshots are committed for offline builds.
 
@@ -33,7 +33,7 @@ The new pass compares 2,880 seller records including 963 from Gallery Parfum, Pa
 | 0 | 1 |
 | 100 | 82 |
 | 500 | 166 |
-| 1,000 | 211 |
+| 1,000 | 212 |
 
 8,791 perfumes have 5.00 in the saved data. The first 2,000 by raw score have just 2–40 votes apiece. High vote thresholds change the selection dramatically. The lists overlap.
 
@@ -42,13 +42,13 @@ To update the existing seller comparison, run `python match_local.py`, `python b
 ### Full catalogue
 
 
-The main page uses 140,232 records. 121,236 have votes and can be plotted. Clear the score field with minimum votes set to zero to browse unrated perfumes. The table and chart show the observation source and date. The UAE collection is a curated house filter covering originals and dupes. Its 2025–26 subset uses release years.
+The main page uses 140,231 records. 121,235 have votes and can be plotted. Clear the score field with minimum votes set to zero to browse unrated perfumes. The table and chart show the observation source and date. The UAE collection is a curated house filter covering originals and dupes. Its 2025–26 subset uses release years.
 
 ### Data and attribution
 
 [LeDecanteur, Fragrantica Perfumes](https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes) · September 2026 release · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The adapted catalogue and derived rating data are distributed under the same licence. Fields were selected, scores rounded to two decimals, top five accords retained and records merged by numeric ID. This project is independent of Fragrantica.
 
-Place the September 20 release zip in raw/db.zip, then run python refresh_catalog.py to regenerate catalog.json.gz. Its 140,228 IDs include 228 updated observations. 227 use December 18 saved page data and Cocktail Intense uses the reader-reported December 21 score and vote count (4.38, 674). The September export had 4.38 from 632 votes. Four additional historical IDs remain dated September 2024. The archive retains original snapshots. In the previous 2024 file, 206 perfumes with scores of at least 4.50 subsequently fell below that cutoff.
+Place the September 20 release zip in raw/db.zip, then run python refresh_catalog.py to regenerate catalog.json.gz. Its 140,228 IDs include 228 updated observations. 227 use December 18 saved page data and Cocktail Intense uses the reader-reported December 21 score and vote count (4.38, 674). The September export had 4.38 from 632 votes. One user-excluded ID is omitted from the dashboard, comparison history and ranking lists. Four additional historical IDs remain dated September 2024. The archive retains original snapshots. In the previous 2024 file, 206 perfumes with scores of at least 4.50 subsequently fell below that cutoff.
 
 ### Indonesian prices
 
@@ -68,7 +68,7 @@ The original dashboard is still at `research.html`, built from unchanged `page/i
 
 ### Build and check
 
-`npm ci`, then `npm run build` and `npm run check:indonesia`. The headless check serves `dist/` locally, checks 121,236 plotted ratings, pinned chart links, two-axis focus, dated score comparisons, vote presets, filters, price limits, date labels, pagination, fullscreen, tooltip dismissal, the calculator, workbook lookup and historical-load failure. It saves desktop/phone PNGs under `harness/`; inspect them. Use `PLAYWRIGHT_BROWSERS_PATH` and optionally `PLAYWRIGHT_MODULE` for a non-default local browser/module location. GitHub Pages rebuilds and deploys on pushes to `main`. The old ChatGPT Site is not updated.
+`npm ci`, then `npm run build` and `npm run check:indonesia`. The headless check serves `dist/` locally, checks 121,235 plotted ratings, pinned chart links, two-axis focus, dated score comparisons, vote presets, filters, price limits, date labels, pagination, fullscreen, tooltip dismissal, the calculator, workbook lookup and historical-load failure. It saves desktop/phone PNGs under `harness/`; inspect them. Use `PLAYWRIGHT_BROWSERS_PATH` and optionally `PLAYWRIGHT_MODULE` for a non-default local browser/module location. GitHub Pages rebuilds and deploys on pushes to `main`. The old ChatGPT Site is not updated.
 
 ## Indonesia comparison
 

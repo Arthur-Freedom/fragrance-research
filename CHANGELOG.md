@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.2 — 2026-12-21
+
+- Remove the requested fragrance from the catalogue, all historical snapshots and price comparisons. Keep the exclusion on refresh.
+
 ## 0.8.1 — 2026-12-21
 
 - Open Indonesia prices with men and unisex, 4.45+, 200+ votes and a Rp1 million limit. Reset restores the same filters.
