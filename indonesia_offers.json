@@ -1,0 +1,233 @@
+{
+  "checked_date": "2026-12-21",
+  "shipping": "Excluded; Bali checkout shipping not verified",
+  "offers": [
+    {
+      "fragrance_id": "119003",
+      "bottle_ml": 100,
+      "price_idr": 675000,
+      "seller": "Bakul Parfum",
+      "url": "https://www.bakulparfum.com/afnan-lynked-freedom-edp-100ml-for-men.html",
+      "availability": "in stock",
+      "evidence": "page",
+      "note": "Price and stock read on exact product page."
+    },
+    {
+      "fragrance_id": "119003",
+      "bottle_ml": 100,
+      "price_idr": 819000,
+      "seller": "Qammaris Parfum",
+      "url": "https://qammarisparfum.id/products/afnan-lynked-freedom-edp-100ml",
+      "availability": "in stock",
+      "evidence": "page",
+      "note": "Product page states 100 ml, Rp819,000 and Tersedia."
+    },
+    {
+      "fragrance_id": "119003",
+      "bottle_ml": 100,
+      "price_idr": 851500,
+      "seller": "Zalora Indonesia",
+      "url": "https://www.zalora.co.id/p/afnan-afnan-lynked-freedom-100ml-5418722",
+      "availability": "unknown",
+      "evidence": "page",
+      "note": "Extracted listing price; stock not explicitly shown."
+    },
+    {
+      "fragrance_id": "119003",
+      "bottle_ml": 100,
+      "price_idr": 790000,
+      "seller": "Afnan Indonesia Official Store (shop name as indexed)",
+      "url": "https://shopee.co.id/AFNAN-Lynked-Freedom-EDP-100-ML-i.1134438690.50656125248",
+      "availability": "unknown",
+      "evidence": "search",
+      "note": "Indexed price only. Shopee blocks direct verification; confirm exact price, variant, shop badge and stock in app."
+    },
+    {
+      "fragrance_id": "111894",
+      "bottle_ml": 100,
+      "price_idr": 525000,
+      "seller": "Bakul Parfum",
+      "url": "https://www.bakulparfum.com/afnan-9pm-elixir-100ml-men.html",
+      "availability": "in stock",
+      "evidence": "page",
+      "note": "TinyFish live extraction shows Rp525,000. A separate web reader returned Rp575,000; confirm seller price before payment."
+    },
+    {
+      "fragrance_id": "65414",
+      "bottle_ml": 100,
+      "price_idr": 465000,
+      "seller": "Bakul Parfum",
+      "url": "https://www.bakulparfum.com/afnan-9pm-edp-100ml-for-men.html",
+      "availability": "in stock",
+      "evidence": "page",
+      "note": "Original 9pm, not 9PM Elixir. Collector read price and In Stock from product page."
+    },
+    {
+      "fragrance_id": "98689",
+      "bottle_ml": 100,
+      "price_idr": 700000,
+      "seller": "Bakul Parfum",
+      "url": "https://www.bakulparfum.com/afnan-supremacy-collector-100ml-men.html",
+      "availability": "in stock",
+      "evidence": "page",
+      "note": "Exact Supremacy Collector's Edition 100ml product."
+    },
+    {
+      "fragrance_id": "68271",
+      "bottle_ml": 150,
+      "price_idr": 875000,
+      "seller": "Bakul Parfum",
+      "url": "https://www.bakulparfum.com/afnan-supremacy-not-only-intense-extrait-de-parfum-150ml-men.html",
+      "availability": "in stock",
+      "evidence": "page",
+      "note": "150 ml bottle: Rp583,333 per 100 ml. No size assumption."
+    },
+    {
+      "fragrance_id": "70839",
+      "bottle_ml": 90,
+      "price_idr": 552000,
+      "seller": "Qammaris Parfum",
+      "url": "https://qammarisparfum.id/products/turathi-blue-edp-90-ml",
+      "availability": "in stock",
+      "evidence": "page",
+      "note": "90 ml, not 100 ml. Rp613,333 per 100 ml."
+    },
+    {
+      "fragrance_id": "70839",
+      "bottle_ml": 90,
+      "price_idr": 498750,
+      "seller": "Beyoutee Flagship Store · Blibli",
+      "url": "https://www.blibli.com/p/afnan-turathi-blue-eau-de-parfum-90ml/ps--BEE-70419-01308",
+      "availability": "in stock",
+      "evidence": "page",
+      "note": "Exact 90ml listing, total Rp498,750; 1 bottle remaining. No checkout vouchers subtracted."
+    },
+    {
+      "fragrance_id": "75805",
+      "bottle_ml": 100,
+      "price_idr": 525000,
+      "seller": "Bakul Parfum",
+      "url": "https://www.bakulparfum.com/lattafa-khamrah-edp-100ml-unisex.html",
+      "availability": "in stock",
+      "evidence": "page",
+      "note": "Khamrah original, not Qahwa. Price and stock read directly."
+    },
+    {
+      "fragrance_id": "105520",
+      "bottle_ml": 100,
+      "price_idr": 663000,
+      "seller": "C&F",
+      "url": "https://cnfstore.com/product/french-avenue-vulcan-feu-edp-100-ml",
+      "availability": "in stock",
+      "evidence": "page",
+      "note": "Rp663,000 publicly displayed after 15% sale; before any checkout vouchers."
+    },
+    {
+      "fragrance_id": "94713",
+      "bottle_ml": 100,
+      "price_idr": 718000,
+      "seller": "Capital Perfumery · Blibli",
+      "url": "https://www.blibli.com/p/parfum-original-french-avenue-liquid-brun-for-men-100ml-edp/ps--CAP-70007-01315",
+      "availability": "in stock",
+      "evidence": "page",
+      "note": "EDP 100ml, 2 bottles remaining. Not Liquid Brun Limited Edition 150ml."
+    },
+    {
+      "fragrance_id": "94713",
+      "bottle_ml": 100,
+      "price_idr": 590000,
+      "seller": "waytoglow · Tokopedia",
+      "url": "https://tokopedia.com/waytoglow/french-avenue-liquid-brun-eau-de-parfum-100ml-1732042423607657677-1736891759712502989",
+      "availability": "in stock",
+      "evidence": "collector",
+      "note": "Collector reports selected 100ML subtotal Rp590,000 and stock 160. Seller authenticity claims not independently tested."
+    },
+    {
+      "fragrance_id": "88175",
+      "bottle_ml": 100,
+      "price_idr": 440000,
+      "seller": "Lattafa Official Store (shop name as indexed)",
+      "url": "https://shopee.co.id/Lattafa-Khamrah-Qahwa-Parfum-100ML-Lattafa-Official-Store-Fragrance-World-Lattafa-Khamrah-Qahwa-Eau-de-Parfum-Spray-i.1310788791.40859290130",
+      "availability": "unknown",
+      "evidence": "search",
+      "note": "Search snippet only, page blocked. Pre-order up to 30 days reported by collector; excluded from buy ranking."
+    },
+    {
+      "fragrance_id": "72821",
+      "bottle_ml": 100,
+      "price_idr": 255000,
+      "seller": "Gudang Parfum Impor",
+      "url": "https://gudangparfumimpor.com/product/3420/lattafa-asad-for-men-edp-100-ml",
+      "availability": "in stock",
+      "evidence": "page",
+      "note": "Product page shows Rp255,000 and stock 6; catalog-only ordering via seller channel. Seller makes authenticity claim."
+    },
+    {
+      "fragrance_id": "70748",
+      "bottle_ml": 100,
+      "price_idr": 617500,
+      "seller": "lovebywinni Flagship Store · Blibli",
+      "url": "https://www.blibli.com/p/al-haramain-detour-noir-for-men-edp-100ml/ps--LOI-70000-02327",
+      "availability": "unknown",
+      "evidence": "page",
+      "note": "Detour Noir EDP 100ml. Exact page total Rp617,500; explicit stock count not extracted."
+    },
+    {
+      "fragrance_id": "61856",
+      "bottle_ml": 125,
+      "price_idr": 1350000,
+      "seller": "Golden Gift Parfum",
+      "url": "https://www.goldengiftparfum.com/jean-paul-gaultier-le-male-le-parfum-edp-125ml.html",
+      "availability": "in stock",
+      "evidence": "page",
+      "note": "125ml sealed box listing; Rp1,080,000 per100ml. Exceeds both caps."
+    },
+    {
+      "fragrance_id": "81642",
+      "bottle_ml": 125,
+      "price_idr": 1600000,
+      "seller": "Puri Parfum",
+      "url": "https://www.puriparfum.id/jean-paul-gaultier-le-male-elixir-parfum-125ml-for-men.html",
+      "availability": "in stock",
+      "evidence": "page",
+      "note": "Le Male Elixir 125ml. Rp1,280,000 per100ml."
+    },
+    {
+      "fragrance_id": "73664",
+      "bottle_ml": 100,
+      "price_idr": 1680000,
+      "seller": "Love by Winni",
+      "url": "https://lovebywinni.com/product/azzaro-the-most-wanted-parfum-100ml/",
+      "availability": "unknown",
+      "evidence": "page",
+      "note": "Current displayed public sale Rp1,680,000; no explicit stock count extracted."
+    },
+    {
+      "fragrance_id": "52802",
+      "bottle_ml": 100,
+      "price_idr": 1500000,
+      "seller": "Puri Parfum",
+      "url": "https://www.puriparfum.id/parfum-original-ga-stronger-with-you-intensely-for-men-edp-100ml.html",
+      "availability": "in stock",
+      "evidence": "page",
+      "note": "Stronger With You Intensely EDP 100ml, not Absolutely or Parfum."
+    },
+    {
+      "fragrance_id": "119003",
+      "bottle_ml": 100,
+      "price_idr": 790000,
+      "seller": "FRAG Garut",
+      "url": "https://frag.id/id/products/afnan-lynked-freedom",
+      "availability": "pre-order",
+      "evidence": "search",
+      "note": "100ml is pre-order; Rp39,000 default is a 3ml decant. Full bottle offer excluded from in-stock ranking."
+    }
+  ],
+  "user_baseline": {
+    "fragrance_id": "111894",
+    "bottle_ml": 100,
+    "low_idr": 400000,
+    "high_idr": 500000,
+    "evidence": "User-reported Bali range; not a shop quote."
+  }
+}

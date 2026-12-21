@@ -1,3 +1,19 @@
+# Bali fragrance finder
+
+Primary dashboard: https://bali-fragrance-finder.yasseen-de-herdt.chatgpt.site (private).
+
+## Indonesia comparison — 0.3.0
+
+`indonesia_offers.json` records the seller, exact size, stock status, price, link and evidence level. `python -X utf8 -I build_indonesia.py` generates `indonesia_prices.json` and the standalone `dist/` site from `page/indonesia.html`. Ratings are saved Fragrantica observations from 18 December 2026; prices were checked 21 December 2026. Neither is a live feed.
+
+The default target is 4.50+ with both bottle cost and normalized cost capped at Rp1 million. A separate dupe view pauses the score threshold explicitly. Only page/collector evidence with an in-stock claim enters rankings; indexed Shopee offers, preorders and unknown stock remain visible as evidence. Shipping to Bali is excluded. Seller authenticity claims do not independently authenticate bottles. Similarity percentages and unsupported original-price savings are not invented.
+
+Install dependencies with `npm ci`, build with `npm run build`, then run `npm run check:indonesia` in headless Chromium. Set `PLAYWRIGHT_BROWSERS_PATH` if browsers are stored outside the default location. Inspect the generated screenshots. Sites uses `.openai/hosting.json` and packages generated `dist/`. The GitHub repository preserves source and data; rebuild the site from them.
+
+The old Claude artifact cannot be edited with the currently available connector. Its research is preserved as `dist/research.html`, clearly marked as archived US-dollar comparisons.
+
+---
+
 # fragrance-research
 
 The scripts and data behind the dashboard **"9PM Elixir: where it ranks, and what beats it for the price"**

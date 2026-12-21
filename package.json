@@ -1,11 +1,13 @@
 {
   "name": "fragrance-research",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "Scripts and data behind the 9PM Elixir ranking and value dashboard",
   "scripts": {
     "harness": "python -X utf8 -I build_harness.py",
-    "shots": "node harness/shoot.js && node harness/shoot2.js"
+    "shots": "node harness/shoot.js && node harness/shoot2.js",
+    "build": "python -X utf8 -I build_indonesia.py",
+    "check:indonesia": "node harness/check_indonesia.cjs"
   },
   "devDependencies": {
     "playwright": "1.61.1"

@@ -16,3 +16,6 @@ node_modules/
 
 # Clone candidates before the hand check
 clone_candidates.txt
+
+!page/indonesia.html
+/dist/

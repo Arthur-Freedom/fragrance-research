@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-12-21
+
+- Indonesia prices: 22 documented offers for 16 fragrances, with stock and evidence distinctions.
+- Budget and score filters, a separate dupe route, exact bottle sizes and normalized IDR prices.
+- Standalone private Site with an archive of the earlier US-price research.
+- Headless desktop and phone checks for filtering, blocked/indexed listing exclusions and overflow.
+
+
 ## 0.2.1
 
 - Save the user-reported Bali price, clarify US price comparisons, and preserve documentary comment themes and evidence limits in RESEARCH_NOTES.md.
