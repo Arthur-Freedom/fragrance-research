@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 — 2026-12-21
+
+- Completely rebuild the interface as a compact explorer with one large chart and one paginated results table.
+- Draw one canvas bubble for each of all 24,088 catalogue records; separate score/vote exploration from IDR price comparison, with focus and fullscreen controls.
+- Bulk-read 737 candidate product pages from three Indonesian retailers: 731 structured offers, 390 unambiguous matches. Combined coverage is 406 offers and 326 distinct in-stock priced perfumes.
+- Preserve source names, sizes, stock, URLs and dates; reject ambiguous flankers and incompatible genders/concentrations.
+- Add an adjustable bottle-life calculator: 100 ml at 2 sprays/day and an assumed 10 sprays/ml gives approximately 500 days.
+- Retain all original research, source datasets and the 541-row clone workbook behind concise disclosures.
+
+
 ## 0.5.0 — 2026-12-21
 
 - Add men/unisex/women filters, multi-accord any/all/two matching, and a higher-rated Elixir preset.

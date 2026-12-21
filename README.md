@@ -4,17 +4,33 @@ Live GitHub Pages dashboard: https://arthur-freedom.github.io/fragrance-research
 
 The GitHub Pages link above is the current dashboard. The earlier private Sites publication is an older version.
 
-## Browse and filter — 0.5.0
+## Explorer — 0.6.0
 
-The main browser merges `historical_catalog.json` (24,063 perfumes, September 2024, 26+ votes) with the newer researched shortlist by numeric Fragrantica ID. Newer observations win. This preserves the historical data without pretending every score is current. Gender and exact scent-accord filters apply to discovery results, priced recommendations and chart points. Select any/all/at-least-two accords. The Elixir preset chooses its five saved accords, requires at least two, selects men + unisex, and sets a score above its saved 4.22. This is scent-family overlap, not a measured similarity percentage.
+The main page is a compact dashboard: one filter row, one large chart and one results table. The default **All perfumes** tab draws one canvas bubble for each of all 24,088 merged records (score vs vote count). The **Indonesia prices** tab plots the 326 perfumes with checked in-stock IDR offers by price/100 ml and score. Gender, search and scent filters narrow chart points; score and budget limits highlight qualifying points and filter the results table. Point counts always reflect what is actually in view. Focus zooms into the score target; Expand uses the browser fullscreen API.
 
-Only checked local prices enter the budget chart. The full catalogue also lists unknown-price candidates explicitly, separately counted from budget-confirmed matches. Select “Checked Indonesian prices only” for a strict budget shortlist. Results render in batches of 40; all matching data remains available. Rating dates appear per row. The preserved 2024 data is not a complete present-day census.
+`historical_catalog.json` retains 24,063 records from September 2024 (26+ votes). Newer saved ratings replace matching numeric Fragrantica IDs. Every table row shows its rating date and vote count. These are historical facts, not a current census. Shared accords are a scent-family guide, not a measured similarity percentage. “Like my Elixir” requires at least two of its five saved accords, men + unisex, and 4.23+ (above its saved 4.22).
 
-`clone_sheet_catalog.json` preserves all 541 original-fragrance rows / 1,019 dupe entries from the linked Excel workbook, downloaded read-only through the requested Google service account. The expandable spreadsheet browser searches original, house and dupe text. These community claims supply no ratings, accord data or local prices and are not automatically treated as verified clone pairs.
+### Bulk Indonesian price coverage
 
-The historical source is `PullenN9163/scentiq/datasets/raw/fragrantica_fra_perfumes.zip`; the factual snapshot retains names, brands, gender, ratings, vote counts, main accords and original URLs. No review prose is reproduced. The source workbook is linked in the downloaded snapshot metadata. `import_catalog.py <csv> <xlsx>` rebuilds both snapshot files (requires openpyxl for the workbook). Raw downloads and service-account credentials are not committed.
+`bulk_prices.py` reads public sitemaps from Bakul Parfum, Golden Gift Parfum and Qammaris. It identifies candidate URLs against the full fragrance catalogue, reads structured IDR offers in parallel (two concurrent reads per shop), and stops a shop on 403/429. Names, ordered flanker phrases, marketed gender, concentration, bottle size and non-generic extra words are checked; ambiguous matches are excluded. Decants, sets, refills and sub-30-ml listings are excluded. This is exact catalogue matching, not a claim to cover every perfume or seller.
 
-Tooltips support pointer travel to links, close on pointer exit, outside click, scroll or Escape, and have a close button on touch devices. The page uses `favicon.svg` for a perfume-bottle tab icon.
+The saved run attempted **737** candidate pages, obtained **731** structured offers, and accepted **390** identity matches across 325 distinct perfumes. `retailer_catalogs.json` keeps factual observations and read failures, including unmatched observations; `bulk_offers.json` keeps matched offers. Combined with the earlier checks, the dashboard contains **406 offers**, **331 perfumes with some local-price evidence**, and **326 perfumes with an eligible in-stock offer**. Unreadable prices, indexed Shopee listings and uncertain stock do not enter price rankings. Sizes and seller stock claims come from the product pages; authenticity and physical stock are not independently guaranteed. Shipping and personal vouchers are excluded.
+
+To refresh, run `python -X utf8 -I bulk_prices.py`, then `npm run build`. The collector reuses `retailer_catalogs.json`; move that factual cache aside for a deliberately fresh run. Raw sitemaps are downloaded if missing into ignored `raw/bulk/`. Never add credentials, carts or challenge-bypass behavior. The raw factual listings are preserved even when their identities cannot be matched.
+
+### Other retained tools and data
+
+The collapsed bottle-life calculator uses `bottle_ml × sprays_per_ml ÷ sprays_per_day`. Its default 10 sprays/ml is an explicit assumption, not a universal atomizer specification. At 100 ml and two sprays daily the result is about 500 days / 16.4 months. All three inputs can be changed.
+
+`clone_sheet_catalog.json` preserves all **541 original-fragrance rows / 1,019 dupe entries** from the user-linked Excel workbook, downloaded read-only with the specified Google service account. It is searched separately from reviewed clone pairs; the sheet provides no ratings, accords or local prices. No original's rating is assigned to its dupe.
+
+The original dashboard is still at `research.html`, built from unchanged `page/index.html` and its original datasets, including the ingredients, distribution, reviewed clone pairs and US prices. US prices are not converted into Indonesian offers. The current page links the original Claude artifact and source workbook.
+
+`import_catalog.py <csv> <xlsx>` rebuilds the historical and workbook factual snapshots (openpyxl is needed only for that import). The historical source is `PullenN9163/scentiq/datasets/raw/fragrantica_fra_perfumes.zip`. Raw downloads and service-account credentials are not committed.
+
+### Build and check
+
+`npm ci`, then `npm run build` and `npm run check:indonesia`. The headless check serves `dist/` locally, verifies all 24,088 points, filters, price limits, date labels, pagination, fullscreen, tooltip dismissal, the calculator, workbook lookup and historical-load failure. It saves desktop/phone PNGs under `harness/`; inspect them. Use `PLAYWRIGHT_BROWSERS_PATH` and optionally `PLAYWRIGHT_MODULE` for a non-default local browser/module location. GitHub Pages rebuilds and deploys on pushes to `main`. The old ChatGPT Site is not updated.
 
 ## Indonesia comparison
 

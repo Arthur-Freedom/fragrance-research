@@ -1,169 +1,152 @@
 'use strict';
-const $ = s => document.querySelector(s);
-const fmt = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
-const html = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const url = s => { try { const u = new URL(s); return u.protocol === 'https:' ? u.href : '#'; } catch { return '#'; } };
-const tokens = r => String(r.accords || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-const elixir = LOCAL.catalog.find(r => r.fragrance_id === '111894');
-const elixirAccords = tokens(elixir);
-const selectedAccords = new Set();
-const primaryAccords = ['warm spicy','vanilla','aromatic','fresh spicy','leather','woody','sweet','citrus','amber','musky','fruity','powdery'];
-let view = 'strict', shown = 40, historyLoaded = false, historyFailed = false;
-let catalog = LOCAL.catalog;
-const priced = catalog.filter(r => r.rankable);
-let sheetRows = [], sheetShown = 30;
-
-function preferences() {
-  return {
-    budget: Math.max(0, Number($('#budget').value) || 0),
-    min: Math.min(5, Math.max(1, Number($('#min-score').value) || 1)),
-    bottle: $('#bottle-cap').checked, gender: $('#gender').value,
-    scope: $('#catalog-scope').value, accordMode: $('#accord-mode').value
-  };
+const $=s=>document.querySelector(s);
+const html=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:'#'}catch{return '#'}};
+const fmt=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const short=n=>n>=1e6?(n/1e6).toFixed(n%1e6?1:0)+'m':n>=1000?Math.round(n/1000)+'k':String(n);
+const tokens=r=>String(r.accords||'').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+const selectedAccords=new Set();
+const elixir=LOCAL.catalog.find(r=>r.fragrance_id==='111894');
+const elixirAccords=tokens(elixir);
+const primaryAccords=['warm spicy','vanilla','woody','aromatic','fresh spicy','leather','sweet','citrus','amber','musky','fruity','powdery'];
+let catalog=LOCAL.catalog,priced=LOCAL.catalog.filter(r=>r.rankable),historyLoaded=false,historyFailed=false;
+let mode='catalog',pageNumber=1,focusChart=false,plotPoints=[],plotNearest=null,plotScale=null;
+let sheetRows=[],sheetPage=1,matchingRows=[];
+const PAGE_SIZE=20;
+const shopee=r=>'https://shopee.co.id/search?keyword='+encodeURIComponent([r.house,r.name,r.bottle_ml?r.bottle_ml+'ml':'','original'].filter(Boolean).join(' '));
+const dateLabel=r=>r.rating_date==='2024-09'?'Sep 2024':'Dec 2026';
+function prefs(){return {min:Math.max(1,Math.min(5,Number($('#min-score').value)||1)),budget:Math.max(1,Number($('#budget').value)||1),gender:$('#gender').value,query:$('#search').value.trim().toLowerCase(),accordMode:$('#accord-mode').value};}
+function profileMatches(r,p){
+ const g=r.gender_label;
+ if(p.gender==='both'&&!['For men','Unisex'].includes(g))return false;
+ if(p.gender==='men'&&g!=='For men')return false;
+ if(p.gender==='unisex'&&g!=='Unisex')return false;
+ if(p.gender==='women'&&g!=='For women')return false;
+ if(p.query&&!`${r.house} ${r.name}`.toLowerCase().includes(p.query))return false;
+ if(selectedAccords.size){const count=tokens(r).filter(a=>selectedAccords.has(a)).length;const required=p.accordMode==='all'?selectedAccords.size:p.accordMode==='two'?2:1;if(count<required)return false;}
+ return true;
 }
-const within = (r,p) => r.rankable && r.per100_idr <= p.budget && (!p.bottle || r.price_idr <= p.budget);
-const shared = r => tokens(r).filter(a => elixirAccords.includes(a)).length;
-function profileMatches(r,p) {
-  const g = r.gender_label;
-  if (p.gender === 'both' && g !== 'For men' && g !== 'Unisex') return false;
-  if (p.gender === 'men' && g !== 'For men') return false;
-  if (p.gender === 'unisex' && g !== 'Unisex') return false;
-  if (p.gender === 'women' && g !== 'For women') return false;
-  if (!selectedAccords.size) return true;
-  const count = tokens(r).filter(a => selectedAccords.has(a)).length;
-  const required = p.accordMode === 'all' ? selectedAccords.size : p.accordMode === 'two' ? 2 : 1;
-  return count >= required;
+const within=(r,p)=>r.rankable&&r.per100_idr<=p.budget&&r.price_idr<=p.budget;
+const qualifies=(r,p)=>profileMatches(r,p)&&r.score>=p.min&&(mode!=='prices'||within(r,p));
+const shared=r=>tokens(r).filter(a=>elixirAccords.includes(a)).length;
+function sortedRows(p){
+ const rows=(mode==='prices'?priced:catalog).filter(r=>qualifies(r,p));
+ const sort=$('#sort').value;
+ return rows.sort((a,b)=>sort==='score'?b.score-a.score||b.votes-a.votes:sort==='similar'?shared(b)-shared(a)||b.score-a.score:sort==='price'?(a.rankable?a.per100_idr:Infinity)-(b.rankable?b.per100_idr:Infinity)||b.votes-a.votes:b.votes-a.votes||b.score-a.score);
 }
-const accords = r => tokens(r).map(a => `<span class="accord ${selectedAccords.has(a) ? 'matched' : ''}">${html(a)}</span>`).join('');
-const shopee = r => 'https://shopee.co.id/search?keyword=' + encodeURIComponent([r.house, r.name, r.bottle_ml ? r.bottle_ml+'ml' : '', 'original'].filter(Boolean).join(' '));
-const dateLabel = r => r.rating_date === '2024-09' ? 'September 2024' : '18 Dec 2026';
-function overlap(r) {
-  return selectedAccords.size ? `<span class="match-note">${shared(r)} of ${elixirAccords.length} listed accords shared with Elixir</span>` : '';
+function renderAccords(){
+ const make=a=>`<button type="button" data-accord="${html(a)}" aria-pressed="${selectedAccords.has(a)}">${html(a)}</button>`;
+ $('#accord-options').innerHTML=primaryAccords.map(make).join('');
+ $('#more-accords').innerHTML=[...new Set(catalog.flatMap(tokens))].filter(a=>!primaryAccords.includes(a)).sort().map(make).join('');
+ $('#scent-count').textContent=selectedAccords.size?'· '+selectedAccords.size:'';
+ $('#scent-toggle').classList.toggle('active',selectedAccords.size>0);
+ $('#scent-note').textContent=selectedAccords.size?`${[...selectedAccords].join(' · ')}. Shared accords describe a scent family, not an identical perfume.`:'Shared accords suggest a similar scent family, not an identical perfume.';
 }
-function renderAccordOptions() {
-  const vocabulary = [...new Set(catalog.flatMap(tokens))].sort();
-  const button = a => `<button type="button" data-accord="${html(a)}" aria-pressed="${selectedAccords.has(a)}">${html(a)}</button>`;
-  $('#accord-options').innerHTML = primaryAccords.map(button).join('');
-  $('#more-accords').innerHTML = vocabulary.filter(a => !primaryAccords.includes(a)).map(button).join('');
-  $('#accord-note').textContent = selectedAccords.size
-    ? `Selected: ${[...selectedAccords].join(', ')}. Shared accords suggest scent-family overlap, not measured similarity.`
-    : 'No scent filter selected. Accords describe scent families, not chemical ingredients.';
+function tableRow(r){
+ const profile=tokens(r).map(a=>selectedAccords.has(a)?`<mark>${html(a)}</mark>`:html(a)).join(' · ');
+ return `<tr data-id="${html(r.fragrance_id)}" class="${r.fragrance_id==='111894'?'my-row':''}"><td><a href="${safe(r.fragrantica_url)}" target="_blank" rel="noopener"><strong>${html(r.name)}</strong></a><small>${html(r.house)} · ${html(r.gender_label)}</small></td><td class="num"><strong>${r.score.toFixed(2)}</strong><small>${short(r.votes)} votes</small><small>${dateLabel(r)}</small></td><td class="profile mobile-hide">${profile}${selectedAccords.size?`<small>${shared(r)}/5 accords shared with Elixir</small>`:''}</td><td class="num">${r.rankable?fmt(r.per100_idr):'<span title="No checked in-stock Indonesian price">—</span>'}${r.rankable?`<small>${fmt(r.price_idr)} / ${r.bottle_ml} ml</small>`:'<small>IDR unknown</small>'}</td><td class="links"><a href="${shopee(r)}" target="_blank" rel="noopener">Shopee ↗</a>${r.rankable?`<a href="${safe(r.url)}" target="_blank" rel="noopener">Seller ↗</a>`:''}<a href="${safe(r.fragrantica_url)}" target="_blank" rel="noopener">Notes ↗</a></td></tr>`;
 }
-function sourceRows(p) {
-  return p.scope === 'priced' ? priced : p.scope === 'recent' ? LOCAL.catalog : catalog;
+function renderTable(p){
+ matchingRows=sortedRows(p);
+ const totalPages=Math.max(1,Math.ceil(matchingRows.length/PAGE_SIZE));pageNumber=Math.min(pageNumber,totalPages);
+ const local=matchingRows.filter(r=>r.rankable).length;
+ $('#results-title').textContent=`${matchingRows.length.toLocaleString()} matching perfume${matchingRows.length===1?'':'s'}`;
+ $('#result-summary').textContent=mode==='prices'?`Score ${p.min.toFixed(2)}+ · bottle and price per 100 ml ≤ ${fmt(p.budget)} · shipping extra.`:`${local.toLocaleString()} with checked IDR prices. A dash means price unknown. Rating dates are shown below each score.`;
+ $('#results-table').innerHTML=matchingRows.length?`<table><thead><tr><th>Fragrance</th><th class="num">Score</th><th class="mobile-hide">Scent profile</th><th class="num">IDR / 100 ml</th><th>Links</th></tr></thead><tbody>${matchingRows.slice((pageNumber-1)*PAGE_SIZE,pageNumber*PAGE_SIZE).map(tableRow).join('')}</tbody></table>`:'<div class="empty">No matches. Try fewer scent accords, a lower score, or a higher budget.</div>';
+ $('#pagination').innerHTML=`<span>${matchingRows.length?((pageNumber-1)*PAGE_SIZE+1).toLocaleString()+'–'+Math.min(pageNumber*PAGE_SIZE,matchingRows.length).toLocaleString()+' of '+matchingRows.length.toLocaleString():'0 results'}</span><div class="pages"><button data-page="prev" ${pageNumber===1?'disabled':''}>← Previous</button><span>${pageNumber} / ${totalPages.toLocaleString()}</span><button data-page="next" ${pageNumber>=totalPages?'disabled':''}>Next →</button></div>`;
 }
-function eligible(p) {
-  return sourceRows(p).filter(r => profileMatches(r,p) && (!r.rankable || within(r,p)) && (view !== 'strict' || r.score >= p.min) && (view !== 'dupes' || r.clone));
+function render(){
+ hideTip();const p=prefs();$('#budget-field').hidden=mode!=='prices';
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.mode===mode)));
+ $('#explorer').setAttribute('aria-labelledby',mode==='catalog'?'tab-catalog':'tab-prices');
+ $('#catalog-count').textContent=catalog.length.toLocaleString();$('#price-count').textContent=priced.length.toLocaleString();
+ $('#chart-title').textContent=mode==='catalog'?`${catalog.length.toLocaleString()} perfumes · the full catalogue`:`${priced.length.toLocaleString()} perfumes · Indonesian prices`;
+ $('#chart-description').textContent=mode==='catalog'?'Score vs number of ratings. Gender and scent filters narrow the dots; the score line highlights matches.':`${LOCAL.rows.length.toLocaleString()} seller offers · normalized to 100 ml. Both bottle cost and unit price must fit your budget.`;
+ $('#chart-loading').hidden=historyLoaded||historyFailed||mode==='prices';
+ if(historyFailed)$('#chart-description').textContent='The historical catalogue could not load. Showing the saved newer shortlist; reload to retry.';
+ renderTable(p);drawChart();
+ $('#data-summary').textContent=`${catalog.length.toLocaleString()} distinct records merged by Fragrantica ID. ${priced.length.toLocaleString()} have readable in-stock Indonesian offers. The original research, ingredient notes and reviewed clone pairs remain in the archive.`;
 }
-function card(r) {
-  return `<article class="card"><span class="badge">Checked price · meets these filters</span><div><h3>${html(r.name)}</h3><p class="muted">${html(r.house)} · ${html(r.gender_label)} · ${r.score.toFixed(2)}/5</p></div><div class="accords">${accords(r)}</div>${overlap(r)}<div class="price">${fmt(r.price_idr)}</div><p>${r.bottle_ml} ml · ${fmt(r.per100_idr)} per 100 ml</p><p class="note">${html(r.seller)} · shipping extra</p><a href="${url(r.url)}" target="_blank" rel="noopener">See checked retailer offer</a><a href="${url(r.fragrantica_url)}" target="_blank" rel="noopener" class="secondary">Fragrantica · score and notes</a><a href="${shopee(r)}" target="_blank" rel="noopener" class="secondary">Search Shopee · price not verified there</a></article>`;
+let hideTimer,lastTipId=null;
+const tip=$('#tooltip');
+function hideTip(){clearTimeout(hideTimer);tip.hidden=true;lastTipId=null;const ring=$('#hover-ring');if(ring)ring.setAttribute('visibility','hidden');}
+function scheduleHide(){clearTimeout(hideTimer);hideTimer=setTimeout(hideTip,160);}
+function showTip(point){
+ clearTimeout(hideTimer);const r=point.r,rect=$('#chart').getBoundingClientRect();
+ if(lastTipId!==r.fragrance_id||tip.hidden){
+ tip.innerHTML=`<button class="tip-close" type="button" aria-label="Close fragrance details">×</button><strong>${html(r.name)}</strong><div>${html(r.house)} · ${html(r.gender_label)}<br>${r.score.toFixed(2)} / 5 · ${r.votes.toLocaleString()} ratings · ${dateLabel(r)}</div><p style="margin-top:6px">${html(r.accords)}</p><p style="margin-top:6px">${r.rankable?`${fmt(r.price_idr)} / ${r.bottle_ml} ml · ${fmt(r.per100_idr)} per 100 ml`:'Indonesian price unknown'}</p><div class="tip-links"><a href="${safe(r.fragrantica_url)}" target="_blank" rel="noopener">Fragrantica ↗</a><a href="${shopee(r)}" target="_blank" rel="noopener">Shopee ↗</a></div>`;
+ tip.hidden=false;lastTipId=r.fragrance_id;
+ }
+ const t=tip.getBoundingClientRect(),x=rect.left+point.x,y=rect.top+point.y;
+ tip.style.left=Math.max(8,Math.min(innerWidth-t.width-8,x+12))+'px';
+ const above=y-point.radius-t.height-12;
+ tip.style.top=Math.max(8,Math.min(innerHeight-t.height-8,above>=8?above:y+point.radius+12))+'px';
+ d3.select('#hover-ring').attr('cx',point.x).attr('cy',point.y).attr('r',point.radius+3).attr('visibility','visible');
 }
-function tableRow(r) {
-  const price = r.rankable;
-  return `<tr data-id="${html(r.fragrance_id)}" class="${r.fragrance_id === '111894' ? 'selected' : ''}"><td class="product"><strong>${html(r.name)}</strong><small>${html(r.house)}</small><span class="badge gray">${html(r.gender_label)}</span><div class="accords">${accords(r)}</div>${overlap(r)}${r.fragrance_id === '111894' ? '<span class="badge warn">Your Elixir</span>' : ''}</td><td class="rating num"><strong>${r.score.toFixed(2)}</strong><small>${r.votes.toLocaleString()} fragrance votes</small><small>Rating: ${dateLabel(r)}</small></td><td class="offer num">${price ? `<strong>${fmt(r.price_idr)}</strong><small>${r.bottle_ml} ml</small>` : '<span class="badge warn">IDR price unknown</span><small>Budget not confirmed</small>'}</td><td class="unit num">${price ? `<strong>${fmt(r.per100_idr)}</strong><small>shipping extra</small>` : '—'}</td><td class="seller">${html(r.seller || 'No checked in-stock Indonesian offer')}${r.clone ? `<small>Compared with ${html(r.clone.original_house + ' ' + r.clone.original)}</small><small>${html(r.clone.reviewers_say || r.clone.evidence)}</small>${String(r.clone.review_links || '').split(' ').filter(Boolean).slice(0,2).map((u,i) => `<a href="${url(u)}" target="_blank" rel="noopener">Review ${i+1}</a>`).join(' · ')}` : ''}</td><td class="action">${price ? `<a class="button" href="${url(r.url)}" target="_blank" rel="noopener">See offer</a>` : ''}<a class="secondary" href="${shopee(r)}" target="_blank" rel="noopener">Search Shopee</a><a class="secondary" href="${url(r.fragrantica_url)}" target="_blank" rel="noopener">Fragrantica · score & notes</a></td></tr>`;
+function drawChart(){
+ const root=$('#chart'),W=root.clientWidth,H=root.clientHeight,m={top:24,right:22,bottom:55,left:mode==='prices'?58:48};
+ const p=prefs(),rows=mode==='prices'?priced:catalog;
+ const svg=d3.select('#chart-axes');svg.selectAll('*').remove();svg.attr('viewBox',`0 0 ${W} ${H}`);
+ const canvas=$('#chart-canvas'),dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);
+ const votesMax=Math.max(1000,...rows.map(r=>r.votes)),votesMin=Math.max(1,Math.min(...rows.map(r=>r.votes))*.85),prices=rows.map(r=>r.per100_idr).filter(v=>v>0);
+ const x=mode==='prices'?d3.scaleLog().domain([Math.max(1000,Math.min(...prices,p.budget)*.8),focusChart?p.budget*1.3:Math.max(p.budget,...prices)*1.1]).range([m.left,W-m.right]):d3.scaleLog().domain([votesMin,votesMax*1.15]).range([m.left,W-m.right]);
+ const scoreMin=mode==='prices'?Math.max(1,Math.floor((Math.min(...rows.map(r=>r.score))-.1)*5)/5):1;const scoreMax=mode==='prices'?Math.max(4.8,p.min+.08,Math.max(...rows.map(r=>r.score))+.12):5.04;
+ const y=d3.scaleLinear().domain([focusChart?Math.max(scoreMin,p.min-.2):scoreMin,scoreMax]).range([H-m.bottom,m.top]);
+ if(mode==='prices')svg.append('rect').attr('x',m.left).attr('y',m.top).attr('width',Math.max(0,Math.min(W-m.right,x(p.budget))-m.left)).attr('height',Math.max(0,y(p.min)-m.top)).attr('fill','#edf3e8');
+ svg.append('g').attr('class','grid').attr('transform',`translate(${m.left},0)`).call(d3.axisLeft(y).ticks(focusChart?5:8).tickSize(-(W-m.left-m.right)).tickFormat(''));
+ svg.append('g').attr('transform',`translate(${m.left},0)`).call(d3.axisLeft(y).ticks(focusChart?5:8).tickFormat(d3.format('.1f')));
+ svg.append('g').attr('transform',`translate(0,${H-m.bottom})`).call(d3.axisBottom(x).ticks(W<600?3:7,mode==='prices'?v=>'Rp'+short(v):v=>short(v)).tickSizeOuter(0));
+ svg.append('text').attr('class','axis-label').attr('x',m.left).attr('y',14).text('Fragrantica score');
+ svg.append('text').attr('class','axis-label').attr('x',W-m.right).attr('y',H-12).attr('text-anchor','end').text(mode==='prices'?'IDR per 100 ml · log scale':'Number of ratings · log scale');
+ if(p.min>=y.domain()[0])svg.append('line').attr('x1',m.left).attr('x2',W-m.right).attr('y1',y(p.min)).attr('y2',y(p.min)).attr('stroke','#5d8665').attr('stroke-dasharray','5 4');
+ if(mode==='prices')svg.append('line').attr('x1',x(p.budget)).attr('x2',x(p.budget)).attr('y1',m.top).attr('y2',H-m.bottom).attr('stroke','#5d8665').attr('stroke-dasharray','5 4');
+ plotPoints=rows.filter(r=>profileMatches(r,p)).map(r=>({r,x:x(mode==='prices'?r.per100_idr:r.votes),y:y(r.score),radius:Math.max(mode==='prices'?3:1.25,Math.min(8,Math.sqrt(r.votes/1000)*2)),match:qualifies(r,p)})).filter(pt=>pt.x>=m.left&&pt.x<=W-m.right&&pt.y>=m.top&&pt.y<=H-m.bottom);
+ const paint=pt=>{ctx.beginPath();ctx.arc(pt.x,pt.y,pt.radius,0,Math.PI*2);ctx.fill();};
+ ctx.fillStyle='rgba(150,159,141,.32)';plotPoints.filter(pt=>!pt.match).sort((a,b)=>b.radius-a.radius).forEach(paint);
+ ctx.fillStyle='rgba(39,107,83,.78)';plotPoints.filter(pt=>pt.match).sort((a,b)=>b.radius-a.radius).forEach(paint);
+ const own=plotPoints.find(pt=>pt.r.fragrance_id==='111894');
+ if(own){ctx.fillStyle='#b46736';ctx.beginPath();ctx.arc(own.x,own.y,Math.max(5,own.radius),0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fffefa';ctx.lineWidth=2;ctx.stroke();svg.append('text').attr('x',Math.max(m.left+5,Math.min(W-110,own.x+10))).attr('y',own.y-12).attr('fill','#8c4e25').attr('font-weight',600).text('9PM Elixir · 4.22');}
+ svg.append('circle').attr('id','hover-ring').attr('fill','none').attr('stroke','#1d3e2a').attr('stroke-width',1.3).attr('visibility','hidden');
+ plotNearest=plotPoints.length?d3.Delaunay.from(plotPoints,pt=>pt.x,pt=>pt.y):null;plotScale={x,y,W,H};
+ canvas.dataset.plotted=plotPoints.length;canvas.dataset.total=rows.length;
+ canvas.setAttribute('aria-label',`${plotPoints.length.toLocaleString()} of ${rows.length.toLocaleString()} perfumes plotted by ${mode==='prices'?'IDR price':'vote count'} and score. Use the results table for accessible individual records.`);
+ $('#plot-count').textContent=`${plotPoints.length.toLocaleString()}${plotPoints.length!==rows.length?' / '+rows.length.toLocaleString():''} bubbles · one per perfume${mode==='catalog'?' · size = votes':''}`;
+ $('#zoom-focus').setAttribute('aria-pressed',String(focusChart));$('#zoom-focus').textContent=focusChart?'Show all':'Focus';
 }
-function render() {
-  hideTip();
-  const p = preferences();
-  const visible = eligible(p).sort((a,b) => Number(b.rankable) - Number(a.rankable) || (selectedAccords.size ? shared(b)-shared(a) : 0) || b.score-a.score || b.votes-a.votes);
-  const known = visible.filter(r => r.rankable), unknown = visible.length-known.length;
-  $('#result-summary').textContent = `${known.length.toLocaleString()} confirmed budget match${known.length === 1 ? '' : 'es'}${unknown ? ` + ${unknown.toLocaleString()} discovery candidate${unknown === 1 ? '' : 's'} with IDR price unknown` : ''}.`;
-  $('#mode-note').textContent = (view === 'strict' ? `Score ${p.min.toFixed(2)}+; ` : 'Minimum-score filter paused in this route; ') + `${fmt(p.budget)} per 100 ml${p.bottle ? ' and per bottle' : ''}. Gender and accord filters apply to the list, chart and suggestions. Unpriced candidates are not proven to fit this budget.`;
-  $('#min-score').disabled = view !== 'strict';
-  $('#cards').innerHTML = known.slice(0,3).map(card).join('') || '<div class="empty">No checked local-price matches for these filters. Unpriced discovery candidates, if any, remain below. Try fewer accords or adjust your limits.</div>';
-  $('#list-title').textContent = '2. Matching fragrances · priced first';
-  $('#catalog-status').textContent = historyFailed
-    ? `The historical catalogue could not load. Showing ${LOCAL.catalog.length} newer researched perfumes; retry by reloading. No data has been deleted.`
-    : !historyLoaded ? `Loading 24,063 historical perfumes. The ${LOCAL.catalog.length} newer researched perfumes are already available.`
-    : `${catalog.length.toLocaleString()} distinct perfumes available: 24,063 in the September 2024 source, merged by Fragrantica ID with ${LOCAL.catalog.length} newer observations. ${priced.length} have checked in-stock IDR prices. This is not a complete current census of Fragrantica.`;
-  $('#list').innerHTML = visible.length ? `<div class="tablewrap mainTable"><table><thead><tr><th>Fragrance / scent profile</th><th class="num">Own score</th><th class="num">Bottle cost</th><th class="num">Per 100 ml</th><th>Seller / comparison</th><th>Links</th></tr></thead><tbody>${visible.slice(0,shown).map(tableRow).join('')}</tbody></table></div>` : '<p class="empty">No checked offers or discovery candidates match this combination. Clear some accords, lower the minimum score, or browse the full catalogue.</p>';
-  $('#pagination').innerHTML = visible.length ? `<span class="note">Showing ${Math.min(shown,visible.length).toLocaleString()} of ${visible.length.toLocaleString()} matches</span>${visible.length > shown ? '<button id="show-more" type="button">Show 40 more</button>' : ''}` : '';
-  const chartRows = priced.filter(r => profileMatches(r,p) && (view !== 'dupes' || r.clone));
-  $('#coverage').textContent = `${chartRows.length} priced scents match your gender / accords`;
-  document.querySelectorAll('[data-view]').forEach(b => { b.classList.toggle('active',b.dataset.view===view); b.setAttribute('aria-pressed',String(b.dataset.view===view)); });
-  drawChart(p,chartRows);
-}
-
-// Let the pointer travel from a bubble to its links without leaving a stuck tooltip.
-let tipTimer;
-const tip = $('#tooltip');
-function hideTip() { clearTimeout(tipTimer); tip.hidden = true; }
-function scheduleHide() { clearTimeout(tipTimer); tipTimer = setTimeout(hideTip,180); }
-function showTip(event,r) {
-  clearTimeout(tipTimer);
-  tip.innerHTML = `<button class="tooltip-close" type="button" aria-label="Close fragrance details">×</button><strong>${html(r.name)}</strong><div class="tip-copy">${html(r.gender_label)} · ${r.score.toFixed(2)} / 5<br>${fmt(r.price_idr)} / ${r.bottle_ml} ml<br>${fmt(r.per100_idr)} per 100 ml<br>${html(r.accords)}<br><a href="${url(r.fragrantica_url)}" target="_blank" rel="noopener">Fragrantica</a> · <a href="${shopee(r)}" target="_blank" rel="noopener">Shopee</a></div>`;
-  tip.hidden = false;
-  const b = event.target.getBoundingClientRect(), t = tip.getBoundingClientRect();
-  tip.style.left = Math.max(8,Math.min(innerWidth-t.width-8,b.x+8))+'px';
-  const top = b.top-t.height-10 >= 8 ? b.top-t.height-10 : b.bottom+10;
-  tip.style.top = Math.max(8,Math.min(innerHeight-t.height-8,top))+'px';
-}
-tip.addEventListener('pointerenter',() => clearTimeout(tipTimer));
-tip.addEventListener('pointerleave',scheduleHide);
-tip.addEventListener('focusin',() => clearTimeout(tipTimer));
-tip.addEventListener('focusout',scheduleHide);
-tip.addEventListener('click',e => { if(e.target.closest('.tooltip-close')) hideTip(); });
-document.addEventListener('pointerdown',e => { if(!tip.contains(e.target) && !e.target.closest('.point')) hideTip(); });
-document.addEventListener('keydown',e => { if(e.key==='Escape') hideTip(); });
+function pointAt(event){if(!plotNearest)return null;const b=$('#chart-canvas').getBoundingClientRect(),x=event.clientX-b.left,y=event.clientY-b.top;const pt=plotPoints[plotNearest.find(x,y)];return pt&&Math.hypot(pt.x-x,pt.y-y)<=pt.radius+5?pt:null;}
+$('#chart-canvas').addEventListener('pointermove',event=>{const pt=pointAt(event);$('#chart-canvas').style.cursor=pt?'pointer':'default';if(pt)showTip(pt);else scheduleHide();});
+$('#chart-canvas').addEventListener('pointerleave',scheduleHide);
+$('#chart-canvas').addEventListener('click',event=>{const pt=pointAt(event);if(pt)showTip(pt);else hideTip();});
+$('#chart-canvas').tabIndex=0;
+let keyboardPoint=0;
+$('#chart-canvas').addEventListener('keydown',event=>{if(['ArrowRight','ArrowLeft','Enter'].includes(event.key)){event.preventDefault();const matches=plotPoints.filter(pt=>pt.match);if(matches.length){keyboardPoint=(keyboardPoint+(event.key==='ArrowLeft'?-1:1)+matches.length)%matches.length;showTip(matches[keyboardPoint]);}}});
+$('#chart-canvas').addEventListener('blur',scheduleHide);
+for(const event of ['pointerenter','focusin'])tip.addEventListener(event,()=>clearTimeout(hideTimer));
+for(const event of ['pointerleave','focusout'])tip.addEventListener(event,scheduleHide);
+tip.addEventListener('click',event=>{if(event.target.closest('.tip-close'))hideTip();});
+document.addEventListener('pointerdown',event=>{if(!tip.contains(event.target)&&event.target!==$('#chart-canvas'))hideTip();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')hideTip();});
 window.addEventListener('scroll',hideTip,{passive:true});
-
-function drawChart(p,rows) {
-  hideTip();
-  const root = $('#chart'); root.replaceChildren();
-  const W = Math.max(260,root.clientWidth), H = W<500 ? 310 : 350;
-  const m = {top:24,right:18,bottom:50,left:44};
-  const svg = d3.select(root).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label','Price and score chart, filtered by gender and accords. Only checked Indonesian prices can be plotted.');
-  const x = d3.scaleLinear().domain([0,Math.max(p.budget,...rows.map(r=>r.per100_idr))*1.06]).nice().range([m.left,W-m.right]);
-  const y = d3.scaleLinear().domain([Math.min(3.9,p.min-0.1),Math.max(4.65,p.min+0.05)]).range([H-m.bottom,m.top]);
-  if(view==='strict') svg.append('rect').attr('x',m.left).attr('y',m.top).attr('width',x(p.budget)-m.left).attr('height',Math.max(0,y(p.min)-m.top)).attr('fill','#e3f3e7');
-  svg.append('g').attr('class','grid').attr('transform',`translate(${m.left},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W-m.left-m.right)).tickFormat(''));
-  svg.append('g').attr('transform',`translate(${m.left},0)`).call(d3.axisLeft(y).ticks(5));
-  svg.append('g').attr('transform',`translate(0,${H-m.bottom})`).call(d3.axisBottom(x).ticks(W<500?3:6).tickFormat(v=>v>=1e6?(v/1e6).toFixed(1)+'m':Math.round(v/1000)+'k'));
-  svg.append('text').attr('class','axis-label').attr('x',W-m.right).attr('y',H-7).attr('text-anchor','end').text('Rp per 100 ml · shipping extra');
-  svg.append('line').attr('x1',x(p.budget)).attr('x2',x(p.budget)).attr('y1',m.top).attr('y2',H-m.bottom).attr('stroke','#28775d').attr('stroke-dasharray','5 4');
-  if(view==='strict') svg.append('line').attr('x1',m.left).attr('x2',W-m.right).attr('y1',y(p.min)).attr('y2',y(p.min)).attr('stroke','#28775d').attr('stroke-dasharray','5 4');
-  svg.selectAll('.point').data(rows.slice().sort((a,b)=>b.votes-a.votes)).join('circle').attr('class','point').attr('cx',r=>x(r.per100_idr)).attr('cy',r=>y(r.score)).attr('r',r=>Math.max(4,Math.sqrt(r.votes/30000)*12)).attr('fill',r=>r.fragrance_id==='111894'?'#b65b26':within(r,p)&&(view!=='strict'||r.score>=p.min)?'#126c53':'#9aafaa').attr('tabindex',0).attr('data-id',r=>r.fragrance_id).attr('aria-label',r=>`${r.name}, score ${r.score}, ${fmt(r.per100_idr)} per 100 ml`).on('pointerenter',showTip).on('pointerleave',scheduleHide).on('focus',showTip).on('blur',scheduleHide).on('click',showTip).on('keydown',(e,r)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showTip(e,r);}});
-  const lynked=rows.find(r=>r.fragrance_id==='119003');
-  if(lynked) svg.append('text').attr('x',Math.min(W-110,x(lynked.per100_idr)+10)).attr('y',y(lynked.score)-12).attr('font-weight',700).text('Lynked Freedom');
-  if(!rows.length) svg.append('text').attr('x',(m.left+W-m.right)/2).attr('y',H/2).attr('text-anchor','middle').text('No checked prices for these scent filters');
-}
-function evidence() {
-  $('#evidence-list').innerHTML = `<table class="evidenceTable"><thead><tr><th>Fragrance / seller</th><th>Listed offer</th><th>Evidence</th><th>Notes</th></tr></thead><tbody>${LOCAL.rows.map(r=>`<tr><td><a href="${url(r.url)}" target="_blank" rel="noopener">${html(r.name)}</a><small>${html(r.seller)} · ${html(r.gender_label)}</small></td><td>${fmt(r.price_idr)} / ${r.bottle_ml} ml<small>${fmt(r.per100_idr)} per 100 ml</small></td><td><span class="badge ${r.rankable?'':'warn'}">${r.evidence==='search'?'Index only':r.evidence==='collector'?'Collector page read':'Product page read'}</span><small>${html(r.availability)} · ${html(r.checked_date)}</small></td><td>${html(r.note)}</td></tr>`).join('')}</tbody></table>`;
-}
-function renderSheet() {
-  const query=$('#sheet-search').value.trim().toLowerCase();
-  const rows=sheetRows.filter(r=>[r.house,r.original,...r.dupes].join(' ').toLowerCase().includes(query));
-  $('#sheet-results').innerHTML=`<table class="sheet-table"><thead><tr><th>Original</th><th>Listed dupes · community claims</th></tr></thead><tbody>${rows.slice(0,sheetShown).map(r=>`<tr><td><strong>${html(r.original)}</strong><small>${html(r.house)}</small></td><td>${r.dupes.map(html).join('<br>')}</td></tr>`).join('')}</tbody></table>`;
-  $('#sheet-pagination').innerHTML=`<span class="note">Showing ${Math.min(sheetShown,rows.length)} of ${rows.length} original-fragrance rows</span>${rows.length>sheetShown?'<button id="sheet-more" type="button">Show 30 more</button>':''}`;
-}
-async function loadHistory() {
-  try {
-    const response=await fetch('historical_catalog.json'); if(!response.ok) throw Error('Historical data unavailable');
-    const data=await response.json();
-    const merged=new Map(data.rows.map(r=>[r.fragrance_id,{...r,rankable:false,clone:null}]));
-    LOCAL.catalog.forEach(r=>merged.set(r.fragrance_id,r)); catalog=[...merged.values()]; historyLoaded=true;
-    $('#catalog-scope option[value="all"]').textContent=`All saved fragrances (${catalog.length.toLocaleString()})`;
-  } catch { historyFailed=true; $('#catalog-scope option[value="all"]').textContent='Newer shortlist · historical data unavailable'; }
-  renderAccordOptions(); render();
-}
-async function loadSheet() {
-  try {
-    const response=await fetch('clone_sheet_catalog.json'); if(!response.ok) throw Error('Sheet unavailable');
-    sheetRows=(await response.json()).rows;
-    $('#sheet-status').textContent=`${sheetRows.length} original-fragrance rows and ${sheetRows.reduce((n,r)=>n+r.dupes.length,0).toLocaleString()} listed dupe entries, saved 21 Dec 2026. Community comparisons, not independently verified; no ratings, accords or prices are supplied.`;
-    renderSheet();
-  } catch { $('#sheet-status').textContent='Could not load the saved workbook listing. The original workbook link below is still available.'; }
-}
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;shown=40;render();}));
-document.querySelectorAll('#budget,#min-score,#bottle-cap,#gender,#catalog-scope,#accord-mode').forEach(x=>x.addEventListener('change',()=>{shown=40;render();}));
-document.querySelectorAll('#accord-options,#more-accords').forEach(root=>root.addEventListener('click',e=>{const b=e.target.closest('[data-accord]');if(!b)return;const a=b.dataset.accord;selectedAccords.has(a)?selectedAccords.delete(a):selectedAccords.add(a);shown=40;renderAccordOptions();render();}));
-$('#clear-accords').addEventListener('click',()=>{selectedAccords.clear();shown=40;renderAccordOptions();render();});
-$('#elixir-preset').addEventListener('click',()=>{selectedAccords.clear();elixirAccords.forEach(a=>selectedAccords.add(a));$('#accord-mode').value='two';$('#gender').value='both';$('#min-score').value=(elixir.score+0.01).toFixed(2);view='strict';shown=40;renderAccordOptions();render();});
-$('#pagination').addEventListener('click',e=>{if(e.target.closest('#show-more')){shown+=40;render();}});
-$('#sheet-search').addEventListener('input',()=>{sheetShown=30;renderSheet();});
-$('#sheet-pagination').addEventListener('click',e=>{if(e.target.closest('#sheet-more')){sheetShown+=30;renderSheet();}});
-$('#clone-sheet').addEventListener('toggle',()=>{if($('#clone-sheet').open&&!sheetRows.length)loadSheet();});
-window.addEventListener('resize',()=>{const p=preferences();drawChart(p,priced.filter(r=>profileMatches(r,p)&&(view!=='dupes'||r.clone)));});
-$('#catalog-scope option[value="recent"]').textContent=`Newer researched shortlist (${LOCAL.catalog.length})`;
-$('#catalog-scope option[value="priced"]').textContent=`Checked Indonesian prices only (${priced.length})`;
-renderAccordOptions(); evidence(); render(); loadHistory();
+function setMode(next){mode=next;pageNumber=1;focusChart=false;render();}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+$('#scent-toggle').addEventListener('click',()=>{const open=$('#scents').hidden;$('#scents').hidden=!open;$('#scent-toggle').setAttribute('aria-expanded',String(open));});
+document.querySelectorAll('#gender,#min-score,#budget,#accord-mode,#sort').forEach(input=>input.addEventListener('change',()=>{pageNumber=1;render();}));
+let searchTimer;$('#search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{pageNumber=1;render();},130);});
+for(const id of ['#accord-options','#more-accords'])$(id).addEventListener('click',event=>{const button=event.target.closest('[data-accord]');if(!button)return;const a=button.dataset.accord;selectedAccords.has(a)?selectedAccords.delete(a):selectedAccords.add(a);pageNumber=1;renderAccords();render();});
+$('#clear-accords').addEventListener('click',()=>{selectedAccords.clear();pageNumber=1;renderAccords();render();});
+$('#elixir-preset').addEventListener('click',()=>{selectedAccords.clear();elixirAccords.forEach(a=>selectedAccords.add(a));$('#accord-mode').value='two';$('#gender').value='both';$('#min-score').value=(elixir.score+.01).toFixed(2);$('#search').value='';pageNumber=1;renderAccords();render();});
+$('#reset').addEventListener('click',()=>{selectedAccords.clear();$('#gender').value='all';$('#min-score').value='4.50';$('#budget').value='1000000';$('#search').value='';$('#accord-mode').value='any';$('#sort').value='votes';pageNumber=1;focusChart=false;renderAccords();render();});
+$('#pagination').addEventListener('click',event=>{const b=event.target.closest('[data-page]');if(!b)return;pageNumber+=b.dataset.page==='next'?1:-1;renderTable(prefs());$('#results-table').scrollTop=0;});
+$('#zoom-focus').addEventListener('click',()=>{focusChart=!focusChart;hideTip();drawChart();});
+$('#chart-fullscreen').addEventListener('click',async()=>{const panel=$('#chart-panel');if(panel.classList.contains('expanded')){panel.classList.remove('expanded');document.body.style.overflow='';}else{try{if(document.fullscreenElement)await document.exitFullscreen();else await panel.requestFullscreen();}catch{panel.classList.add('expanded');document.body.style.overflow='hidden';}}hideTip();requestAnimationFrame(drawChart);});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('#chart-panel').classList.contains('expanded')){$('#chart-panel').classList.remove('expanded');document.body.style.overflow='';requestAnimationFrame(drawChart);}});
+document.addEventListener('fullscreenchange',()=>{hideTip();requestAnimationFrame(drawChart);});
+new ResizeObserver(()=>{hideTip();drawChart();}).observe($('#chart'));
+function bottleLife(){const ml=Number($('#bottle-ml').value),day=Number($('#sprays-day').value),sprays=Number($('#sprays-ml').value);if(!(ml>0&&day>0&&sprays>0)){$('#bottle-result').textContent='Enter positive values to calculate bottle life.';return}const total=ml*sprays,days=total/day;$('#bottle-result').innerHTML=`About <strong>${Math.round(days).toLocaleString()} days</strong> · ${(days/30.44).toFixed(1)} months<br><span class="hint">${ml} ml × ${sprays} sprays/ml = ${total.toLocaleString()} sprays, used at ${day} per day.</span>`;}
+for(const id of ['#bottle-ml','#sprays-day','#sprays-ml'])$(id).addEventListener('input',bottleLife);
+function renderSheet(){const query=$('#sheet-search').value.toLowerCase().trim();const rows=sheetRows.filter(r=>[r.house,r.original,...r.dupes].join(' ').toLowerCase().includes(query));const pages=Math.max(1,Math.ceil(rows.length/20));sheetPage=Math.min(sheetPage,pages);$('#sheet-results').innerHTML=`<table><thead><tr><th>Original</th><th>Community-listed dupes</th></tr></thead><tbody>${rows.slice((sheetPage-1)*20,sheetPage*20).map(r=>`<tr><td><strong>${html(r.original)}</strong><small>${html(r.house)}</small></td><td>${r.dupes.map(html).join('<br>')}</td></tr>`).join('')}</tbody></table>`;$('#sheet-pagination').innerHTML=`<span>${rows.length} original-fragrance rows</span><div class="pages"><button data-sheet="prev" ${sheetPage===1?'disabled':''}>←</button><span>${sheetPage} / ${pages}</span><button data-sheet="next" ${sheetPage>=pages?'disabled':''}>→</button></div>`;}
+$('#sheet-search').addEventListener('input',()=>{sheetPage=1;renderSheet();});$('#sheet-pagination').addEventListener('click',event=>{const b=event.target.closest('[data-sheet]');if(b){sheetPage+=b.dataset.sheet==='next'?1:-1;renderSheet();$('#sheet-results').scrollTop=0;}});
+$('#clone-sheet').addEventListener('toggle',async()=>{if(!$('#clone-sheet').open||sheetRows.length)return;try{const response=await fetch('clone_sheet_catalog.json');if(!response.ok)throw Error();sheetRows=(await response.json()).rows;renderSheet();}catch{$('#sheet-status').textContent='The workbook listing could not load. Use the source workbook link below.';}});
+$('#offer-evidence').addEventListener('toggle',()=>{if(!$('#offer-evidence').open||$('#evidence-list').childElementCount)return;$('#evidence-list').innerHTML=`<table><thead><tr><th>Perfume / seller</th><th>Price</th><th>Stock / read date</th><th>Evidence</th></tr></thead><tbody>${LOCAL.rows.map(r=>`<tr><td><a href="${safe(r.url)}" target="_blank" rel="noopener">${html(r.name)}</a><small>${html(r.seller)}</small></td><td class="num">${fmt(r.price_idr)} / ${r.bottle_ml} ml</td><td>${html(r.availability)}<small>${html(r.checked_date)}</small></td><td>${html(r.note)}</td></tr>`).join('')}</tbody></table>`;});
+async function loadHistory(){try{const response=await fetch('historical_catalog.json');if(!response.ok)throw Error();const data=await response.json();const merged=new Map(data.rows.map(r=>[r.fragrance_id,{...r,rankable:false,clone:null}]));LOCAL.catalog.forEach(r=>merged.set(r.fragrance_id,r));catalog=[...merged.values()];historyLoaded=true;}catch{historyFailed=true;}renderAccords();render();}
+renderAccords();bottleLife();render();loadHistory();

@@ -41,3 +41,12 @@ The GitHub Pages dashboard now keeps the full September 2024 factual catalogue (
 The user-linked workbook is an Excel file in Drive, read-only via the specified service account. Its 541 original-fragrance rows and 1,019 dupe entries are preserved in clone_sheet_catalog.json and searched separately from reviewed pairs. No original's score is copied onto an unverified dupe. Main accords indicate scent-family overlap; matching two of five is not a measured similarity percentage. The Elixir preset uses the saved 4.22 reference and explicitly sets 4.23+, men + unisex, and at least two of its five accords.
 
 Raw source files and the service-account key remain excluded from Git. The historical factual snapshot, workbook factual listing, import script, browser code and tests are committed. GitHub Pages is the current deployment; the older ChatGPT Site is not updated.
+
+
+## Rebuilt explorer and bulk prices (0.6.0)
+
+The current page has separate full-catalogue and Indonesian-price charts. Full-catalogue default: exactly 24,088 canvas bubbles; gender/scents/search narrow points, while score thresholds highlight qualifying ones. The price graph has 326 eligible perfumes, expanded from 13 through a 737-page public catalogue read. Original research datasets and the complete workbook listing are retained. No claim is made that all 24,000 perfumes have an obtainable current Indonesian price.
+
+Automatic price matches require compatible marketed gender and ordered variant names. A regression check specifically distinguishes Invictus EDT from Invictus Parfum, avoiding the marketing-prefix phrase “Original Parfum” being treated as a flanker name. Unmatched structured offers remain in retailer_catalogs.json for audit, without assigning a guessed fragrance ID. Scores can be old and have few votes; both facts stay visible.
+
+The 100 ml bottle estimate is 500 days at two sprays daily only under the explicit assumption of ten sprays per ml, with no wastage. The calculator exposes all inputs.
