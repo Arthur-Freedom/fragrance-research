@@ -4,19 +4,21 @@ Live GitHub Pages dashboard: https://arthur-freedom.github.io/fragrance-research
 
 The GitHub Pages link above is the current dashboard. The earlier private Sites publication is an older version.
 
-## Explorer — 0.6.0
+## Explorer — 0.7.0
 
-The main page is a compact dashboard: one filter row, one large chart and one results table. The default **All perfumes** tab draws one canvas bubble for each of all 24,088 merged records (score vs vote count). The **Indonesia prices** tab plots the 326 perfumes with checked in-stock IDR offers by price/100 ml and score. Gender, search and scent filters narrow chart points; score and budget limits highlight qualifying points and filter the results table. Point counts always reflect what is actually in view. Focus zooms into the score target; Expand uses the browser fullscreen API.
+The main page uses 140,232 records. 121,236 have votes and can be plotted. Clear the score field with minimum votes set to zero to browse unrated perfumes. The table and chart show the observation source and date. The UAE collection is a curated house filter covering originals and dupes. Its 2025–26 subset uses release years.
 
-`historical_catalog.json` retains 24,063 records from September 2024 (26+ votes). Newer saved ratings replace matching numeric Fragrantica IDs. Every table row shows its rating date and vote count. These are historical facts, not a current census. Shared accords are a scent-family guide, not a measured similarity percentage. “Like my Elixir” requires at least two of its five saved accords, men + unisex, and 4.23+ (above its saved 4.22).
+### Data and attribution
 
-### Bulk Indonesian price coverage
+[LeDecanteur, Fragrantica Perfumes](https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes) · September 2026 release · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The adapted catalogue and derived rating data are distributed under the same licence. Fields were selected, scores rounded to two decimals, top five accords retained and records merged by numeric ID. This project is independent of Fragrantica.
 
-`bulk_prices.py` reads public sitemaps from Bakul Parfum, Golden Gift Parfum and Qammaris. It identifies candidate URLs against the full fragrance catalogue, reads structured IDR offers in parallel (two concurrent reads per shop), and stops a shop on 403/429. Names, ordered flanker phrases, marketed gender, concentration, bottle size and non-generic extra words are checked; ambiguous matches are excluded. Decants, sets, refills and sub-30-ml listings are excluded. This is exact catalogue matching, not a claim to cover every perfume or seller.
+Place the September 20 release zip in raw/db.zip, then run python refresh_catalog.py to regenerate catalog.json.gz. Its 140,228 IDs include 228 updated observations. 227 use December 18 saved page data and Cocktail Intense uses the reader-reported December 21 score and vote count (4.38, 674). The September export had 4.38 from 632 votes. Four additional historical IDs remain dated September 2024. The archive retains original snapshots. In the previous 2024 file, 206 perfumes with scores of at least 4.50 subsequently fell below that cutoff.
 
-The saved run attempted **737** candidate pages, obtained **731** structured offers, and accepted **390** identity matches across 325 distinct perfumes. `retailer_catalogs.json` keeps factual observations and read failures, including unmatched observations; `bulk_offers.json` keeps matched offers. Combined with the earlier checks, the dashboard contains **406 offers**, **331 perfumes with some local-price evidence**, and **326 perfumes with an eligible in-stock offer**. Unreadable prices, indexed Shopee listings and uncertain stock do not enter price rankings. Sizes and seller stock claims come from the product pages; authenticity and physical stock are not independently guaranteed. Shipping and personal vouchers are excluded.
+### Indonesian prices
 
-To refresh, run `python -X utf8 -I bulk_prices.py`, then `npm run build`. The collector reuses `retailer_catalogs.json`; move that factual cache aside for a deliberately fresh run. Raw sitemaps are downloaded if missing into ignored `raw/bulk/`. Never add credentials, carts or challenge-bypass behavior. The raw factual listings are preserved even when their identities cannot be matched.
+The December 21 snapshot combines indonesia_offers.json, bulk_offers.json and expanded_offers.json. The additional 1,917 structured seller observations in expanded_retailers.json include previously checked pages and unmatched listings. Run python match_expanded.py to rebuild the extra price matches. The original bulk_prices.py covers the first three stores only. The saved expanded observations include Bakul Parfum, Golden Gift, Qammaris, Puri Parfum and FRAG. C&F stopped responding to bulk requests and was excluded from the expansion. Matching is automated by normalized brand and product name, marketed gender and size. Check the seller link for the precise variant. Prices and availability are saved observations and can change.
+
+831 offers across 644 IDs give 570 distinct perfumes with at least one eligible in-stock seller listing, including six without votes. The explorer uses the lowest per-100-ml offer for each perfume and checks the bottle price against the same limit. Shopee search links do not establish a price. Shipping is excluded. Unmatched perfumes retain unknown prices.
 
 ### Other retained tools and data
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 — 2026-12-21
+
+- Merge 140,228 September 2026 Fragrantica records with dated updates and four older IDs.
+- Correct Cocktail Intense, label score sources and exact vote counts, and add UAE house, release year and minimum vote filters.
+- Expand Indonesian stock coverage to 570 perfumes. Keep unrated items out of score plots.
+
+
 ## 0.6.0 — 2026-12-21
 
 - Completely rebuild the interface as a compact explorer with one large chart and one paginated results table.
