@@ -1,3 +1,5 @@
+Live GitHub Pages dashboard: https://arthur-freedom.github.io/fragrance-research/
+
 # Bali fragrance finder
 
 Primary dashboard: https://bali-fragrance-finder.yasseen-de-herdt.chatgpt.site (private).

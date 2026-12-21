@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-12-21
+
+- Put the adjustable score/price chart first, shade the matching region, and allow arbitrary score thresholds.
+- Add fragrance accords, direct Fragrantica links and Shopee links to comparisons and cards.
+- Prepare GitHub Pages build and deployment workflow.
+
+
 ## 0.3.1 — 2026-12-21
 
 - Show saved Fragrantica men/women/unisex classifications on buying cards, shortlist rows and evidence, and include them in downloadable data.
