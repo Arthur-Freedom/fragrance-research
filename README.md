@@ -2,9 +2,21 @@ Live GitHub Pages dashboard: https://arthur-freedom.github.io/fragrance-research
 
 # Bali fragrance finder
 
-Primary dashboard: https://bali-fragrance-finder.yasseen-de-herdt.chatgpt.site (private).
+The GitHub Pages link above is the current dashboard. The earlier private Sites publication is an older version.
 
-## Indonesia comparison — 0.3.0
+## Browse and filter — 0.5.0
+
+The main browser merges `historical_catalog.json` (24,063 perfumes, September 2024, 26+ votes) with the newer researched shortlist by numeric Fragrantica ID. Newer observations win. This preserves the historical data without pretending every score is current. Gender and exact scent-accord filters apply to discovery results, priced recommendations and chart points. Select any/all/at-least-two accords. The Elixir preset chooses its five saved accords, requires at least two, selects men + unisex, and sets a score above its saved 4.22. This is scent-family overlap, not a measured similarity percentage.
+
+Only checked local prices enter the budget chart. The full catalogue also lists unknown-price candidates explicitly, separately counted from budget-confirmed matches. Select “Checked Indonesian prices only” for a strict budget shortlist. Results render in batches of 40; all matching data remains available. Rating dates appear per row. The preserved 2024 data is not a complete present-day census.
+
+`clone_sheet_catalog.json` preserves all 541 original-fragrance rows / 1,019 dupe entries from the linked Excel workbook, downloaded read-only through the requested Google service account. The expandable spreadsheet browser searches original, house and dupe text. These community claims supply no ratings, accord data or local prices and are not automatically treated as verified clone pairs.
+
+The historical source is `PullenN9163/scentiq/datasets/raw/fragrantica_fra_perfumes.zip`; the factual snapshot retains names, brands, gender, ratings, vote counts, main accords and original URLs. No review prose is reproduced. The source workbook is linked in the downloaded snapshot metadata. `import_catalog.py <csv> <xlsx>` rebuilds both snapshot files (requires openpyxl for the workbook). Raw downloads and service-account credentials are not committed.
+
+Tooltips support pointer travel to links, close on pointer exit, outside click, scroll or Escape, and have a close button on touch devices. The page uses `favicon.svg` for a perfume-bottle tab icon.
+
+## Indonesia comparison
 
 `indonesia_offers.json` records the seller, exact size, stock status, price, link and evidence level. `python -X utf8 -I build_indonesia.py` generates `indonesia_prices.json` and the standalone `dist/` site from `page/indonesia.html`. Ratings are saved Fragrantica observations from 18 December 2026; prices were checked 21 December 2026. Neither is a live feed.
 

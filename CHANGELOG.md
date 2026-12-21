@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 — 2026-12-21
+
+- Add men/unisex/women filters, multi-accord any/all/two matching, and a higher-rated Elixir preset.
+- Preserve and browse the 24,063-perfume 2024 catalogue with newer observations merged by ID, explicit rating dates and unknown IDR prices.
+- Preserve and search all 541 original rows / 1,019 dupe entries from the community workbook, separate from verified comparisons.
+- Filter charts and recommendations consistently; paginate large discovery lists.
+- Fix stuck tooltips with pointer exit, outside click, Escape, scroll and a touch close button.
+- Add a perfume-bottle favicon.
+
+
 ## 0.4.0 — 2026-12-21
 
 - Put the adjustable score/price chart first, shade the matching region, and allow arbitrary score thresholds.

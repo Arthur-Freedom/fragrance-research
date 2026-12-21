@@ -25,7 +25,21 @@ def main():
         r = by_id[o['fragrance_id']]
         clone = clone_by_id.get(o['fragrance_id'])
         enriched.append(dict(o, score=r['score'], votes=r['votes'], name=r['name'], house=r['house'], gender_label=r.get('label','Unknown'), accords=r.get('accords',''), fragrantica_url=r.get('fragrantica_url'), per100_idr=round(o['price_idr']*100/o['bottle_ml']), checked_date=raw['checked_date'], rankable=o['evidence'] in ('page','collector') and o['availability']=='in stock', clone=clone))
-    output = dict(rows=enriched, meta=dict(checked_date=raw['checked_date'], rating_date='2026-12-18', baseline=raw['user_baseline'], budget_per100=1000000, budget_bottle=1000000, min_score=4.5, shipping=raw['shipping'], limitations='Seller listings and claims do not authenticate the actual bottle. A search-index price is never ranked. Ratings are saved Fragrantica scores, not marketplace reviews. Selected market sample; not every perfume or seller.'))
+    # Keep the researched catalogue distinct from the much smaller local-price sample.
+    catalogue_ids = list(dict.fromkeys([r['id'] for r in base] + [o['fragrance_id'] for o in enriched]))
+    catalogue = []
+    for pid in catalogue_ids:
+        r = by_id[pid]
+        clone = clone_by_id.get(pid)
+        offers = [o for o in enriched if o['fragrance_id'] == pid and o['rankable']]
+        best = min(offers, key=lambda o: o['per100_idr']) if offers else None
+        catalogue.append(dict(fragrance_id=pid, name=r['name'], house=r['house'],
+            gender_label=r.get('label', 'Unknown'), score=r['score'], votes=r['votes'],
+            rating_date='2026-12-18', rating_source='Saved Fragrantica page',
+            accords=r.get('accords', ''), fragrantica_url=r.get('fragrantica_url'),
+            clone=clone, rankable=False, price_idr=None, per100_idr=None, bottle_ml=None,
+            seller=None, url=None) | (best or {}))
+    output = dict(rows=enriched, catalog=catalogue, meta=dict(checked_date=raw['checked_date'], rating_date='2026-12-18', baseline=raw['user_baseline'], budget_per100=1000000, budget_bottle=1000000, min_score=4.5, shipping=raw['shipping'], limitations='Seller listings and claims do not authenticate the actual bottle. A search-index price is never ranked. Ratings are saved Fragrantica scores, not marketplace reviews. Selected market sample; not every perfume or seller.'))
     (ROOT/'indonesia_prices.json').write_text(json.dumps(output,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     dist=ROOT/'dist'; dist.mkdir(exist_ok=True)
     template=(ROOT/'page/indonesia.html').read_text(encoding='utf8')
@@ -33,6 +47,10 @@ def main():
     page=template.replace('/*__INDONESIA_DATA__*/', 'const LOCAL = '+data+';')
     (dist/'index.html').write_text(page,encoding='utf8')
     shutil.copy(ROOT/'harness/vendor/d3.v7.min.js',dist/'d3.v7.min.js')
+    shutil.copy(ROOT/'page/indonesia.js',dist/'indonesia.js')
+    shutil.copy(ROOT/'page/favicon.svg',dist/'favicon.svg')
+    for name in ('historical_catalog.json', 'clone_sheet_catalog.json'):
+        shutil.copy(ROOT/name, dist/name)
     # Keep the previous research and its original currency clearly separated.
     import importlib.util
     spec=importlib.util.spec_from_file_location('harness_builder',ROOT/'build_harness.py')

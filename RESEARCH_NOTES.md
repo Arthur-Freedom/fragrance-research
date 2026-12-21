@@ -32,3 +32,12 @@ Comments were requested in top order and include replies. This is a selected sam
 ## What is backed up
 
 The repository contains the dashboard HTML, structured datasets, source links, collection/build scripts, README, changelog and these notes. The hosted Claude page is a separate service; its editable service state is not a standalone website deployment here. Raw third-party pages, the full source CSV and local screenshot outputs are excluded; README documents their provenance.
+
+
+## Full catalogue browser (0.5.0)
+
+The GitHub Pages dashboard now keeps the full September 2024 factual catalogue (24,063 entries), with newer observations replacing matching numeric Fragrantica IDs. The union is 24,088 distinct perfumes, not a complete current Fragrantica census. Names from historical slugs may differ from official capitalization. Rating dates appear beside individual scores. Gender, scent-accord and score filters apply to all discovery candidates; only 13 checked in-stock local prices can be plotted or confirm a budget match. Unknown prices are not zero and do not qualify as affordable recommendations.
+
+The user-linked workbook is an Excel file in Drive, read-only via the specified service account. Its 541 original-fragrance rows and 1,019 dupe entries are preserved in clone_sheet_catalog.json and searched separately from reviewed pairs. No original's score is copied onto an unverified dupe. Main accords indicate scent-family overlap; matching two of five is not a measured similarity percentage. The Elixir preset uses the saved 4.22 reference and explicitly sets 4.23+, men + unisex, and at least two of its five accords.
+
+Raw source files and the service-account key remain excluded from Git. The historical factual snapshot, workbook factual listing, import script, browser code and tests are committed. GitHub Pages is the current deployment; the older ChatGPT Site is not updated.
